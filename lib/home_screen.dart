@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/reminder_provider.dart';
+import 'package:flutter_app/provider/reminder_provider.dart';
 import 'package:flutter_app/widgets/form_dialog.dart';
 import 'package:flutter_app/widgets/reminder_list.dart';
 import 'package:flutter_app/widgets/search_bar.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/reminder_model.dart';
-import 'package:flutter_app/reminder_provider.dart';
+import 'package:flutter_app/model/reminder_model.dart';
+import 'package:flutter_app/provider/reminder_provider.dart';
 import 'package:flutter_app/widgets/form_dialog.dart';
 import 'package:flutter_app/widgets/reminder_detail_dialogue.dart';
 import 'package:google_fonts/google_fonts.dart';
