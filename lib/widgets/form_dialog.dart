@@ -48,7 +48,8 @@ void showReminderFormDialog(BuildContext context, {Reminder? reminder}) {
     context: context,
     builder: (_) => Dialog(
       insetPadding: const EdgeInsets.all(16),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(
@@ -59,12 +60,19 @@ void showReminderFormDialog(BuildContext context, {Reminder? reminder}) {
                   style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 20)),
               const SizedBox(height: 10),
               _buildTextField(name, 'Name'),
+              const SizedBox(height: 10),
               _buildTextField(designation, 'Designation'),
+              const SizedBox(height: 10),
               _buildTextField(company, 'Company'),
+              const SizedBox(height: 10),
               _buildTextField(phone, 'Phone', keyboardType: TextInputType.phone),
+              const SizedBox(height: 10),
               _buildTextField(email, 'Email', keyboardType: TextInputType.emailAddress),
+              const SizedBox(height: 10),
               _buildTextField(location, 'Location'),
+              const SizedBox(height: 10),
               _buildTextField(notes, 'Notes', maxLines: 2),
+              const SizedBox(height: 10),
               TextFormField(
                 controller: dateTime,
                 readOnly: true,
@@ -76,7 +84,7 @@ void showReminderFormDialog(BuildContext context, {Reminder? reminder}) {
                 ),
                 validator: (v) => v == null || v.isEmpty ? 'Pick date & time' : null,
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 20),
               DropdownButtonFormField<String>(
                 value: selectedCategory,
                 items: const [
@@ -87,7 +95,27 @@ void showReminderFormDialog(BuildContext context, {Reminder? reminder}) {
                 onChanged: (v) => selectedCategory = v!,
                 decoration: InputDecoration(
                   labelText: 'Category',
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                  filled: true,
+                  fillColor: Colors.white, // 🔹 White background like text fields
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Colors.grey, width: 1),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Colors.grey, width: 1),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(width: 1),
+                  ),
+                ),
+                dropdownColor: Colors.white, // 🔹 Dropdown background
+                icon: const Icon(Icons.arrow_drop_down, color: Colors.grey),
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: Colors.black,
                 ),
               ),
               const SizedBox(height: 20),

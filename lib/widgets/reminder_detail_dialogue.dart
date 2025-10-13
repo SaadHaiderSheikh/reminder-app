@@ -10,7 +10,8 @@ void showReminderDetailsDialog(BuildContext context, Reminder r) {
   showDialog(
     context: context,
     builder: (_) => AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       title: Text(r.name,
           style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 18)),
       content: SingleChildScrollView(
