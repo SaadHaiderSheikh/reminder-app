@@ -77,28 +77,41 @@ class ReminderListWidget extends StatelessWidget {
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                IconButton(
-                  icon: Image.asset(
-                    'assets/icons/edit.png',
-                    width: 20,
-                    height: 20,
-                  ),
-                  onPressed: () => showReminderFormDialog(
+                GestureDetector(
+                  onTap: () => showReminderFormDialog(
                     context,
                     reminder: r,
                     onSave: (reminder) {},
                   ),
+                  child: Image.asset(
+                    'assets/icons/call.png',
+                    width: 20,
+                    height: 20,
+                  ),
                 ),
-                IconButton(
-                  icon: Image.asset(
+                GestureDetector(
+                  onTap: () => showReminderFormDialog(
+                    context,
+                    reminder: r,
+                    onSave: (reminder) {},
+                  ),
+                  child: Image.asset(
+                    'assets/icons/edit.png',
+                    width: 20,
+                    height: 20,
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () => provider.deleteReminder(r),
+                  child: Image.asset(
                     'assets/icons/delet.png',
                     width: 20,
                     height: 20,
                   ),
-                  onPressed: () => provider.deleteReminder(r),
                 ),
               ],
             ),
+
             onTap: () => showReminderDetailsDialog(context, r),
           ),
         );

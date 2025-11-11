@@ -22,7 +22,7 @@ class Reminder {
     required this.notes,
     required this.date,
     required this.time,
-    required this.category,
+    required this.category, required String industry, required String leadType, required String business,
   });
 
   Map<String, dynamic> toJson() => {
@@ -49,6 +49,12 @@ class Reminder {
         notes: j['notes'],
         date: DateTime.parse(j['date']),
         time: TimeOfDay(hour: j['hour'], minute: j['minute']),
-        category: j['category'],
+        category: j['category'], industry: '', leadType: '', business: '',
       );
+
+  get industry => null;
+
+  get leadType => null;
+
+  get business => null;
 }
