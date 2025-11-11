@@ -1,124 +1,108 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/model/reminder_model.dart';
-import 'package:flutter_app/provider/reminder_provider.dart';
-import 'package:flutter_app/widgets/form_dialog.dart';
 import 'package:flutter_app/widgets/reminder_detail_dialogue.dart';
+import 'package:flutter_app/widgets/form_dialog.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_app/provider/reminder_provider.dart';
 
 class ReminderListWidget extends StatelessWidget {
   final String selectedCategoryFilter;
   final String searchQuery;
-  final String timeFormat;
+  final List<Reminder>? remindersOverride;
+
   const ReminderListWidget({
     super.key,
     required this.selectedCategoryFilter,
     required this.searchQuery,
-    required this.timeFormat,
+    this.remindersOverride,
   });
 
-  List<Reminder> _filtered(List<Reminder> list) => list
-      .where((r) =>
-          r.category == selectedCategoryFilter &&
-          (r.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
-              r.company.toLowerCase().contains(searchQuery.toLowerCase()) ||
-              r.email.toLowerCase().contains(searchQuery.toLowerCase()) ||
-              r.notes.toLowerCase().contains(searchQuery.toLowerCase())))
-      .toList();
+  List<Reminder> _filtered(List<Reminder> list) {
+    var filtered = list.where((r) =>
+    r.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
+        r.company.toLowerCase().contains(searchQuery.toLowerCase()) ||
+        r.email.toLowerCase().contains(searchQuery.toLowerCase())
+    ).toList();
 
-  Map<String, List<Reminder>> _groupByName(List<Reminder> list) {
-    final Map<String, List<Reminder>> grouped = {};
-    for (var r in list) {
-      grouped.putIfAbsent(r.name, () => []).add(r);
+    if (selectedCategoryFilter.isNotEmpty) {
+      filtered = filtered.where((r) => r.category == selectedCategoryFilter).toList();
     }
-    return grouped;
+
+    return filtered;
   }
 
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<ReminderProvider>(context);
-    final reminders = provider.reminders;
-    final grouped = _groupByName(_filtered(reminders));
+    final reminders = remindersOverride ?? provider.reminders;
+    final filteredReminders = _filtered(reminders);
 
-    if (grouped.isEmpty) {
+    if (filteredReminders.isEmpty) {
       return Center(
         child: Text(
-          'No ${selectedCategoryFilter.toLowerCase()} reminders.\nTap + to add one!',
+          'No reminders found.',
           textAlign: TextAlign.center,
           style: GoogleFonts.poppins(color: Colors.grey[700]),
         ),
       );
     }
 
-    return ListView(
-      padding: const EdgeInsets.all(10),
-      children: grouped.entries.map((entry) {
-        final name = entry.key;
-        final items = entry.value;
-        final base = items.first;
+    return ListView.builder(
+      padding: const EdgeInsets.all(12),
+      itemCount: filteredReminders.length,
+      itemBuilder: (_, index) {
+        final r = filteredReminders[index];
 
         return Card(
           margin: const EdgeInsets.symmetric(vertical: 6),
-          color: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
-            side: BorderSide(
-              color: Colors.black, // Border color
-              width: 0.5, // Border width
-            ),
           ),
-          elevation: 1.5,
-          child:Theme(
-            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-            child: ExpansionTile(
-              tilePadding: const EdgeInsets.symmetric(horizontal: 16),
-              title: Text(
-                '$name (${items.length})',
-                style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
-              ),
-              subtitle: Text(
-                base.company,
-                style: GoogleFonts.poppins(fontSize: 13),
-              ),
-              children: items.map((r) {
-                final dt = DateTime(
-                  r.date.year,
-                  r.date.month,
-                  r.date.day,
-                  r.time.hour,
-                  r.time.minute,
-                );
-                final formatted = DateFormat(timeFormat).format(dt);
-                return ListTile(
-                  title: Text(
-                    formatted,
-                    style: GoogleFonts.poppins(fontSize: 14),
-                  ),
-                  subtitle: Text(
-                    r.notes,
-                    style: GoogleFonts.poppins(fontSize: 13),
-                  ),
-                  onTap: () => showReminderDetailsDialog(context, r),
-                  trailing: Wrap(
-                    spacing: 6,
-                    children: [
-                      IconButton(
-                        onPressed: () => showReminderFormDialog(context, reminder: r),
-                        icon: const Icon(Icons.edit, color: Colors.blue),
-                      ),
-                      IconButton(
-                        onPressed: () => provider.deleteReminder(r),
-                        icon: const Icon(Icons.delete, color: Colors.red),
-                      ),
-                    ],
-                  ),
-                );
-              }).toList(),
+          elevation: 2,
+          child: ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            leading: CircleAvatar(
+              radius: 25,
+              backgroundImage: AssetImage('assets/images/avatar.jpg'), // Default avatar
             ),
+            title: Text(
+              r.name,
+              style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+            ),
+            subtitle: Text(
+              r.company,
+              style: GoogleFonts.poppins(fontSize: 13, color: Colors.grey[700]),
+            ),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: Image.asset(
+                    'assets/icons/edit.png',
+                    width: 20,
+                    height: 20,
+                  ),
+                  onPressed: () => showReminderFormDialog(
+                    context,
+                    reminder: r,
+                    onSave: (reminder) {},
+                  ),
+                ),
+                IconButton(
+                  icon: Image.asset(
+                    'assets/icons/delet.png',
+                    width: 20,
+                    height: 20,
+                  ),
+                  onPressed: () => provider.deleteReminder(r),
+                ),
+              ],
+            ),
+            onTap: () => showReminderDetailsDialog(context, r),
           ),
         );
-      }).toList(),
+      },
     );
   }
 }

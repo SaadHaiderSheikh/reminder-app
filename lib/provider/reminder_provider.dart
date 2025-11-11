@@ -9,14 +9,14 @@ import 'package:timezone/timezone.dart' as tz;
 
 class ReminderProvider with ChangeNotifier {
   final FlutterLocalNotificationsPlugin _notificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  FlutterLocalNotificationsPlugin();
 
   List<Reminder> _reminders = [];
   List<Reminder> get reminders => _reminders;
 
   static const String _storageKey = 'reminders';
 
-
+  /// Initialize provider and load saved reminders
   Future<void> initialize() async {
     log('[ReminderProvider] Initializing provider...');
     try {
@@ -27,7 +27,7 @@ class ReminderProvider with ChangeNotifier {
     }
   }
 
-
+  /// Load reminders from SharedPreferences
   Future<void> _loadReminders() async {
     log('[ReminderProvider] Loading reminders from storage...');
     final prefs = await SharedPreferences.getInstance();
@@ -48,7 +48,7 @@ class ReminderProvider with ChangeNotifier {
     notifyListeners();
   }
 
-
+  /// Save reminders to SharedPreferences
   Future<void> _saveReminders() async {
     log('[ReminderProvider] Saving reminders to storage...');
     final prefs = await SharedPreferences.getInstance();
@@ -63,7 +63,7 @@ class ReminderProvider with ChangeNotifier {
     }
   }
 
-
+  /// Add new reminder or update existing one
   Future<void> addOrUpdateReminder(Reminder reminder, {Reminder? old}) async {
     try {
       if (old != null) {
@@ -85,6 +85,7 @@ class ReminderProvider with ChangeNotifier {
     }
   }
 
+  /// Delete reminder and cancel notification
   Future<void> deleteReminder(Reminder reminder) async {
     log('[ReminderProvider] 🗑 Deleting reminder "${reminder.name}"...');
     try {
@@ -98,6 +99,7 @@ class ReminderProvider with ChangeNotifier {
     }
   }
 
+  /// Schedule local notification
   Future<void> _scheduleNotification(Reminder reminder) async {
     final scheduledDate = tz.TZDateTime.from(
       DateTime(

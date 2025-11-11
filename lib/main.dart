@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/home_screen.dart';
+import 'package:flutter_app/Auth/controller/forget_password_controller.dart';
+import 'package:flutter_app/Auth/controller/signup_provider.dart';
+import 'package:flutter_app/Auth/login_screen.dart';
+import 'package:flutter_app/view/home_screen.dart';
 import 'package:flutter_app/notification_service.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
+import 'package:flutter_app/splash_screen.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:provider/provider.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
+
+import 'Auth/controller/login_provider.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
@@ -24,14 +30,19 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [       ChangeNotifierProvider(create: (_) => ReminderProvider()),],
+      providers: [
+        ChangeNotifierProvider(create: (_) => ReminderProvider()),
+        ChangeNotifierProvider(create: (_) => LoginProvider()),
+        ChangeNotifierProvider(create: (_) => SignupProvider()),
+        ChangeNotifierProvider(create: (_) => ForgetPasswordController()),
+      ],
       child: MaterialApp(
         title: 'Flutter Demo',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         ),
-        home: const HomeScreen(),
+        home: const SplashScreen(),
       ),
     );
   }
