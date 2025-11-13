@@ -1,29 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../model/recent_activity_model.dart';
 
 class RecentActivities extends StatelessWidget {
-  const RecentActivities({super.key});
+  final List<RecentActivityModel> activities;
 
-  final List<Map<String, String>> activities = const [
-    {
-      'icon': 'assets/icons/call.png',
-      'title': 'Call with John Doe',
-      'time': '4hr',
-    },
-    {
-      'icon': 'assets/icons/call.png',
-      'title': 'Follow-up Call',
-      'time': '2hr',
-    },
-    {
-      'icon': 'assets/icons/call.png',
-      'title': 'Call with Client',
-      'time': '1hr',
-    },
-  ];
+  const RecentActivities({Key? key, required this.activities}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    if (activities.isEmpty) {
+      return const Text("No recent activities found");
+    }
+
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -32,9 +21,9 @@ class RecentActivities extends StatelessWidget {
       itemBuilder: (context, index) {
         final item = activities[index];
         return _ActivityCard(
-          iconPath: item['icon']!,
-          title: item['title']!,
-          time: item['time']!,
+          title: item.title,
+          time: "${item.dateTime.hour}:${item.dateTime.minute.toString().padLeft(2,'0')}",
+          status: item.status,
         );
       },
     );
@@ -42,21 +31,21 @@ class RecentActivities extends StatelessWidget {
 }
 
 class _ActivityCard extends StatelessWidget {
-  final String iconPath;
   final String title;
   final String time;
+  final String status;
 
   const _ActivityCard({
     Key? key,
-    required this.iconPath,
     required this.title,
     required this.time,
+    required this.status,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 70, // increased height for title + time
+      height: 70,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -71,47 +60,35 @@ class _ActivityCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // Icon
           Image.asset(
-            iconPath,
+            'assets/icons/call.png', // you can make dynamic based on type
             width: 30,
             height: 30,
             fit: BoxFit.contain,
           ),
           const SizedBox(width: 12),
-
-          // Title and time stacked vertically
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: GoogleFonts.montserrat(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 14,
-                  ),
-                ),
-                Text(
-                  time,
-                  style: GoogleFonts.montserrat(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 12,
-                    color: Colors.grey[600],
-                  ),
-                ),
+                Text(title,
+                    style: GoogleFonts.montserrat(
+                        fontWeight: FontWeight.w600, fontSize: 14)),
+                Text(time,
+                    style: GoogleFonts.montserrat(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 12,
+                        color: Colors.grey[600])),
               ],
             ),
           ),
-
           Text(
-            'Scheduled',
+            status,
             style: GoogleFonts.montserrat(
-              fontWeight: FontWeight.w400,
-              fontSize: 12,
-              color: Colors.grey[600],
-            ),
+                fontWeight: FontWeight.w400,
+                fontSize: 12,
+                color: Colors.grey[600]),
           ),
         ],
       ),

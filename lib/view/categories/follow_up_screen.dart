@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
-import 'package:flutter_app/widgets/reminder_list.dart';
+import 'package:flutter_app/widgets/recent_activities.dart';
 import 'package:flutter_app/widgets/utlis/app_ui.dart';
 import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
 import 'package:provider/provider.dart';
+
+import '../../provider/recent_activity_provider.dart';
 
 class FollowUpScreen extends StatefulWidget {
   const FollowUpScreen({super.key});
@@ -15,29 +17,32 @@ class FollowUpScreen extends StatefulWidget {
 class _FollowUpScreenState extends State<FollowUpScreen> {
   String searchQuery = "";
   final String category = "Follow Up";
+  // Access providers here
+  late final reminderProvider = Provider.of<ReminderProvider>(context);
+  late final activityProvider = Provider.of<RecentActivityProvider>(context);
 
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<ReminderProvider>(context);
 
-    return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(166),
-        child: CustomAppBar(
-          title: "Follow Up",
-          onSearchChanged: (value) {
-            setState(() {
-              searchQuery = value;
-            });
-          },
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(166),
+          child: CustomAppBar(
+            title: "Follow Up",
+            onSearchChanged: (value) {
+              setState(() {
+                searchQuery = value;
+              });
+            },
+          ),
         ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(screenPadding),
-        child: ReminderListWidget(
-          selectedCategoryFilter: category,
-          searchQuery: searchQuery,
-          remindersOverride: provider.reminders, // live data
+        body: Padding(
+          padding: const EdgeInsets.all(screenPadding),
+          child:
+          RecentActivities(activities: activityProvider.activities),
         ),
       ),
     );

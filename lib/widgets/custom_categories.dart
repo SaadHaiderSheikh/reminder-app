@@ -28,10 +28,11 @@ class CustomCategories extends StatelessWidget {
     // Category items with real data
     final categoryItems = [
       {'icon': 'assets/icons/lead.png', 'title': 'Lead', 'count': countByCategory('Lead')},
-      {'icon': 'assets/icons/analysis.png', 'title': 'Lead Status', 'count': countByCategory('Follow Up')},
+      {'icon': 'assets/icons/analysis.png', 'title': 'Lead Status', 'count': reminders.length}, // total leads
       {'icon': 'assets/icons/closed.png', 'title': 'Closed', 'count': countByCategory('Closed')},
       {'icon': 'assets/icons/follow.png', 'title': 'Follow Up', 'count': countByCategory('Follow Up')},
     ];
+
 
     return Container(
       width: double.infinity,
@@ -66,9 +67,6 @@ class CustomCategories extends StatelessWidget {
             },
           );
         }).toList(),
-
-
-
       ),
     );
   }

@@ -162,10 +162,74 @@ class LoginScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 40),
-
                     /// Bottom Row
+                    // Center(
+                    //   child: ConstrainedBox(
+                    //     constraints: const BoxConstraints(
+                    //       maxWidth: 300,
+                    //       maxHeight: 30,
+                    //     ),
+                    //     child: FittedBox(
+                    //       fit: BoxFit.scaleDown,
+                    //       alignment: Alignment.center,
+                    //       child: Row(
+                    //         mainAxisAlignment: MainAxisAlignment.center,
+                    //         children: [
+                    //           TextButton(
+                    //             style: TextButton.styleFrom(
+                    //               padding: EdgeInsets.zero,
+                    //               minimumSize: Size.zero,
+                    //               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    //             ),
+                    //             onPressed: () {
+                    //               Navigator.push(context, MaterialPageRoute(builder: (context) => Dashboard(),));
+                    //             },
+                    //             child:  Text(
+                    //               "Join as a Guest",
+                    //               style: GoogleFonts.poppins(
+                    //                 fontSize: 14,
+                    //                 fontWeight: FontWeight.w500,
+                    //                 decoration: TextDecoration.underline,
+                    //                 color: Colors.black,
+                    //               ),
+                    //             ),
+                    //           ),
+                    //           const SizedBox(width: 10),
+                    //           Container(
+                    //             width: 1,
+                    //             height: 16,
+                    //             color: Colors.grey,
+                    //           ),
+                    //           const SizedBox(width: 10),
+                    //           TextButton(
+                    //             style: TextButton.styleFrom(
+                    //               padding: EdgeInsets.zero,
+                    //               minimumSize: Size.zero,
+                    //               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    //             ),
+                    //             onPressed: () {
+                    //               Navigator.push(
+                    //                 context,
+                    //                 MaterialPageRoute(
+                    //                     builder: (context) => const SignupScreen()),
+                    //               );
+                    //             },
+                    //             child:  Text(
+                    //               "Register for an account",
+                    //               style: GoogleFonts.poppins(
+                    //                 fontSize: 14,
+                    //                 fontWeight: FontWeight.w500,
+                    //                 decoration: TextDecoration.underline,
+                    //                 color: Colors.black,
+                    //               ),
+                    //             ),
+                    //           ),
+                    //         ],
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
                     Center(
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(
@@ -178,6 +242,14 @@ class LoginScreen extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
+                              Text(
+                                "Don't have account?",
+                                style: GoogleFonts.poppins(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black87,
+                                ),
+                              ),
                               TextButton(
                                 style: TextButton.styleFrom(
                                   padding: EdgeInsets.zero,
@@ -185,45 +257,15 @@ class LoginScreen extends StatelessWidget {
                                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                 ),
                                 onPressed: () {
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => Dashboard(),));
+                                  Navigator.push(context,MaterialPageRoute(builder: (context) => SignupScreen(),) ); // Go back to sign up
                                 },
-                                child:  Text(
-                                  "Join as a Guest",
+                                child: Text(
+                                  "Signup",
                                   style: GoogleFonts.poppins(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w500,
                                     decoration: TextDecoration.underline,
-                                    color: Colors.black,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              Container(
-                                width: 1,
-                                height: 16,
-                                color: Colors.grey,
-                              ),
-                              const SizedBox(width: 10),
-                              TextButton(
-                                style: TextButton.styleFrom(
-                                  padding: EdgeInsets.zero,
-                                  minimumSize: Size.zero,
-                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                ),
-                                onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => const SignupScreen()),
-                                  );
-                                },
-                                child:  Text(
-                                  "Register for an account",
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                    decoration: TextDecoration.underline,
-                                    color: Colors.black,
+                                    color: Color(0xFF2F80ED),
                                   ),
                                 ),
                               ),

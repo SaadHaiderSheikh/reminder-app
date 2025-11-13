@@ -3,8 +3,8 @@ import 'package:flutter_app/provider/reminder_provider.dart';
 import 'package:flutter_app/widgets/utlis/app_spacing.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'filter_card.dart'; // import your FilterCard here
 
-/// A reusable summary card widget with dynamic counts
 class CustomSummaryContainer extends StatelessWidget {
   final String title;
   final String summary;
@@ -30,7 +30,7 @@ class CustomSummaryContainer extends StatelessWidget {
         return Container(
           padding: const EdgeInsets.all(16.0),
           decoration: BoxDecoration(
-            color: const Color(0xFFFFFFFF),
+            color: Colors.white,
             borderRadius: BorderRadius.circular(12.0),
             boxShadow: [
               BoxShadow(
@@ -43,7 +43,7 @@ class CustomSummaryContainer extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Row 1: Title + icon
+              // Row 1: Title + Filter Icon
               Row(
                 children: [
                   Expanded(
@@ -55,10 +55,13 @@ class CustomSummaryContainer extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Image.asset(
-                    'assets/icons/summary.png',
-                    width: 16,
-                    height: 16,
+                  GestureDetector(
+                    onTap: () => _showFilterDialog(context),
+                    child: Image.asset(
+                      'assets/icons/summary.png', // your filter icon
+                      width: 16,
+                      height: 16,
+                    ),
                   ),
                 ],
               ),
@@ -94,7 +97,7 @@ class CustomSummaryContainer extends StatelessWidget {
               const Divider(height: 1),
               gapH10,
 
-              // Row 3: 5-column stats
+              // Row 3: Stats
               Row(
                 children: [
                   _StatColumn(label: 'Total Lead', value: totalLeads.toString()),
@@ -114,6 +117,41 @@ class CustomSummaryContainer extends StatelessWidget {
       },
     );
   }
+
+  /// Show filter card dialog centered
+  void _showFilterDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (_) => Dialog(
+        backgroundColor: Colors.transparent,
+        child: Center(
+          child: FilterCard(
+            industries: ['IT', 'Finance', 'Health'],
+            businesses: ['Business A', 'Business B', 'Business C'],
+            leadStatuses: ['Hot', 'Warm', 'Cold'],
+            onCancel: () => Navigator.pop(context),
+            onApply: ({
+              industry,
+              business,
+              leadStatus,
+              fromDate,
+              fromTime,
+              toDate,
+              toTime,
+            }) {
+              // handle filtered values here
+              print('Selected Industry: $industry');
+              print('Selected Business: $business');
+              print('Selected Lead Status: $leadStatus');
+              print('From: $fromDate $fromTime');
+              print('To: $toDate $toTime');
+              Navigator.pop(context);
+            },
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _StatColumn extends StatelessWidget {
@@ -129,27 +167,25 @@ class _StatColumn extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // Label
           Text(
             label,
             textAlign: TextAlign.center,
-            maxLines: 1, // single line
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
             softWrap: false,
             style: GoogleFonts.montserrat(
               fontWeight: FontWeight.w600,
-              fontSize: 12, // smaller size
+              fontSize: 12,
               letterSpacing: 0.1,
             ),
           ),
           const SizedBox(height: 4),
-          // Value
           Text(
             value,
             textAlign: TextAlign.center,
             style: GoogleFonts.montserrat(
               fontWeight: FontWeight.w500,
-              fontSize: 20, // value size remains readable
+              fontSize: 20,
               height: 1.0,
               color: Colors.blueAccent,
             ),
@@ -159,10 +195,6 @@ class _StatColumn extends StatelessWidget {
     );
   }
 }
-
-
-
-
 
 class _StackedAvatars extends StatelessWidget {
   final List<ImageProvider>? avatars;

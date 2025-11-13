@@ -119,7 +119,11 @@ void showReminderFormDialog(
                   prefixIcon: const Icon(CupertinoIcons.building_2_fill,
                       color: Colors.blueAccent)),
               const SizedBox(height: 10),
-
+              _buildField("Phone", phone,
+                  keyboardType: TextInputType.phone,
+                  prefixIcon: const Icon(CupertinoIcons.phone,
+                      color: Colors.blueAccent)),
+              const SizedBox(height: 10),
               _buildField("Business", business,
                   prefixIcon: const Icon(CupertinoIcons.chart_bar_square_fill,
                       color: Colors.blueAccent)),
@@ -254,12 +258,6 @@ void showReminderFormDialog(
               ),
               const SizedBox(height: 10),
 
-              _buildField("Phone", phone,
-                  keyboardType: TextInputType.phone,
-                  prefixIcon: const Icon(CupertinoIcons.phone,
-                      color: Colors.blueAccent)),
-              const SizedBox(height: 10),
-
               _buildField("Email", email,
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: const Icon(CupertinoIcons.mail,
@@ -285,25 +283,25 @@ void showReminderFormDialog(
               const SizedBox(height: 20),
 
               // Category Dropdown
-              DropdownButtonFormField<String>(
-                value: selectedCategory,
-                items: const [
-                  DropdownMenuItem(value: 'Lead', child: Text('Lead')),
-                  DropdownMenuItem(
-                      value: 'Follow Up', child: Text('Follow Up')),
-                  DropdownMenuItem(value: 'Closed', child: Text('Closed')),
-                ],
-                onChanged: (v) => selectedCategory = v!,
-                decoration: InputDecoration(
-                  labelText: 'Category',
-                  filled: true,
-                  fillColor: Colors.white,
-                  contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                  border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12)),
-                ),
-              ),
+              // DropdownButtonFormField<String>(
+              //   value: selectedCategory,
+              //   items: const [
+              //     DropdownMenuItem(value: 'Lead', child: Text('Lead')),
+              //     DropdownMenuItem(
+              //         value: 'Follow Up', child: Text('Follow Up')),
+              //     DropdownMenuItem(value: 'Closed', child: Text('Closed')),
+              //   ],
+              //   onChanged: (v) => selectedCategory = v!,
+              //   decoration: InputDecoration(
+              //     labelText: 'Category',
+              //     filled: true,
+              //     fillColor: Colors.white,
+              //     contentPadding:
+              //     const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              //     border: OutlineInputBorder(
+              //         borderRadius: BorderRadius.circular(12)),
+              //   ),
+              // ),
               const SizedBox(height: 20),
 
               Row(

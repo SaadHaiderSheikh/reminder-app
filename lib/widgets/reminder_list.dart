@@ -19,17 +19,35 @@ class ReminderListWidget extends StatelessWidget {
   });
 
   List<Reminder> _filtered(List<Reminder> list) {
-    var filtered = list.where((r) =>
+    var filtered = list
+        .where((r) =>
     r.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
         r.company.toLowerCase().contains(searchQuery.toLowerCase()) ||
-        r.email.toLowerCase().contains(searchQuery.toLowerCase())
-    ).toList();
+        r.email.toLowerCase().contains(searchQuery.toLowerCase()))
+        .toList();
 
     if (selectedCategoryFilter.isNotEmpty) {
-      filtered = filtered.where((r) => r.category == selectedCategoryFilter).toList();
+      filtered =
+          filtered.where((r) => r.category == selectedCategoryFilter).toList();
     }
 
     return filtered;
+  }
+
+  /// 🔹 Map lead status to colors dynamically
+  Color _getStatusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'hot':
+        return Colors.redAccent;
+      case 'warm':
+        return Colors.orangeAccent;
+      case 'cold':
+        return Colors.blueAccent;
+      case 'closed':
+        return Colors.grey;
+      default:
+        return Colors.green;
+    }
   }
 
   @override
@@ -61,18 +79,52 @@ class ReminderListWidget extends StatelessWidget {
           ),
           elevation: 2,
           child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            contentPadding:
+            const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             leading: CircleAvatar(
               radius: 25,
-              backgroundImage: AssetImage('assets/images/avatar.jpg'), // Default avatar
+              backgroundImage: AssetImage('assets/images/avatar.jpg'),
             ),
             title: Text(
               r.name,
               style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
             ),
-            subtitle: Text(
-              r.company,
-              style: GoogleFonts.poppins(fontSize: 13, color: Colors.grey[700]),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  r.company,
+                  style: GoogleFonts.poppins(
+                    fontSize: 13,
+                    color: Colors.grey[700],
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    // 🔹 Small colored dot for lead status
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: _getStatusColor(r.leadStatus ?? ''),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      r.leadStatus?.isNotEmpty == true
+                          ? r.leadStatus!
+                          : 'Unknown',
+                      style: GoogleFonts.poppins(
+                        fontSize: 12,
+                        color: _getStatusColor(r.leadStatus ?? ''),
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
@@ -89,6 +141,7 @@ class ReminderListWidget extends StatelessWidget {
                     height: 20,
                   ),
                 ),
+                const SizedBox(width: 8),
                 GestureDetector(
                   onTap: () => showReminderFormDialog(
                     context,
@@ -101,6 +154,7 @@ class ReminderListWidget extends StatelessWidget {
                     height: 20,
                   ),
                 ),
+                const SizedBox(width: 8),
                 GestureDetector(
                   onTap: () => provider.deleteReminder(r),
                   child: Image.asset(
@@ -111,7 +165,6 @@ class ReminderListWidget extends StatelessWidget {
                 ),
               ],
             ),
-
             onTap: () => showReminderDetailsDialog(context, r),
           ),
         );

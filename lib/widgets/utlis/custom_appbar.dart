@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app/widgets/filter_card.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'app_spacing.dart';
@@ -49,6 +50,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                       color: Colors.white,
                     ),
                   ),
+                ),
+              ),
+              GestureDetector(
+                onTap: () => _showFilterDialog(context),
+                child: Image.asset(
+                  "assets/icons/summary.png",
+                  width: 25,
+                  height: 25,
+                  color: Colors.white,
+
                 ),
               ),
               Image.asset(
@@ -108,4 +119,37 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
     );
   }
+}
+void _showFilterDialog(BuildContext context) {
+  showDialog(
+    context: context,
+    builder: (_) => Dialog(
+      backgroundColor: Colors.transparent,
+      child: Center(
+        child: FilterCard(
+          industries: ['IT', 'Finance', 'Health'],
+          businesses: ['Business A', 'Business B', 'Business C'],
+          leadStatuses: ['Hot', 'Warm', 'Cold'],
+          onCancel: () => Navigator.pop(context),
+          onApply: ({
+            industry,
+            business,
+            leadStatus,
+            fromDate,
+            fromTime,
+            toDate,
+            toTime,
+          }) {
+            // handle filtered values here
+            print('Selected Industry: $industry');
+            print('Selected Business: $business');
+            print('Selected Lead Status: $leadStatus');
+            print('From: $fromDate $fromTime');
+            print('To: $toDate $toTime');
+            Navigator.pop(context);
+          },
+        ),
+      ),
+    ),
+  );
 }

@@ -21,24 +21,27 @@ class _LeadScreenState extends State<LeadScreen> {
     // Use the existing ReminderProvider
     final provider = Provider.of<ReminderProvider>(context);
 
-    return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(166),
-        child: CustomAppBar(
-          title: "Leads",
-          onSearchChanged: (value) {
-            setState(() {
-              searchQuery = value;
-            });
-          },
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(166),
+          child: CustomAppBar(
+            title: "Leads",
+            onSearchChanged: (value) {
+              setState(() {
+                searchQuery = value;
+              });
+            },
+          ),
         ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(screenPadding),
-        child: ReminderListWidget(
-          selectedCategoryFilter: 'Lead',
-          searchQuery: searchQuery,
-          remindersOverride: provider.reminders, // live data
+        body: Padding(
+          padding: const EdgeInsets.all(screenPadding),
+          child: ReminderListWidget(
+            selectedCategoryFilter: 'Lead',
+            searchQuery: searchQuery,
+            remindersOverride: provider.reminders, // live data
+          ),
         ),
       ),
     );

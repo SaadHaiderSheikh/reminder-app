@@ -20,24 +20,27 @@ class _ClosedScreenState extends State<ClosedScreen> {
   Widget build(BuildContext context) {
     final provider = Provider.of<ReminderProvider>(context);
 
-    return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(166),
-        child: CustomAppBar(
-          title: "Closed",
-          onSearchChanged: (value) {
-            setState(() {
-              searchQuery = value;
-            });
-          },
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(166),
+          child: CustomAppBar(
+            title: "Closed",
+            onSearchChanged: (value) {
+              setState(() {
+                searchQuery = value;
+              });
+            },
+          ),
         ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(screenPadding),
-        child: ReminderListWidget(
-          selectedCategoryFilter: category,
-          searchQuery: searchQuery,
-          remindersOverride: provider.reminders, // live data
+        body: Padding(
+          padding: const EdgeInsets.all(screenPadding),
+          child: ReminderListWidget(
+            selectedCategoryFilter: category,
+            searchQuery: searchQuery,
+            remindersOverride: provider.reminders, // live data
+          ),
         ),
       ),
     );

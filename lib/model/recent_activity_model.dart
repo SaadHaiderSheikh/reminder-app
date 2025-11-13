@@ -1,4 +1,4 @@
-class RecentActivity {
+class RecentActivityModel {
   final String id; // unique identifier
   final String title; // e.g., "Call with John Doe"
   final String type; // "Call", "Meeting", etc.
@@ -6,7 +6,7 @@ class RecentActivity {
   final String status; // "Scheduled", "Completed", "Missed"
   final String? notes; // optional notes
 
-  RecentActivity({
+  RecentActivityModel({
     required this.id,
     required this.title,
     required this.type,
@@ -16,8 +16,8 @@ class RecentActivity {
   });
 
   // Factory constructor to create from JSON
-  factory RecentActivity.fromJson(Map<String, dynamic> json) {
-    return RecentActivity(
+  factory RecentActivityModel.fromJson(Map<String, dynamic> json) {
+    return RecentActivityModel(
       id: json['id'] as String,
       title: json['title'] as String,
       type: json['type'] as String,

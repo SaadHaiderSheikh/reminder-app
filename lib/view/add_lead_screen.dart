@@ -20,63 +20,66 @@ class _AddLeadScreenState extends State<AddLeadScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(
-        title: "Leads",
-        onSearchChanged: (val) => setState(() => searchQuery = val),
-      ),
-      body: Column(
-        children: [
-          // 🗂 Reminder List (show all categories, filtered by search)
-          Expanded(
-            child: Consumer<ReminderProvider>(
-              builder: (context, provider, _) {
-                // Show all reminders matching searchQuery
-                final filteredReminders = provider.reminders
-                    .where((r) =>
-                r.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
-                    r.company.toLowerCase().contains(searchQuery.toLowerCase()) ||
-                    r.email.toLowerCase().contains(searchQuery.toLowerCase()) ||
-                    r.notes.toLowerCase().contains(searchQuery.toLowerCase()))
-                    .toList();
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        appBar: CustomAppBar(
+          title: "Leads",
+          onSearchChanged: (val) => setState(() => searchQuery = val),
+        ),
+        body: Column(
+          children: [
+            // 🗂 Reminder List (show all categories, filtered by search)
+            Expanded(
+              child: Consumer<ReminderProvider>(
+                builder: (context, provider, _) {
+                  // Show all reminders matching searchQuery
+                  final filteredReminders = provider.reminders
+                      .where((r) =>
+                  r.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
+                      r.company.toLowerCase().contains(searchQuery.toLowerCase()) ||
+                      r.email.toLowerCase().contains(searchQuery.toLowerCase()) ||
+                      r.notes.toLowerCase().contains(searchQuery.toLowerCase()))
+                      .toList();
 
-                return ReminderListWidget(
-                  selectedCategoryFilter: '', // empty string to show all
-                  searchQuery: searchQuery,
-                 // timeFormat: timeFormat,
-                  remindersOverride: filteredReminders, // pass filtered list
-                );
-              },
+                  return ReminderListWidget(
+                    selectedCategoryFilter: '', // empty string to show all
+                    searchQuery: searchQuery,
+                   // timeFormat: timeFormat,
+                    remindersOverride: filteredReminders, // pass filtered list
+                  );
+                },
+              ),
             ),
-          ),
 
-          // ➕ Add Button
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () => showReminderFormDialog(context, onSave: (_) {}),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blueAccent,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+            // ➕ Add Button
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => showReminderFormDialog(context, onSave: (_) {}),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blueAccent,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
-                ),
-                child: Text(
-                  "Add Lead",
-                  style: GoogleFonts.poppins(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
+                  child: Text(
+                    "Add Lead",
+                    style: GoogleFonts.poppins(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          gapH16,
-        ],
+            gapH16,
+          ],
+        ),
       ),
     );
   }
