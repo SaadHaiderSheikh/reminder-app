@@ -70,10 +70,21 @@ class CustomSummaryContainer extends StatelessWidget {
               // Row 2: Icon + summary + avatars
               Row(
                 children: [
-                  Image.asset(
-                    'assets/icons/analysis.png',
+                  Container(
                     width: 29,
                     height: 29,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF011640), // background color #011640
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Center(
+                      child: Image.asset(
+                        'assets/icons/analysis1.png',
+                        width: 14.66,   // icon width
+                        height: 14.63,  // icon height
+                        fit: BoxFit.contain,
+                      ),
+                    ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -101,8 +112,6 @@ class CustomSummaryContainer extends StatelessWidget {
               Row(
                 children: [
                   _StatColumn(label: 'Total Lead', value: totalLeads.toString()),
-                  const _VerticalDivider(),
-                  _StatColumn(label: 'Leads', value: leads.toString()),
                   const _VerticalDivider(),
                   _StatColumn(label: 'Follow Ups', value: followUps.toString()),
                   const _VerticalDivider(),
@@ -168,15 +177,16 @@ class _StatColumn extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text(
-            label,
-            textAlign: TextAlign.center,
+            label.toUpperCase(), // text-transform: uppercase
             maxLines: 1,
-            overflow: TextOverflow.ellipsis,
             softWrap: false,
+            overflow: TextOverflow.visible,
+            textAlign: TextAlign.center,
             style: GoogleFonts.montserrat(
-              fontWeight: FontWeight.w600,
-              fontSize: 12,
-              letterSpacing: 0.1,
+              fontWeight: FontWeight.w700,      // font-weight: 700 (Bold)
+              fontSize: 9,                      // font-size: 9px
+              height: 24 / 9,                   // line-height: 24px
+              letterSpacing: 0.15,              // letter-spacing: 0.15px
             ),
           ),
           const SizedBox(height: 4),
@@ -210,7 +220,7 @@ class _StackedAvatars extends StatelessWidget {
           const AssetImage('assets/images/avatar.jpg'),
         ];
 
-    const double size = 36;
+    const double size = 30;
     const double overlap = 18;
 
     return SizedBox(

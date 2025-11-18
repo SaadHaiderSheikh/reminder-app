@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_app/view/profile_screen.dart';
 import 'package:flutter_app/view/setting_screen.dart';
-
 import 'add_lead_screen.dart';
 import 'home_screen.dart';
 
@@ -19,49 +18,58 @@ class _DashboardState extends State<Dashboard> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const AddLeadScreen(),
-     SettingsScreen(),
+    const SettingsScreen(),
     const ProfileScreen(),
   ];
+
+  // Asset paths for icons
+  final List<String> _iconPaths = [
+    "assets/icons/home.png",
+    "assets/icons/add.png",
+    "assets/icons/setting.png",
+    "assets/icons/user.png",
+  ];
+
+  final List<String> _labels = [
+    "Home",
+    "Add Lead",
+    "Settings",
+    "Profile",
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
-      // Body changes based on selected tab
       body: _screens[_currentIndex],
 
-      // Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: const Color(0xFF2F80ED),
-        unselectedItemColor: Colors.grey,
+        selectedItemColor: const Color(0xFF2F80ED), // blue
+        unselectedItemColor: Colors.black,           // default black
         onTap: (index) {
           setState(() {
             _currentIndex = index;
           });
         },
-        items: [
-          BottomNavigationBarItem(
-            icon:Icon(CupertinoIcons.home),
-            label: "Home",
-          ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.add_circle_outline),
-            label: "Add Lead",
-          ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: "Settings",
-          ),
-          const BottomNavigationBarItem(
-            icon: Icon(CupertinoIcons.person),
-            label: "Profile",
-          ),
-        ],
+        items: List.generate(_iconPaths.length, (index) {
+          return BottomNavigationBarItem(
+            icon: Image.asset(
+              _iconPaths[index],
+              width: 24,
+              height: 24,
+              color: _currentIndex == index
+                  ? const Color(0xFF2F80ED)
+                  : Colors.black,
+            ),
+            label: _labels[index],
+          );
+        }),
       ),
     );
   }
 }
+
 // import 'package:flutter/material.dart';
 // import 'package:flutter_app/provider/reminder_provider.dart';
 // import 'package:flutter_app/widgets/form_dialog.dart';

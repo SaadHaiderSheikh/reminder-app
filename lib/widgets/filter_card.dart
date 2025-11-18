@@ -10,9 +10,7 @@ class FilterCard extends StatefulWidget {
   String? business,
   String? leadStatus,
   DateTime? fromDate,
-  TimeOfDay? fromTime,
   DateTime? toDate,
-  TimeOfDay? toTime,
   }) onApply;
   final VoidCallback onCancel;
 
@@ -34,227 +32,175 @@ class _FilterCardState extends State<FilterCard> {
   String? selectedBusiness;
   String? selectedLeadStatus;
   DateTime? fromDate;
-  TimeOfDay? fromTime;
   DateTime? toDate;
-  TimeOfDay? toTime;
+
+  final statusColors = {
+    'Hot': Colors.red,
+    'Warm': Colors.orange,
+    'Cold': Colors.blue,
+  };
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 301,
-      height: 350,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 🔹 Industry
-          Text('Industry',
-              style: GoogleFonts.montserrat(
-                  fontSize: 14, fontWeight: FontWeight.w600)),
-          const SizedBox(height: 4),
-          _buildDropdown(
-            value: selectedIndustry,
-            items: widget.industries,
-            onChanged: (val) => setState(() => selectedIndustry = val),
-          ),
-          const SizedBox(height: 8),
-
-          // 🔹 Business
-          Text('Business',
-              style: GoogleFonts.montserrat(
-                  fontSize: 14, fontWeight: FontWeight.w600)),
-          const SizedBox(height: 4),
-          _buildDropdown(
-            value: selectedBusiness,
-            items: widget.businesses,
-            onChanged: (val) => setState(() => selectedBusiness = val),
-          ),
-          const SizedBox(height: 8),
-
-          // 🔹 Lead Status
-          Text('Lead Status',
-              style: GoogleFonts.montserrat(
-                  fontSize: 14, fontWeight: FontWeight.w600)),
-          const SizedBox(height: 4),
-          _buildDropdown(
-            value: selectedLeadStatus,
-            items: widget.leadStatuses,
-            onChanged: (val) => setState(() => selectedLeadStatus = val),
-          ),
-          const SizedBox(height: 8),
-          Text('Date & Time',
-              style: GoogleFonts.montserrat(
-                  fontSize: 14, fontWeight: FontWeight.w600)),
-          // 🔹 Date & Time Rows
-          Row(
-            children: [
-              Expanded(
-                  child: _buildDatePicker(
-                      'From Date', fromDate, (date) => setState(() => fromDate = date))),
-              const SizedBox(width: 8),
-              Expanded(
-                  child: _buildTimePicker(
-                      'From Time', fromTime, (time) => setState(() => fromTime = time))),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                  child: _buildDatePicker(
-                      'To Date', toDate, (date) => setState(() => toDate = date))),
-              const SizedBox(width: 8),
-              Expanded(
-                  child: _buildTimePicker(
-                      'To Time', toTime, (time) => setState(() => toTime = time))),
-            ],
-          ),
-
-          const Spacer(),
-
-          // 🔹 Buttons Row
-          Row(
-            children: [
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: widget.onCancel,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.grey[300],
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8)),
-                    padding: const EdgeInsets.symmetric(vertical: 8),
+    return SingleChildScrollView(
+      child: Container(
+        width: 301,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: SizedBox(
+                width: 153,
+                height: 20,
+                child: Text(
+                  'Filters',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.montserrat(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                    color: Colors.black,
                   ),
-                  child: Text('Cancel',
-                      style: GoogleFonts.montserrat(
-                          fontSize: 11, fontWeight: FontWeight.w500)),
                 ),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: () {
-                    widget.onApply(
-                      industry: selectedIndustry,
-                      business: selectedBusiness,
-                      leadStatus: selectedLeadStatus,
-                      fromDate: fromDate,
-                      fromTime: fromTime,
-                      toDate: toDate,
-                      toTime: toTime,
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blueAccent,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8)),
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                  ),
-                  child: Text('Apply',
-                      style: GoogleFonts.montserrat(
-                        color: Colors.white,
-                          fontSize: 11, fontWeight: FontWeight.w500)),
+            ),
+            const SizedBox(height: 16),
+
+            Text('Industry', style: GoogleFonts.montserrat(fontSize: 14, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 4),
+            _buildDropdown(widget.industries, selectedIndustry, (val) => setState(() => selectedIndustry = val)),
+            const SizedBox(height: 8),
+
+            Text('Business', style: GoogleFonts.montserrat(fontSize: 14, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 4),
+            _buildDropdown(widget.businesses, selectedBusiness, (val) => setState(() => selectedBusiness = val)),
+            const SizedBox(height: 8),
+
+            Text('Lead Status', style: GoogleFonts.montserrat(fontSize: 14, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 4),
+            _buildLeadStatusDropdown(),
+            const SizedBox(height: 8),
+
+            Text('Date', style: GoogleFonts.montserrat(fontSize: 14, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                Expanded(
+                  child: _buildDatePicker('From Date', fromDate, (date) => setState(() => fromDate = date)),
                 ),
-              ),
-            ],
-          )
-        ],
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _buildDatePicker('To Date', toDate, (date) => setState(() => toDate = date)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: widget.onCancel,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.grey[300],
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                    ),
+                    child: Text('Cancel', style: GoogleFonts.montserrat(fontSize: 11, fontWeight: FontWeight.w500)),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      widget.onApply(
+                        industry: selectedIndustry,
+                        business: selectedBusiness,
+                        leadStatus: selectedLeadStatus,
+                        fromDate: fromDate,
+                        toDate: toDate,
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blueAccent,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                    ),
+                    child: Text('Apply', style: GoogleFonts.montserrat(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w500)),
+                  ),
+                ),
+              ],
+            )
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildDropdown({
-    required String? value,
-    required List<String> items,
-    required Function(String?) onChanged,
-  }) {
+  Widget _buildDropdown(List<String> items, String? value, Function(String?) onChanged) {
     return Container(
       width: 280,
       height: 30,
       padding: const EdgeInsets.symmetric(horizontal: 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: Colors.grey.shade400, width: 1),
-      ),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), border: Border.all(color: Colors.grey.shade400, width: 1)),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: value,
           hint: const Text('Select'),
-          items: items
-              .map((e) => DropdownMenuItem(
-            value: e,
-            child: Text(
-              e,
-              style: GoogleFonts.montserrat(
-                  fontSize: 11, fontWeight: FontWeight.w500),
-            ),
-          ))
-              .toList(),
+          items: items.map((e) => DropdownMenuItem(value: e, child: Text(e, style: GoogleFonts.montserrat(fontSize: 11, fontWeight: FontWeight.w500)))).toList(),
           onChanged: onChanged,
           isExpanded: true,
-          style: GoogleFonts.montserrat(
-            fontSize: 11,
-            fontWeight: FontWeight.w500,
-            color: Colors.black,
-          ),
         ),
       ),
     );
   }
 
-  Widget _buildDatePicker(
-      String label, DateTime? date, Function(DateTime) onSelected) {
+  Widget _buildLeadStatusDropdown() {
+    final statusColors = {'Hot': Colors.red, 'Warm': Colors.orange, 'Cold': Colors.blue};
+    return Container(
+      width: 280,
+      height: 30,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), border: Border.all(color: Colors.grey.shade400, width: 1)),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          value: selectedLeadStatus,
+          hint: const Text('Select'),
+          items: widget.leadStatuses.map((status) {
+            return DropdownMenuItem(
+              value: status,
+              child: Row(
+                children: [
+                  Container(width: 8, height: 8, margin: const EdgeInsets.only(right: 8), decoration: BoxDecoration(color: statusColors[status] ?? Colors.grey, shape: BoxShape.circle)),
+                  Text(status, style: GoogleFonts.montserrat(fontSize: 11, fontWeight: FontWeight.w500)),
+                ],
+              ),
+            );
+          }).toList(),
+          onChanged: (val) => setState(() => selectedLeadStatus = val),
+          isExpanded: true,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDatePicker(String label, DateTime? date, Function(DateTime) onSelected) {
     return GestureDetector(
       onTap: () async {
-        final selected = await showDatePicker(
-          context: context,
-          initialDate: date ?? DateTime.now(),
-          firstDate: DateTime(2000),
-          lastDate: DateTime(2100),
-        );
+        final selected = await showDatePicker(context: context, initialDate: date ?? DateTime.now(), firstDate: DateTime(2000), lastDate: DateTime(2100));
         if (selected != null) onSelected(selected);
       },
       child: Container(
         width: 280,
         height: 26,
         padding: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(4),
-          border: Border.all(color: Colors.grey.shade400, width: 1),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), border: Border.all(color: Colors.grey.shade400, width: 1)),
         alignment: Alignment.centerLeft,
-        child: Text(
-          date != null ? '${date.day}/${date.month}/${date.year}' : label,
-          style: GoogleFonts.montserrat(fontSize: 11, fontWeight: FontWeight.w500),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTimePicker(
-      String label, TimeOfDay? time, Function(TimeOfDay) onSelected) {
-    return GestureDetector(
-      onTap: () async {
-        final selected =
-        await showTimePicker(context: context, initialTime: time ?? TimeOfDay.now());
-        if (selected != null) onSelected(selected);
-      },
-      child: Container(
-        width: 280,
-        height: 26,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(4),
-          border: Border.all(color: Colors.grey.shade400, width: 1),
-        ),
-        alignment: Alignment.centerLeft,
-        child: Text(
-          time != null ? time.format(context) : label,
-          style: GoogleFonts.montserrat(fontSize: 11, fontWeight: FontWeight.w500),
-        ),
+        child: Text(date != null ? '${date.day}/${date.month}/${date.year}' : label, style: GoogleFonts.montserrat(fontSize: 11, fontWeight: FontWeight.w500)),
       ),
     );
   }

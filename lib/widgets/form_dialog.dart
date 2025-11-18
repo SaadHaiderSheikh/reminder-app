@@ -15,6 +15,7 @@ void showReminderFormDialog(
   final provider = Provider.of<ReminderProvider>(context, listen: false);
   final formKey = GlobalKey<FormState>();
 
+  // Controllers
   final name = TextEditingController(text: reminder?.name ?? '');
   final designation = TextEditingController(text: reminder?.designation ?? '');
   final company = TextEditingController(text: reminder?.company ?? '');
@@ -50,12 +51,11 @@ void showReminderFormDialog(
 
     selectedDay = date;
     selectedTime = time;
-    final formatted = DateFormat(timeFormat).format(
-      DateTime(date.year, date.month, date.day, time.hour, time.minute),
-    );
-    dateTime.text = formatted;
+    dateTime.text = DateFormat(timeFormat)
+        .format(DateTime(date.year, date.month, date.day, time.hour, time.minute));
   }
 
+  // 🔥 NEW UPDATED buildField WITH OPTIONAL VALIDATION
   Widget _buildField(
       String label,
       TextEditingController controller, {
@@ -64,13 +64,12 @@ void showReminderFormDialog(
         Widget? prefixIcon,
         bool readOnly = false,
         VoidCallback? onTap,
+        bool validate = false, // Only true for Name & Phone
       }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label,
-            style: GoogleFonts.poppins(
-                fontWeight: FontWeight.w600, fontSize: 14)),
+        Text(label, style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
         const SizedBox(height: 6),
         CustomTextField(
           controller: controller,
@@ -80,7 +79,12 @@ void showReminderFormDialog(
           prefixIcon: prefixIcon,
           readOnly: readOnly,
           onTap: onTap,
-          validator: (v) => v == null || v.isEmpty ? 'Enter $label' : null,
+          autovalidateMode: validate
+              ? AutovalidateMode.onUserInteraction
+              : AutovalidateMode.disabled,
+          validator: validate
+              ? (v) => v == null || v.isEmpty ? 'Enter $label' : null
+              : null,
         ),
       ],
     );
@@ -92,219 +96,192 @@ void showReminderFormDialog(
       insetPadding: const EdgeInsets.all(16),
       backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Form(
-          key: formKey,
-          child: Column(
-            children: [
-              Text(
+      child: SizedBox(
+        height: MediaQuery.of(context).size.height * 0.8,
+        child: Column(
+          children: [
+            // Title
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(
                 reminder != null ? 'Edit Reminder' : 'Add Reminder',
-                style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.bold, fontSize: 20),
+                style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 20),
               ),
-              const SizedBox(height: 10),
+            ),
 
-              _buildField("Name", name,
-                  prefixIcon: const Icon(CupertinoIcons.person,
-                      color: Colors.blueAccent)),
-              const SizedBox(height: 10),
+            // Scrollable form
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    children: [
+                      // ✅ Name (Validation ON)
+                      _buildField(
+                        "Name",
+                        name,
+                        prefixIcon: const Icon(CupertinoIcons.person, color: Colors.blueAccent),
+                        validate: true,
+                      ),
+                      const SizedBox(height: 10),
 
-              _buildField("Designation", designation,
-                  prefixIcon: const Icon(CupertinoIcons.briefcase,
-                      color: Colors.blueAccent)),
-              const SizedBox(height: 10),
+                      // ❌ No validation
+                      _buildField(
+                        "Designation",
+                        designation,
+                        prefixIcon: const Icon(CupertinoIcons.briefcase, color: Colors.blueAccent),
+                      ),
+                      const SizedBox(height: 10),
 
-              _buildField("Company", company,
-                  prefixIcon: const Icon(CupertinoIcons.building_2_fill,
-                      color: Colors.blueAccent)),
-              const SizedBox(height: 10),
-              _buildField("Phone", phone,
-                  keyboardType: TextInputType.phone,
-                  prefixIcon: const Icon(CupertinoIcons.phone,
-                      color: Colors.blueAccent)),
-              const SizedBox(height: 10),
-              _buildField("Business", business,
-                  prefixIcon: const Icon(CupertinoIcons.chart_bar_square_fill,
-                      color: Colors.blueAccent)),
-              const SizedBox(height: 10),
+                      _buildField(
+                        "Company",
+                        company,
+                        prefixIcon: const Icon(CupertinoIcons.building_2_fill, color: Colors.blueAccent),
+                      ),
+                      const SizedBox(height: 10),
 
-              // ---- Industry Label + Dropdown ----
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Industry",
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
-                      color: Colors.black,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  DropdownButtonFormField<String>(
-                    value: selectedIndustry,
-                    items: const [
-                      DropdownMenuItem(value: 'IT', child: Text('IT')),
-                      DropdownMenuItem(
-                          value: 'Finance', child: Text('Finance')),
-                      DropdownMenuItem(
-                          value: 'Marketing', child: Text('Marketing')),
-                      DropdownMenuItem(
-                          value: 'Education', child: Text('Education')),
-                      DropdownMenuItem(
-                          value: 'Healthcare', child: Text('Healthcare')),
-                      DropdownMenuItem(
-                          value: 'Manufacturing',
-                          child: Text('Manufacturing')),
+                      _buildField(
+                        "Email",
+                        email,
+                        keyboardType: TextInputType.emailAddress,
+                        prefixIcon: const Icon(CupertinoIcons.mail, color: Colors.blueAccent),
+                      ),
+                      const SizedBox(height: 10),
+
+                      // ✅ Phone (Validation ON)
+                      _buildField(
+                        "Phone",
+                        phone,
+                        keyboardType: TextInputType.phone,
+                        prefixIcon: const Icon(CupertinoIcons.phone, color: Colors.blueAccent),
+                        validate: true,
+                      ),
+                      const SizedBox(height: 10),
+
+                      _buildField(
+                        "Business",
+                        business,
+                        prefixIcon:
+                        const Icon(CupertinoIcons.chart_bar_square_fill, color: Colors.blueAccent),
+                      ),
+                      const SizedBox(height: 10),
+
+                      _buildField(
+                        "Location",
+                        location,
+                        prefixIcon:
+                        const Icon(CupertinoIcons.location_solid, color: Colors.blueAccent),
+                      ),
+                      const SizedBox(height: 10),
+
+                      // Industry dropdown (No validation)
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text("Industry",
+                              style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
+                          const SizedBox(height: 6),
+                          DropdownButtonFormField<String>(
+                            value: selectedIndustry,
+                            items: const [
+                              DropdownMenuItem(value: 'IT', child: Text('IT')),
+                              DropdownMenuItem(value: 'Finance', child: Text('Finance')),
+                              DropdownMenuItem(value: 'Marketing', child: Text('Marketing')),
+                              DropdownMenuItem(value: 'Education', child: Text('Education')),
+                              DropdownMenuItem(value: 'Healthcare', child: Text('Healthcare')),
+                              DropdownMenuItem(value: 'Manufacturing', child: Text('Manufacturing')),
+                            ],
+                            onChanged: (v) => selectedIndustry = v!,
+                            decoration: InputDecoration(
+                              hintText: 'Select Industry',
+                              filled: true,
+                              fillColor: Colors.white,
+                              contentPadding:
+                              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+
+                      // Lead dropdown
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text("Lead",
+                              style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
+                          const SizedBox(height: 6),
+                          DropdownButtonFormField<String>(
+                            value: selectedLeadType,
+                            items: [
+                              DropdownMenuItem(
+                                value: 'Cold',
+                                child: Row(
+                                  children: const [
+                                    CircleAvatar(radius: 5, backgroundColor: Colors.blue),
+                                    SizedBox(width: 8),
+                                    Text('Cold'),
+                                  ],
+                                ),
+                              ),
+                              DropdownMenuItem(
+                                value: 'Warm',
+                                child: Row(
+                                  children: const [
+                                    CircleAvatar(radius: 5, backgroundColor: Colors.orange),
+                                    SizedBox(width: 8),
+                                    Text('Warm'),
+                                  ],
+                                ),
+                              ),
+                              DropdownMenuItem(
+                                value: 'Hot',
+                                child: Row(
+                                  children: const [
+                                    CircleAvatar(radius: 5, backgroundColor: Colors.red),
+                                    SizedBox(width: 8),
+                                    Text('Hot Leads'),
+                                  ],
+                                ),
+                              ),
+                            ],
+                            onChanged: (v) => selectedLeadType = v!,
+                            decoration: InputDecoration(
+                              hintText: 'Select Lead Type',
+                              filled: true,
+                              fillColor: Colors.white,
+                              contentPadding:
+                              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+
+                      // Date & Time (optional)
+                      _buildField(
+                        "Select Date & Time",
+                        dateTime,
+                        readOnly: true,
+                        prefixIcon:
+                        const Icon(CupertinoIcons.calendar, color: Colors.blueAccent),
+                        onTap: pickDateTime,
+                      ),
+
+                      const SizedBox(height: 20),
                     ],
-                    onChanged: (v) => selectedIndustry = v!,
-                    decoration: InputDecoration(
-                      hintText: 'Select Industry',
-                      filled: true,
-                      fillColor: Colors.white,
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 14),
-                      border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12)),
-                    ),
                   ),
-                ],
+                ),
               ),
-              const SizedBox(height: 10),
+            ),
 
-              // ---- Lead Label + Dropdown ----
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Lead",
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
-                      color: Colors.black,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  DropdownButtonFormField<String>(
-                    value: selectedLeadType,
-                    items: [
-                      DropdownMenuItem(
-                        value: 'Cold',
-                        child: Row(
-                          children: const [
-                            CircleAvatar(
-                                radius: 5, backgroundColor: Colors.blue),
-                            SizedBox(width: 8),
-                            Text('Cold'),
-                          ],
-                        ),
-                      ),
-                      DropdownMenuItem(
-                        value: 'Warm',
-                        child: Row(
-                          children: const [
-                            CircleAvatar(
-                                radius: 5, backgroundColor: Colors.orange),
-                            SizedBox(width: 8),
-                            Text('Warm'),
-                          ],
-                        ),
-                      ),
-                      DropdownMenuItem(
-                        value: 'Hot',
-                        child: Row(
-                          children: const [
-                            CircleAvatar(
-                                radius: 5, backgroundColor: Colors.red),
-                            SizedBox(width: 8),
-                            Text('Hot Leads'),
-                          ],
-                        ),
-                      ),
-                    ],
-                    onChanged: (v) => selectedLeadType = v!,
-                    selectedItemBuilder: (context) {
-                      return [
-                        Row(children: const [
-                          CircleAvatar(radius: 5, backgroundColor: Colors.blue),
-                          SizedBox(width: 8),
-                          Text('Cold Lead'),
-                        ]),
-                        Row(children: const [
-                          CircleAvatar(
-                              radius: 5, backgroundColor: Colors.orange),
-                          SizedBox(width: 8),
-                          Text('Warm Lead'),
-                        ]),
-                        Row(children: const [
-                          CircleAvatar(radius: 5, backgroundColor: Colors.red),
-                          SizedBox(width: 8),
-                          Text('Hot Lead'),
-                        ]),
-                      ];
-                    },
-                    decoration: InputDecoration(
-                      hintText: 'Select Lead Type',
-                      filled: true,
-                      fillColor: Colors.white,
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 14),
-                      border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12)),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-
-              _buildField("Email", email,
-                  keyboardType: TextInputType.emailAddress,
-                  prefixIcon: const Icon(CupertinoIcons.mail,
-                      color: Colors.blueAccent)),
-              const SizedBox(height: 10),
-
-              _buildField("Location", location,
-                  prefixIcon: const Icon(CupertinoIcons.location_solid,
-                      color: Colors.blueAccent)),
-              const SizedBox(height: 10),
-
-              _buildField("Notes", notes,
-                  maxLines: 2,
-                  prefixIcon: const Icon(CupertinoIcons.doc_text,
-                      color: Colors.blueAccent)),
-              const SizedBox(height: 10),
-
-              _buildField("Select Date & Time", dateTime,
-                  readOnly: true,
-                  prefixIcon: const Icon(CupertinoIcons.calendar,
-                      color: Colors.blueAccent),
-                  onTap: pickDateTime),
-              const SizedBox(height: 20),
-
-              // Category Dropdown
-              // DropdownButtonFormField<String>(
-              //   value: selectedCategory,
-              //   items: const [
-              //     DropdownMenuItem(value: 'Lead', child: Text('Lead')),
-              //     DropdownMenuItem(
-              //         value: 'Follow Up', child: Text('Follow Up')),
-              //     DropdownMenuItem(value: 'Closed', child: Text('Closed')),
-              //   ],
-              //   onChanged: (v) => selectedCategory = v!,
-              //   decoration: InputDecoration(
-              //     labelText: 'Category',
-              //     filled: true,
-              //     fillColor: Colors.white,
-              //     contentPadding:
-              //     const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              //     border: OutlineInputBorder(
-              //         borderRadius: BorderRadius.circular(12)),
-              //   ),
-              // ),
-              const SizedBox(height: 20),
-
-              Row(
+            // Save & Cancel buttons
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   TextButton(
@@ -314,8 +291,7 @@ void showReminderFormDialog(
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blueAccent,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
                     onPressed: () async {
                       if (!formKey.currentState!.validate()) return;
@@ -323,7 +299,7 @@ void showReminderFormDialog(
                       final safeDate = selectedDay ?? DateTime.now();
                       final safeTime = selectedTime ?? TimeOfDay.now();
 
-                      final newR = Reminder(
+                      final newReminder = Reminder(
                         name: name.text,
                         designation: designation.text,
                         company: company.text,
@@ -339,18 +315,18 @@ void showReminderFormDialog(
                         leadType: selectedLeadType,
                       );
 
-                      await provider.addOrUpdateReminder(newR, old: reminder);
+                      await provider.addOrUpdateReminder(newReminder, old: reminder);
                       if (context.mounted) Navigator.pop(context);
                     },
                     child: Text(
                       reminder != null ? 'Save' : 'Add',
-                      style: GoogleFonts.poppins(color: Colors.black),
+                      style: GoogleFonts.poppins(color: Colors.white),
                     ),
                   ),
                 ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     ),

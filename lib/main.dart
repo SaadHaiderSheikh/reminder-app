@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app/Auth/controller/forget_password_controller.dart';
 import 'package:flutter_app/Auth/controller/signup_provider.dart';
 import 'package:flutter_app/Auth/login_screen.dart';
+import 'package:flutter_app/provider/lead_filter_provider.dart';
 import 'package:flutter_app/provider/recent_activity_provider.dart';
 import 'package:flutter_app/view/home_screen.dart';
 import 'package:flutter_app/notification_service.dart';
@@ -37,6 +38,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => SignupProvider()),
         ChangeNotifierProvider(create: (_) => ForgetPasswordController()),
         ChangeNotifierProvider(create: (_) => RecentActivityProvider()),
+        ChangeNotifierProvider(create: (_) => LeadFilterProvider()),
       ],
       child: MaterialApp(
         title: 'Flutter Demo',

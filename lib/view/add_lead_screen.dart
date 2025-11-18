@@ -23,9 +23,12 @@ class _AddLeadScreenState extends State<AddLeadScreen> {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
+        backgroundColor: Colors.white,
         appBar: CustomAppBar(
-          title: "Leads",
+          title: "Leads Details",
+          showFilterIcon: true,
           onSearchChanged: (val) => setState(() => searchQuery = val),
+
         ),
         body: Column(
           children: [

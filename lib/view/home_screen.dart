@@ -25,6 +25,7 @@ class HomeScreen extends StatelessWidget {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
+        backgroundColor: Colors.white,
         appBar: const CustomAppBar(title: "Welcome Muhammad"),
         body: Padding(
           padding: const EdgeInsets.all(screenPadding),

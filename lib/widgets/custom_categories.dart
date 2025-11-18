@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
-import 'package:flutter_app/model/reminder_model.dart';
 import '../view/add_lead_screen.dart';
 import '../view/categories/closed_screen.dart';
 import '../view/categories/follow_up_screen.dart';
 import '../view/categories/lead_screen.dart';
 import '../view/categories/lead_status_screen.dart';
-import 'reminder_list.dart'; // optional if you want to reuse
 
 class CustomCategories extends StatelessWidget {
   const CustomCategories({super.key});
@@ -18,21 +16,33 @@ class CustomCategories extends StatelessWidget {
     final provider = Provider.of<ReminderProvider>(context);
     final reminders = provider.reminders;
 
-    // Count reminders per category
     int countByCategory(String category) =>
         reminders.where((r) => r.category == category).length;
 
-    // Define item color
-    const itemColor = Color(0xFFDBEDFD);
+    const itemColor = Color(0xFFDBEDFD); // light blue background
 
-    // Category items with real data
     final categoryItems = [
-      {'icon': 'assets/icons/lead.png', 'title': 'Lead', 'count': countByCategory('Lead')},
-      {'icon': 'assets/icons/analysis.png', 'title': 'Lead Status', 'count': reminders.length}, // total leads
-      {'icon': 'assets/icons/closed.png', 'title': 'Closed', 'count': countByCategory('Closed')},
-      {'icon': 'assets/icons/follow.png', 'title': 'Follow Up', 'count': countByCategory('Follow Up')},
+      {
+        'icon': 'assets/icons/lead1.png',
+        'title': 'Lead',
+        'count': countByCategory('Lead')
+      },
+      {
+        'icon': 'assets/icons/analysis1.png',
+        'title': 'Lead Status',
+        'count': reminders.length
+      },
+      {
+        'icon': 'assets/icons/closed1.png',
+        'title': 'Closed',
+        'count': countByCategory('Closed')
+      },
+      {
+        'icon': 'assets/icons/follow1.png',
+        'title': 'Follow Up',
+        'count': countByCategory('Follow Up')
+      },
     ];
-
 
     return Container(
       width: double.infinity,
@@ -52,16 +62,20 @@ class CustomCategories extends StatelessWidget {
             onTap: () {
               switch (item['title']) {
                 case 'Lead':
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const LeadScreen()));
+                  Navigator.push(
+                      context, MaterialPageRoute(builder: (_) => const LeadScreen()));
                   break;
                 case 'Lead Status':
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const LeadStatusScreen()));
+                  Navigator.push(context,
+                      MaterialPageRoute(builder: (_) => const LeadStatusScreen()));
                   break;
                 case 'Closed':
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const ClosedScreen()));
+                  Navigator.push(
+                      context, MaterialPageRoute(builder: (_) => const ClosedScreen()));
                   break;
                 case 'Follow Up':
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const FollowUpScreen()));
+                  Navigator.push(
+                      context, MaterialPageRoute(builder: (_) => const FollowUpScreen()));
                   break;
               }
             },
@@ -77,7 +91,7 @@ class _CategoryItem extends StatelessWidget {
   final String title;
   final String subtitle;
   final Color backgroundColor;
-  final VoidCallback? onTap; // Add onTap callback
+  final VoidCallback? onTap;
 
   const _CategoryItem({
     Key? key,
@@ -91,10 +105,10 @@ class _CategoryItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap, // Call the callback
+      onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: backgroundColor, // light blue background
+          color: backgroundColor,
           borderRadius: BorderRadius.circular(12),
           boxShadow: const [
             BoxShadow(
@@ -107,12 +121,22 @@ class _CategoryItem extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Row(
           children: [
-            // Icon
-            Image.asset(
-              iconPath,
+            // Black container icon
+            Container(
               width: 29,
               height: 29,
-              fit: BoxFit.contain,
+              decoration: BoxDecoration(
+                 color: const Color(0xFF011640),
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: Center(
+                child: Image.asset(
+                  iconPath,
+                  width: 14.66,
+                  height: 14.63,
+                  fit: BoxFit.contain,
+                ),
+              ),
             ),
             const SizedBox(width: 8),
 
@@ -144,7 +168,7 @@ class _CategoryItem extends StatelessWidget {
               ),
             ),
 
-            // Arrow Icon
+            // Arrow
             Icon(
               Icons.arrow_forward_ios_rounded,
               size: 10,
@@ -156,4 +180,3 @@ class _CategoryItem extends StatelessWidget {
     );
   }
 }
-

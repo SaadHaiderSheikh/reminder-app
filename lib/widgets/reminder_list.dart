@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app/model/reminder_model.dart';
 import 'package:flutter_app/widgets/reminder_detail_dialogue.dart';
 import 'package:flutter_app/widgets/form_dialog.dart';
+import 'package:flutter_app/widgets/utlis/app_spacing.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
@@ -129,6 +130,15 @@ class ReminderListWidget extends StatelessWidget {
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
+                GestureDetector(
+                  onTap: () {},
+                  child: Image.asset(
+                    'assets/icons/whatsapp.png',
+                    width: 20,
+                    height: 20,
+                  ),
+                ),
+                const SizedBox(width: 8),
                 GestureDetector(
                   onTap: () => showReminderFormDialog(
                     context,
