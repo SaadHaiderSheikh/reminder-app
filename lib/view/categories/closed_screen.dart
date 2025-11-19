@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
+import 'package:flutter_app/view/dashboard.dart';
 import 'package:flutter_app/widgets/reminder_list.dart';
 import 'package:flutter_app/widgets/utlis/app_ui.dart';
 import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
@@ -27,6 +28,9 @@ class _ClosedScreenState extends State<ClosedScreen> {
           preferredSize: const Size.fromHeight(166),
           child: CustomAppBar(
             title: "Closed",
+            onBackTap: () => Navigator.pop(context),
+            showFilterIcon: true,
+            showBackButton: true,
             onSearchChanged: (value) {
               setState(() {
                 searchQuery = value;

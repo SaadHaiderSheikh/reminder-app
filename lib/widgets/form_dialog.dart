@@ -9,13 +9,13 @@ import 'package:provider/provider.dart';
 
 void showReminderFormDialog(
     BuildContext context, {
-      Reminder? reminder,
-      required Null Function(dynamic reminder) onSave,
+      Reminder? reminder, // Existing reminder if in edit mode
+      required Null Function(Reminder reminder) onSave, // onSave function signature changed
     }) {
   final provider = Provider.of<ReminderProvider>(context, listen: false);
   final formKey = GlobalKey<FormState>();
 
-  // Controllers
+  // Initialize controllers and state variables
   final name = TextEditingController(text: reminder?.name ?? '');
   final designation = TextEditingController(text: reminder?.designation ?? '');
   final company = TextEditingController(text: reminder?.company ?? '');
@@ -28,11 +28,18 @@ void showReminderFormDialog(
 
   DateTime? selectedDay = reminder?.date;
   TimeOfDay? selectedTime = reminder?.time;
+  // Initialize dropdowns with existing values or defaults
   String selectedCategory = reminder?.category ?? 'Lead';
   String selectedIndustry = reminder?.industry ?? 'IT';
   String selectedLeadType = reminder?.leadType ?? 'Cold';
 
   const timeFormat = "MMM dd, yyyy – hh:mm a";
+
+  // Initialize dateTime text field if reminder exists
+  if (reminder != null) {
+    dateTime.text = DateFormat(timeFormat)
+        .format(DateTime(reminder.date.year, reminder.date.month, reminder.date.day, reminder.time.hour, reminder.time.minute));
+  }
 
   Future<void> pickDateTime() async {
     final date = await showDatePicker(
@@ -43,6 +50,7 @@ void showReminderFormDialog(
     );
     if (date == null) return;
 
+    // Use current context for showTimePicker
     final time = await showTimePicker(
       context: context,
       initialTime: selectedTime ?? TimeOfDay.now(),
@@ -55,7 +63,7 @@ void showReminderFormDialog(
         .format(DateTime(date.year, date.month, date.day, time.hour, time.minute));
   }
 
-  // 🔥 NEW UPDATED buildField WITH OPTIONAL VALIDATION
+  // Helper method to build text fields
   Widget _buildField(
       String label,
       TextEditingController controller, {
@@ -64,7 +72,7 @@ void showReminderFormDialog(
         Widget? prefixIcon,
         bool readOnly = false,
         VoidCallback? onTap,
-        bool validate = false, // Only true for Name & Phone
+        bool validate = false,
       }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,7 +100,7 @@ void showReminderFormDialog(
 
   showDialog(
     context: context,
-    builder: (_) => Dialog(
+    builder: (BuildContext dialogContext) => Dialog( // Use dialogContext for navigation
       insetPadding: const EdgeInsets.all(16),
       backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
@@ -117,70 +125,26 @@ void showReminderFormDialog(
                   key: formKey,
                   child: Column(
                     children: [
-                      // ✅ Name (Validation ON)
-                      _buildField(
-                        "Name",
-                        name,
-                        prefixIcon: const Icon(CupertinoIcons.person, color: Colors.blueAccent),
-                        validate: true,
-                      ),
+                      _buildField("Name", name, prefixIcon: const Icon(CupertinoIcons.person, color: Colors.blueAccent), validate: true),
+                      const SizedBox(height: 10),
+                      _buildField("Designation", designation, prefixIcon: const Icon(CupertinoIcons.briefcase, color: Colors.blueAccent)),
+                      const SizedBox(height: 10),
+                      _buildField("Company", company, prefixIcon: const Icon(CupertinoIcons.building_2_fill, color: Colors.blueAccent)),
+                      const SizedBox(height: 10),
+                      _buildField("Email", email, keyboardType: TextInputType.emailAddress, prefixIcon: const Icon(CupertinoIcons.mail, color: Colors.blueAccent)),
+                      const SizedBox(height: 10),
+                      _buildField("Phone", phone, keyboardType: TextInputType.phone, prefixIcon: const Icon(CupertinoIcons.phone, color: Colors.blueAccent), validate: true),
+                      const SizedBox(height: 10),
+                      _buildField("Business", business, prefixIcon: const Icon(CupertinoIcons.chart_bar_square_fill, color: Colors.blueAccent)),
+                      const SizedBox(height: 10),
+                      _buildField("Location", location, prefixIcon: const Icon(CupertinoIcons.location_solid, color: Colors.blueAccent)),
                       const SizedBox(height: 10),
 
-                      // ❌ No validation
-                      _buildField(
-                        "Designation",
-                        designation,
-                        prefixIcon: const Icon(CupertinoIcons.briefcase, color: Colors.blueAccent),
-                      ),
-                      const SizedBox(height: 10),
-
-                      _buildField(
-                        "Company",
-                        company,
-                        prefixIcon: const Icon(CupertinoIcons.building_2_fill, color: Colors.blueAccent),
-                      ),
-                      const SizedBox(height: 10),
-
-                      _buildField(
-                        "Email",
-                        email,
-                        keyboardType: TextInputType.emailAddress,
-                        prefixIcon: const Icon(CupertinoIcons.mail, color: Colors.blueAccent),
-                      ),
-                      const SizedBox(height: 10),
-
-                      // ✅ Phone (Validation ON)
-                      _buildField(
-                        "Phone",
-                        phone,
-                        keyboardType: TextInputType.phone,
-                        prefixIcon: const Icon(CupertinoIcons.phone, color: Colors.blueAccent),
-                        validate: true,
-                      ),
-                      const SizedBox(height: 10),
-
-                      _buildField(
-                        "Business",
-                        business,
-                        prefixIcon:
-                        const Icon(CupertinoIcons.chart_bar_square_fill, color: Colors.blueAccent),
-                      ),
-                      const SizedBox(height: 10),
-
-                      _buildField(
-                        "Location",
-                        location,
-                        prefixIcon:
-                        const Icon(CupertinoIcons.location_solid, color: Colors.blueAccent),
-                      ),
-                      const SizedBox(height: 10),
-
-                      // Industry dropdown (No validation)
+                      // Industry dropdown
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Industry",
-                              style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
+                          Text("Industry", style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
                           const SizedBox(height: 6),
                           DropdownButtonFormField<String>(
                             value: selectedIndustry,
@@ -192,13 +156,12 @@ void showReminderFormDialog(
                               DropdownMenuItem(value: 'Healthcare', child: Text('Healthcare')),
                               DropdownMenuItem(value: 'Manufacturing', child: Text('Manufacturing')),
                             ],
-                            onChanged: (v) => selectedIndustry = v!,
+                            onChanged: (v) { if (v != null) selectedIndustry = v; },
                             decoration: InputDecoration(
                               hintText: 'Select Industry',
                               filled: true,
                               fillColor: Colors.white,
-                              contentPadding:
-                              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                               border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                             ),
                           ),
@@ -210,50 +173,21 @@ void showReminderFormDialog(
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Lead",
-                              style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
+                          Text("Lead", style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
                           const SizedBox(height: 6),
                           DropdownButtonFormField<String>(
                             value: selectedLeadType,
                             items: [
-                              DropdownMenuItem(
-                                value: 'Cold',
-                                child: Row(
-                                  children: const [
-                                    CircleAvatar(radius: 5, backgroundColor: Colors.blue),
-                                    SizedBox(width: 8),
-                                    Text('Cold'),
-                                  ],
-                                ),
-                              ),
-                              DropdownMenuItem(
-                                value: 'Warm',
-                                child: Row(
-                                  children: const [
-                                    CircleAvatar(radius: 5, backgroundColor: Colors.orange),
-                                    SizedBox(width: 8),
-                                    Text('Warm'),
-                                  ],
-                                ),
-                              ),
-                              DropdownMenuItem(
-                                value: 'Hot',
-                                child: Row(
-                                  children: const [
-                                    CircleAvatar(radius: 5, backgroundColor: Colors.red),
-                                    SizedBox(width: 8),
-                                    Text('Hot Leads'),
-                                  ],
-                                ),
-                              ),
+                              DropdownMenuItem(value: 'Cold', child: Row(children: const [CircleAvatar(radius: 5, backgroundColor: Colors.blue), SizedBox(width: 8), Text('Cold')])),
+                              DropdownMenuItem(value: 'Warm', child: Row(children: const [CircleAvatar(radius: 5, backgroundColor: Colors.orange), SizedBox(width: 8), Text('Warm')])),
+                              DropdownMenuItem(value: 'Hot', child: Row(children: const [CircleAvatar(radius: 5, backgroundColor: Colors.red), SizedBox(width: 8), Text('Hot Leads')])),
                             ],
-                            onChanged: (v) => selectedLeadType = v!,
+                            onChanged: (v) { if (v != null) selectedLeadType = v; },
                             decoration: InputDecoration(
                               hintText: 'Select Lead Type',
                               filled: true,
                               fillColor: Colors.white,
-                              contentPadding:
-                              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                               border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                             ),
                           ),
@@ -262,15 +196,11 @@ void showReminderFormDialog(
                       const SizedBox(height: 10),
 
                       // Date & Time (optional)
-                      _buildField(
-                        "Select Date & Time",
-                        dateTime,
-                        readOnly: true,
-                        prefixIcon:
-                        const Icon(CupertinoIcons.calendar, color: Colors.blueAccent),
-                        onTap: pickDateTime,
-                      ),
+                      _buildField("Select Date & Time", dateTime, readOnly: true, prefixIcon: const Icon(CupertinoIcons.calendar, color: Colors.blueAccent), onTap: pickDateTime),
+                      const SizedBox(height: 20),
 
+                      // Notes
+                      _buildField("Notes", notes, maxLines: 3, prefixIcon: const Icon(CupertinoIcons.doc_text, color: Colors.blueAccent)),
                       const SizedBox(height: 20),
                     ],
                   ),
@@ -285,7 +215,7 @@ void showReminderFormDialog(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   TextButton(
-                    onPressed: () => Navigator.pop(context),
+                    onPressed: () => Navigator.pop(dialogContext),
                     child: const Text('Cancel'),
                   ),
                   ElevatedButton(
@@ -299,7 +229,13 @@ void showReminderFormDialog(
                       final safeDate = selectedDay ?? DateTime.now();
                       final safeTime = selectedTime ?? TimeOfDay.now();
 
+                      // 🔥 FIX 1: Generate or reuse ID
+                      final int newId = reminder != null
+                          ? reminder.id // Use existing ID for update
+                          : DateTime.now().millisecondsSinceEpoch; // Generate new unique ID for add
+
                       final newReminder = Reminder(
+                        id: newId, // 🔥 ID field is now correctly set
                         name: name.text,
                         designation: designation.text,
                         company: company.text,
@@ -315,8 +251,21 @@ void showReminderFormDialog(
                         leadType: selectedLeadType,
                       );
 
-                      await provider.addOrUpdateReminder(newReminder, old: reminder);
-                      if (context.mounted) Navigator.pop(context);
+                      // 🔥 FIX 2: Call the correct provider method based on mode
+                      if (reminder != null) {
+                        // Update existing reminder
+                        await provider.updateReminder(newReminder);
+                      } else {
+                        // Add new reminder
+                        // Assuming provider.addReminder exists, otherwise use provider.addOrUpdateReminder(newReminder, old: null)
+                        // Since you provided addOrUpdateReminder previously, let's use that for robustness:
+                        await provider.addOrUpdateReminder(newReminder, old: reminder);
+                      }
+
+                      // Call the required onSave callback (Optional, depends on your usage)
+                      onSave(newReminder);
+
+                      if (dialogContext.mounted) Navigator.pop(dialogContext);
                     },
                     child: Text(
                       reminder != null ? 'Save' : 'Add',

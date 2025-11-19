@@ -32,6 +32,8 @@ class _FollowUpScreenState extends State<FollowUpScreen> {
           preferredSize: const Size.fromHeight(166),
           child: CustomAppBar(
             title: "Follow Up",
+            showBackButton: true,
+            onBackTap: () => Navigator.pop(context),
             onSearchChanged: (value) {
               setState(() {
                 searchQuery = value;

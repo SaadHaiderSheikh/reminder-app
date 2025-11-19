@@ -34,12 +34,6 @@ class _FilterCardState extends State<FilterCard> {
   DateTime? fromDate;
   DateTime? toDate;
 
-  final statusColors = {
-    'Hot': Colors.red,
-    'Warm': Colors.orange,
-    'Cold': Colors.blue,
-  };
-
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -52,6 +46,7 @@ class _FilterCardState extends State<FilterCard> {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min, // Ensure it takes minimum height
           children: [
             Center(
               child: SizedBox(
@@ -150,7 +145,7 @@ class _FilterCardState extends State<FilterCard> {
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: value,
-          hint: const Text('Select'),
+          hint: Text('Select', style: GoogleFonts.montserrat(fontSize: 11, fontWeight: FontWeight.w500, color: Colors.grey[600])),
           items: items.map((e) => DropdownMenuItem(value: e, child: Text(e, style: GoogleFonts.montserrat(fontSize: 11, fontWeight: FontWeight.w500)))).toList(),
           onChanged: onChanged,
           isExpanded: true,
@@ -169,7 +164,7 @@ class _FilterCardState extends State<FilterCard> {
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: selectedLeadStatus,
-          hint: const Text('Select'),
+          hint: Text('Select', style: GoogleFonts.montserrat(fontSize: 11, fontWeight: FontWeight.w500, color: Colors.grey[600])),
           items: widget.leadStatuses.map((status) {
             return DropdownMenuItem(
               value: status,
@@ -195,8 +190,7 @@ class _FilterCardState extends State<FilterCard> {
         if (selected != null) onSelected(selected);
       },
       child: Container(
-        width: 280,
-        height: 26,
+        height: 30,
         padding: const EdgeInsets.symmetric(horizontal: 8),
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), border: Border.all(color: Colors.grey.shade400, width: 1)),
         alignment: Alignment.centerLeft,

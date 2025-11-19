@@ -206,14 +206,19 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title; // required title
   final ValueChanged<String>? onSearchChanged; // callback for search
   final bool showFilterIcon; // optional filter icon
-
+  final VoidCallback? onFilterTapped; // It can be nullable if the icon isn't always shown
+  final bool showBackButton;      // 🔥 NEW
+  final VoidCallback? onBackTap;  // 🔥 NEW for custom back action
   const CustomAppBar({
     super.key,
     required this.title,
     this.width = 375,
     this.height = 166,
     this.onSearchChanged,
-    this.showFilterIcon = false, // default false
+    this.showFilterIcon = false,
+    this.showBackButton = false,  // 🔥 default false
+    this.onBackTap,
+    this.onFilterTapped,
   });
 
   @override
@@ -231,12 +236,32 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          gapH32,
+          gapH20,
 
           // Row: Title & Icons
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              // ⬅️ Optional Back Button
+              if (showBackButton)
+                GestureDetector(
+                  onTap: onBackTap ?? () => Navigator.pop(context),
+                  child: Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white
+                      // border: Border.all(color: Colors.white, width: 1),
+                    ),
+                    padding: const EdgeInsets.all(8),
+                    child: const Icon(
+                      Icons.arrow_back,
+                      size: 18,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
               Expanded(
                 child: Center(
                   child: Text(

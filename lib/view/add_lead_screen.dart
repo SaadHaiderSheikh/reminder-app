@@ -26,6 +26,7 @@ class _AddLeadScreenState extends State<AddLeadScreen> {
         backgroundColor: Colors.white,
         appBar: CustomAppBar(
           title: "Leads Details",
+         // showBackButton: true,
           showFilterIcon: true,
           onSearchChanged: (val) => setState(() => searchQuery = val),
 

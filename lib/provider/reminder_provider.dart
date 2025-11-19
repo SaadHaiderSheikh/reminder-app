@@ -70,6 +70,30 @@ class ReminderProvider with ChangeNotifier {
     }
   }
 
+  /// Update existing reminder (Method needed by ReminderListWidget)
+  Future<void> updateReminder(Reminder updatedReminder) async {
+    try {
+      // Find the index of the reminder to update using the unique notification ID (hashCode)
+      final index = _reminders.indexWhere((r) => r.hashCode == updatedReminder.hashCode);
+
+      if (index != -1) {
+        // 1. Cancel the old scheduled notification
+        await _notificationsPlugin.cancel(_reminders[index].hashCode);
+
+        // 2. Replace the old reminder with the updated one
+        _reminders[index] = updatedReminder;
+
+        // 3. Save, schedule new notification, and notify listeners
+        await _saveReminders();
+        await _scheduleNotification(updatedReminder);
+        notifyListeners();
+      } else {
+        log('[ReminderProvider] ⚠️ Reminder not found for update (hashCode: ${updatedReminder.hashCode})');
+      }
+    } catch (e) {
+      log('[ReminderProvider] ❌ Failed to update reminder: $e');
+    }
+  }
   /// Delete reminder
   Future<void> deleteReminder(Reminder reminder) async {
     try {

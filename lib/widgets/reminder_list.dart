@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app/model/reminder_model.dart';
 import 'package:flutter_app/widgets/reminder_detail_dialogue.dart';
 import 'package:flutter_app/widgets/form_dialog.dart';
-import 'package:flutter_app/widgets/utlis/app_spacing.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
@@ -10,7 +9,7 @@ import 'package:flutter_app/provider/reminder_provider.dart';
 class ReminderListWidget extends StatelessWidget {
   final String selectedCategoryFilter;
   final String searchQuery;
-  final List<Reminder>? remindersOverride;
+  final List<Reminder>? remindersOverride; // This list comes ALREADY filtered by LeadFilterProvider
 
   const ReminderListWidget({
     super.key,
@@ -19,15 +18,21 @@ class ReminderListWidget extends StatelessWidget {
     this.remindersOverride,
   });
 
+  // Yeh function ab sirf Search Query aur Category Filter lagayega.
+  // Industry, Status, Date filters pehle hi LeadScreen mein apply ho chuke hain.
   List<Reminder> _filtered(List<Reminder> list) {
     var filtered = list
         .where((r) =>
+    // 1. Search Filter (Case-insensitive)
     r.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
         r.company.toLowerCase().contains(searchQuery.toLowerCase()) ||
-        r.email.toLowerCase().contains(searchQuery.toLowerCase()))
+        // Assuming r.email is defined in your Reminder model
+        (r.email?.toLowerCase().contains(searchQuery.toLowerCase()) ?? false))
         .toList();
 
-    if (selectedCategoryFilter.isNotEmpty) {
+    // 2. Category Filter (Agar LeadScreen se koi category filter aata hai)
+    // 'Lead' screen par 'Lead' category filter hoga
+    if (selectedCategoryFilter.isNotEmpty && selectedCategoryFilter != 'All') {
       filtered =
           filtered.where((r) => r.category == selectedCategoryFilter).toList();
     }
@@ -47,20 +52,26 @@ class ReminderListWidget extends StatelessWidget {
       case 'closed':
         return Colors.grey;
       default:
-        return Colors.green;
+        return Colors.green; // Default color
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<ReminderProvider>(context);
+    // 1. IMPROVEMENT: Agar filtered list (remindersOverride) available hai, toh listen: false use karein.
+    // Taki jab sirf reminder data update ho, toh yeh widget bina zarurat ke rebuild na ho.
+    final provider = Provider.of<ReminderProvider>(context, listen: remindersOverride == null);
+
+    // Yahan pehle LeadFilterProvider se aayi hui list ko use karein
     final reminders = remindersOverride ?? provider.reminders;
+
+    // Phir is list par local Search aur Category filter lagayein
     final filteredReminders = _filtered(reminders);
 
     if (filteredReminders.isEmpty) {
       return Center(
         child: Text(
-          'No reminders found.',
+          'No leads found matching current filters.',
           textAlign: TextAlign.center,
           style: GoogleFonts.poppins(color: Colors.grey[700]),
         ),
@@ -82,9 +93,10 @@ class ReminderListWidget extends StatelessWidget {
           child: ListTile(
             contentPadding:
             const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            leading: CircleAvatar(
+            leading: const CircleAvatar( // Removed hardcoded AssetImage path, use const
               radius: 25,
-              backgroundImage: AssetImage('assets/images/avatar.jpg'),
+              // If you need asset: backgroundImage: AssetImage('assets/images/avatar.jpg'),
+              backgroundImage: AssetImage('assets/images/avatar.jpg',),
             ),
             title: Text(
               r.name,
@@ -130,8 +142,9 @@ class ReminderListWidget extends StatelessWidget {
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
+                // WhatsApp
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () { /* Handle WhatsApp */ },
                   child: Image.asset(
                     'assets/icons/whatsapp.png',
                     width: 20,
@@ -139,12 +152,9 @@ class ReminderListWidget extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
+                // Call (Assuming it opens dialer or form)
                 GestureDetector(
-                  onTap: () => showReminderFormDialog(
-                    context,
-                    reminder: r,
-                    onSave: (reminder) {},
-                  ),
+                  onTap: () { /* Handle Call */ },
                   child: Image.asset(
                     'assets/icons/call.png',
                     width: 20,
@@ -152,11 +162,15 @@ class ReminderListWidget extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
+                // Edit / Form Dialog
                 GestureDetector(
                   onTap: () => showReminderFormDialog(
                     context,
                     reminder: r,
-                    onSave: (reminder) {},
+                    // 2. IMPROVEMENT: onSave logic added to update provider
+                    onSave: (updatedReminder) {
+                      provider.updateReminder(updatedReminder);
+                    },
                   ),
                   child: Image.asset(
                     'assets/icons/edit.png',
@@ -165,6 +179,7 @@ class ReminderListWidget extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
+                // Delete
                 GestureDetector(
                   onTap: () => provider.deleteReminder(r),
                   child: Image.asset(

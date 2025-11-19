@@ -12,8 +12,10 @@ void showReminderDetailsDialog(BuildContext context, Reminder r) {
     builder: (_) => AlertDialog(
       backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      title: Text(r.name,
-          style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 18)),
+      title: Text(
+        r.name,
+        style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 18),
+      ),
       content: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,6 +31,13 @@ void showReminderDetailsDialog(BuildContext context, Reminder r) {
             Text('📝 Notes: ${r.notes}', style: GoogleFonts.poppins(fontSize: 14)),
             const SizedBox(height: 8),
             Text('🏷 Category: ${r.category}'),
+            const SizedBox(height: 8),
+            // 🔹 Industry
+            Text("🏭 Industry: ${r.industry}", style: GoogleFonts.poppins(fontSize: 14)),
+            const SizedBox(height: 8),
+            // 🔹 Lead Status
+            Text("🔥 Lead Status: ${r.leadType}", style: GoogleFonts.poppins(fontSize: 14)),
+            const SizedBox(height: 8),
           ],
         ),
       ),
