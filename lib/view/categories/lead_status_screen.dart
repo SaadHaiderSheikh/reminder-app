@@ -4,7 +4,6 @@ import 'package:flutter_app/widgets/reminder_list.dart';
 import 'package:flutter_app/widgets/utlis/app_ui.dart';
 import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_app/model/reminder_model.dart';
 
 class LeadStatusScreen extends StatefulWidget {
   const LeadStatusScreen({super.key});
@@ -33,6 +32,7 @@ class _LeadStatusScreenState extends State<LeadStatusScreen> {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
+        backgroundColor: Colors.white,
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(166),
           child: CustomAppBar(

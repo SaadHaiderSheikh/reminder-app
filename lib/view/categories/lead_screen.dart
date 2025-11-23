@@ -78,6 +78,7 @@ class _LeadScreenState extends State<LeadScreen> {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
+        backgroundColor: Colors.white,
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(166),
           child: CustomAppBar(
