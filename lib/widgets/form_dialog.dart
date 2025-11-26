@@ -146,6 +146,7 @@ void showReminderFormDialog(
                         children: [
                           Text("Industry", style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
                           const SizedBox(height: 6),
+                          // Industry dropdown
                           DropdownButtonFormField<String>(
                             value: selectedIndustry,
                             items: const [
@@ -162,7 +163,14 @@ void showReminderFormDialog(
                               filled: true,
                               fillColor: Colors.white,
                               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: const BorderSide(color: Colors.grey), // Grey border
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: const BorderSide(color: Color(0xFFD0D5DD)), // Grey border when focused
+                              ),
                             ),
                           ),
                         ],
@@ -175,12 +183,34 @@ void showReminderFormDialog(
                         children: [
                           Text("Lead", style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
                           const SizedBox(height: 6),
+                          // Lead dropdown
                           DropdownButtonFormField<String>(
                             value: selectedLeadType,
                             items: [
-                              DropdownMenuItem(value: 'Cold', child: Row(children: const [CircleAvatar(radius: 5, backgroundColor: Colors.blue), SizedBox(width: 8), Text('Cold')])),
-                              DropdownMenuItem(value: 'Warm', child: Row(children: const [CircleAvatar(radius: 5, backgroundColor: Colors.orange), SizedBox(width: 8), Text('Warm')])),
-                              DropdownMenuItem(value: 'Hot', child: Row(children: const [CircleAvatar(radius: 5, backgroundColor: Colors.red), SizedBox(width: 8), Text('Hot Leads')])),
+                              DropdownMenuItem(
+                                value: 'Cold',
+                                child: Row(children: const [
+                                  CircleAvatar(radius: 5, backgroundColor: Colors.blue),
+                                  SizedBox(width: 8),
+                                  Text('Cold')
+                                ]),
+                              ),
+                              DropdownMenuItem(
+                                value: 'Warm',
+                                child: Row(children: const [
+                                  CircleAvatar(radius: 5, backgroundColor: Colors.orange),
+                                  SizedBox(width: 8),
+                                  Text('Warm')
+                                ]),
+                              ),
+                              DropdownMenuItem(
+                                value: 'Hot',
+                                child: Row(children: const [
+                                  CircleAvatar(radius: 5, backgroundColor: Colors.red),
+                                  SizedBox(width: 8),
+                                  Text('Hot Leads')
+                                ]),
+                              ),
                             ],
                             onChanged: (v) { if (v != null) selectedLeadType = v; },
                             decoration: InputDecoration(
@@ -188,7 +218,14 @@ void showReminderFormDialog(
                               filled: true,
                               fillColor: Colors.white,
                               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: const BorderSide(color: Colors.grey), // Grey border
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: const BorderSide(color: Color(0xFFD0D5DD)), // Grey border when focused
+                              ),
                             ),
                           ),
                         ],

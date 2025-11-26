@@ -2,14 +2,37 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../widgets/utlis/custom_frame_container.dart';
+import '../widgets/utlis/custom_textfield.dart';
 import 'controller/forget_password_controller.dart';
 
-class ForgetPasswordScreen extends StatelessWidget {
+class ForgetPasswordScreen extends StatefulWidget {
   const ForgetPasswordScreen({super.key});
 
   @override
+  State<ForgetPasswordScreen> createState() => _ForgetPasswordScreenState();
+}
+
+class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
+  late ForgetPasswordController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = context.read<ForgetPasswordController>();
+
+    // Listener to rebuild UI when email text changes
+    controller.emailController.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    controller.emailController.removeListener(() => setState(() {}));
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final controller = Provider.of<ForgetPasswordController>(context);
+    final controllerWatch = context.watch<ForgetPasswordController>();
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -28,7 +51,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 20),
                 child: Column(
                   children: [
-                    /// 🧱 Forget Password Form Container
+                    /// Forget Password Form Container
                     Container(
                       width: double.infinity,
                       margin: const EdgeInsets.symmetric(horizontal: 20),
@@ -59,19 +82,16 @@ class ForgetPasswordScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 6),
-                            TextFormField(
+                            CustomTextField(
                               controller: controller.emailController,
                               keyboardType: TextInputType.emailAddress,
+                              placeholder: "Enter your email",
                               autovalidateMode: AutovalidateMode.onUserInteraction,
                               validator: controller.validateEmail,
-                              decoration: InputDecoration(
-                                hintText: "Enter your email",
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 14, horizontal: 12),
-                              ),
+                              onChanged: (val) => controller.setEmail(val),
+                              suffixIcon: controller.emailController.text.isNotEmpty
+                                  ? const Icon(Icons.check, color: Colors.green, size: 20)
+                                  : null,
                             ),
                             const SizedBox(height: 20),
 
@@ -80,7 +100,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                               width: double.infinity,
                               height: 45,
                               child: ElevatedButton(
-                                onPressed: controller.loading
+                                onPressed: controllerWatch.loading
                                     ? null
                                     : () => controller.submitForgetPassword(context),
                                 style: ElevatedButton.styleFrom(
@@ -89,7 +109,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
-                                child: controller.loading
+                                child: controllerWatch.loading
                                     ? const SizedBox(
                                   height: 22,
                                   width: 22,
@@ -128,7 +148,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                               Text(
+                              Text(
                                 "Remember your password?",
                                 style: GoogleFonts.poppins(
                                   fontSize: 14,

@@ -5,15 +5,40 @@ import 'package:flutter_app/view/home_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../widgets/utlis/custom_frame_container.dart';
+import '../widgets/utlis/custom_textfield.dart';
 import 'controller/login_provider.dart';
 import 'forget_password_screen.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
   @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  late LoginProvider provider;
+
+  @override
+  void initState() {
+    super.initState();
+    provider = context.read<LoginProvider>();
+
+    // Add listeners to rebuild UI when text changes
+    provider.emailController.addListener(() => setState(() {}));
+    provider.passwordController.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    provider.emailController.removeListener(() => setState(() {}));
+    provider.passwordController.removeListener(() => setState(() {}));
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<LoginProvider>(context);
+    final providerWatch = context.watch<LoginProvider>();
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -63,20 +88,16 @@ class LoginScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 6),
-                            TextFormField(
+                            CustomTextField(
                               controller: provider.emailController,
                               keyboardType: TextInputType.emailAddress,
+                              placeholder: "Enter your email",
                               autovalidateMode: AutovalidateMode.onUserInteraction,
                               validator: provider.validateEmail,
-                              onChanged: provider.setEmail,
-                              decoration: InputDecoration(
-                                hintText: "Enter your email",
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 14, horizontal: 12),
-                              ),
+                              onChanged: (val) => provider.setEmail(val),
+                              suffixIcon: provider.emailController.text.isNotEmpty
+                                  ? const Icon(Icons.check, color: Colors.green, size: 20)
+                                  : null,
                             ),
                             const SizedBox(height: 14),
 
@@ -90,20 +111,16 @@ class LoginScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 6),
-                            TextFormField(
+                            CustomTextField(
                               controller: provider.passwordController,
-                              autovalidateMode: AutovalidateMode.onUserInteraction,
+                              placeholder: "Enter your password",
                               obscureText: true,
+                              autovalidateMode: AutovalidateMode.onUserInteraction,
                               validator: provider.validatePassword,
-                              onChanged: provider.setPassword,
-                              decoration: InputDecoration(
-                                hintText: "Enter your password",
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 14, horizontal: 12),
-                              ),
+                              onChanged: (val) => provider.setPassword(val),
+                              suffixIcon: provider.passwordController.text.isNotEmpty
+                                  ? const Icon(Icons.check, color: Colors.green, size: 20)
+                                  : null,
                             ),
                             const SizedBox(height: 10),
 
@@ -112,7 +129,11 @@ class LoginScreen extends StatelessWidget {
                               alignment: Alignment.centerRight,
                               child: TextButton(
                                 onPressed: () {
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => ForgetPasswordScreen(),));
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => ForgetPasswordScreen()),
+                                  );
                                 },
                                 child: const Text(
                                   "Forget Password?",
@@ -128,9 +149,8 @@ class LoginScreen extends StatelessWidget {
                             SizedBox(
                               width: double.infinity,
                               height: 45,
-                              child:
-                              ElevatedButton(
-                                onPressed: provider.loading
+                              child: ElevatedButton(
+                                onPressed: providerWatch.loading
                                     ? null
                                     : () => provider.login(context),
                                 style: ElevatedButton.styleFrom(
@@ -139,7 +159,7 @@ class LoginScreen extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
-                                child: provider.loading
+                                child: providerWatch.loading
                                     ? const SizedBox(
                                   height: 22,
                                   width: 22,
@@ -163,73 +183,8 @@ class LoginScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 40),
-                    /// Bottom Row
-                    // Center(
-                    //   child: ConstrainedBox(
-                    //     constraints: const BoxConstraints(
-                    //       maxWidth: 300,
-                    //       maxHeight: 30,
-                    //     ),
-                    //     child: FittedBox(
-                    //       fit: BoxFit.scaleDown,
-                    //       alignment: Alignment.center,
-                    //       child: Row(
-                    //         mainAxisAlignment: MainAxisAlignment.center,
-                    //         children: [
-                    //           TextButton(
-                    //             style: TextButton.styleFrom(
-                    //               padding: EdgeInsets.zero,
-                    //               minimumSize: Size.zero,
-                    //               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    //             ),
-                    //             onPressed: () {
-                    //               Navigator.push(context, MaterialPageRoute(builder: (context) => Dashboard(),));
-                    //             },
-                    //             child:  Text(
-                    //               "Join as a Guest",
-                    //               style: GoogleFonts.poppins(
-                    //                 fontSize: 14,
-                    //                 fontWeight: FontWeight.w500,
-                    //                 decoration: TextDecoration.underline,
-                    //                 color: Colors.black,
-                    //               ),
-                    //             ),
-                    //           ),
-                    //           const SizedBox(width: 10),
-                    //           Container(
-                    //             width: 1,
-                    //             height: 16,
-                    //             color: Colors.grey,
-                    //           ),
-                    //           const SizedBox(width: 10),
-                    //           TextButton(
-                    //             style: TextButton.styleFrom(
-                    //               padding: EdgeInsets.zero,
-                    //               minimumSize: Size.zero,
-                    //               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    //             ),
-                    //             onPressed: () {
-                    //               Navigator.push(
-                    //                 context,
-                    //                 MaterialPageRoute(
-                    //                     builder: (context) => const SignupScreen()),
-                    //               );
-                    //             },
-                    //             child:  Text(
-                    //               "Register for an account",
-                    //               style: GoogleFonts.poppins(
-                    //                 fontSize: 14,
-                    //                 fontWeight: FontWeight.w500,
-                    //                 decoration: TextDecoration.underline,
-                    //                 color: Colors.black,
-                    //               ),
-                    //             ),
-                    //           ),
-                    //         ],
-                    //       ),
-                    //     ),
-                    //   ),
-                    // ),
+
+                    /// Bottom Row: Signup
                     Center(
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(
@@ -257,7 +212,10 @@ class LoginScreen extends StatelessWidget {
                                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                 ),
                                 onPressed: () {
-                                  Navigator.push(context,MaterialPageRoute(builder: (context) => SignupScreen(),) ); // Go back to sign up
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => const SignupScreen()));
                                 },
                                 child: Text(
                                   "Signup",

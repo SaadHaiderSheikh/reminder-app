@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class Reminder {
-  // FIX 1: Unique ID for updates and deletions
   final int id;
   final String name;
   final String designation;
@@ -12,13 +11,13 @@ class Reminder {
   final String notes;
   final DateTime date;
   final TimeOfDay time;
-  final String category;
+        String category;
   final String industry;
   final String leadType;
   final String business;
 
   Reminder({
-    required this.id, // ID added here
+    required this.id,
     required this.name,
     required this.designation,
     required this.company,
@@ -34,12 +33,10 @@ class Reminder {
     required this.business,
   });
 
-  // Alias for UI/Filtering
   String get leadStatus => leadType;
 
-  // Conversion methods...
   Map<String, dynamic> toJson() => {
-    'id': id, // Save ID
+    'id': id,
     'name': name,
     'designation': designation,
     'company': company,
@@ -57,7 +54,7 @@ class Reminder {
   };
 
   factory Reminder.fromJson(Map<String, dynamic> j) => Reminder(
-    id: j['id'] as int, // Load ID
+    id: j['id'] as int,
     name: j['name'] ?? '',
     designation: j['designation'] ?? '',
     company: j['company'] ?? '',
@@ -65,7 +62,6 @@ class Reminder {
     email: j['email'] ?? '',
     location: j['location'] ?? '',
     notes: j['notes'] ?? '',
-    // Handle potential null date
     date: j['date'] != null ? DateTime.parse(j['date']) : DateTime.now(),
     time: TimeOfDay(hour: j['hour'] ?? 0, minute: j['minute'] ?? 0),
     category: j['category'] ?? '',
@@ -82,12 +78,3 @@ class Reminder {
   @override
   int get hashCode => id;
 }
-
-// 📌 MOCK DATA (Filtering check ke liye values exactly match honi chahiye)
-final List<Reminder> mockReminders = [
-  Reminder(id: 1, name: 'Client Alice', designation: 'CEO', company: 'IT Solutions Co', phone: '123', email: 'a@it.com', location: 'USA', notes: '', date: DateTime(2025, 11, 20), time: const TimeOfDay(hour: 10, minute: 0), category: 'Lead', industry: 'IT', leadType: 'Hot', business: 'Startup'),
-  Reminder(id: 2, name: 'Broker Bob', designation: 'Manager', company: 'Global Finance', phone: '456', email: 'b@finance.com', location: 'UK', notes: '', date: DateTime(2025, 11, 15), time: const TimeOfDay(hour: 14, minute: 30), category: 'Lead', industry: 'Finance', leadType: 'Cold', business: 'Enterprise'),
-  Reminder(id: 3, name: 'Doctor Charlie', designation: 'Doctor', company: 'Health Corp', phone: '789', email: 'c@health.com', location: 'India', notes: '', date: DateTime(2025, 12, 01), time: const TimeOfDay(hour: 9, minute: 0), category: 'Lead', industry: 'Healthcare', leadType: 'Warm', business: 'SMB'),
-  Reminder(id: 4, name: 'IT Expert David', designation: 'Engineer', company: 'Future Tech', phone: '012', email: 'd@tech.com', location: 'Germany', notes: '', date: DateTime(2025, 10, 25), time: const TimeOfDay(hour: 11, minute: 0), category: 'Lead', industry: 'Tech', leadType: 'Cold', business: 'Startup'),
-  Reminder(id: 5, name: 'Retailer Eve', designation: 'Owner', company: 'Fashion Spot', phone: '345', email: 'e@retail.com', location: 'France', notes: '', date: DateTime(2025, 12, 10), time: const TimeOfDay(hour: 16, minute: 0), category: 'Lead', industry: 'Retail', leadType: 'Hot', business: 'SMB'),
-];

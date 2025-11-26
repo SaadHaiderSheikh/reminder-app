@@ -278,13 +278,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
               // 🔹 Filter Icon (optional)
               if (showFilterIcon)
-                GestureDetector(
-                  onTap: () => _showFilterDialog(context),
-                  child: Image.asset(
-                    "assets/icons/summary.png",
-                    width: 25,
-                    height: 25,
-                    color: Colors.white,
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: GestureDetector(
+                    onTap: () => _showFilterDialog(context),
+                    child: Image.asset(
+                      "assets/icons/summary.png",
+                      width: 25,
+                      height: 25,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
 

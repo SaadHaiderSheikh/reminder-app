@@ -38,6 +38,7 @@ class _LeadStatusScreenState extends State<LeadStatusScreen> {
           child: CustomAppBar(
             title: "Lead Status",
             showBackButton: true,
+            showFilterIcon: true,
             onBackTap: () => Navigator.pop(context),
             onSearchChanged: (value) => setState(() => searchQuery = value),
           ),

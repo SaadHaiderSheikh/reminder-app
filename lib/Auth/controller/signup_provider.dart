@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app/Auth/login_screen.dart';
 import '../../view/home_screen.dart';
 
 class SignupProvider extends ChangeNotifier {
@@ -47,7 +48,7 @@ class SignupProvider extends ChangeNotifier {
     if (context.mounted) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const HomeScreen()),
+        MaterialPageRoute(builder: (_) => const LoginScreen()),
       );
 
       ScaffoldMessenger.of(context).showSnackBar(

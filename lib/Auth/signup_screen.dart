@@ -1,15 +1,45 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app/view/home_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../widgets/utlis/custom_frame_container.dart';
+import '../widgets/utlis/custom_textfield.dart';
 import 'controller/signup_provider.dart';
 
-class SignupScreen extends StatelessWidget {
+class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
 
   @override
+  State<SignupScreen> createState() => _SignupScreenState();
+}
+
+class _SignupScreenState extends State<SignupScreen> {
+  late SignupProvider provider;
+
+  @override
+  void initState() {
+    super.initState();
+    provider = context.read<SignupProvider>();
+
+    // Add listeners to rebuild UI when text changes
+    provider.nameController.addListener(() => setState(() {}));
+    provider.emailController.addListener(() => setState(() {}));
+    provider.passwordController.addListener(() => setState(() {}));
+    provider.confirmPasswordController.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    provider.nameController.removeListener(() => setState(() {}));
+    provider.emailController.removeListener(() => setState(() {}));
+    provider.passwordController.removeListener(() => setState(() {}));
+    provider.confirmPasswordController.removeListener(() => setState(() {}));
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<SignupProvider>(context);
+    final providerWatch = context.watch<SignupProvider>();
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -59,18 +89,15 @@ class SignupScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 6),
-                            TextFormField(
+                            CustomTextField(
                               controller: provider.nameController,
+                              placeholder: "Enter your name",
                               autovalidateMode: AutovalidateMode.onUserInteraction,
                               validator: provider.validateName,
-                              decoration: InputDecoration(
-                                hintText: "Enter your name",
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 14, horizontal: 12),
-                              ),
+                              onChanged: (val) => provider.setName(val),
+                              suffixIcon: provider.nameController.text.isNotEmpty
+                                  ? const Icon(Icons.check, color: Colors.green, size: 20)
+                                  : null,
                             ),
                             const SizedBox(height: 14),
 
@@ -84,19 +111,16 @@ class SignupScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 6),
-                            TextFormField(
+                            CustomTextField(
                               controller: provider.emailController,
                               keyboardType: TextInputType.emailAddress,
+                              placeholder: "Enter your email",
                               autovalidateMode: AutovalidateMode.onUserInteraction,
                               validator: provider.validateEmail,
-                              decoration: InputDecoration(
-                                hintText: "Enter your email",
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 14, horizontal: 12),
-                              ),
+                              onChanged: (val) => provider.setEmail(val),
+                              suffixIcon: provider.emailController.text.isNotEmpty
+                                  ? const Icon(Icons.check, color: Colors.green, size: 20)
+                                  : null,
                             ),
                             const SizedBox(height: 14),
 
@@ -110,19 +134,16 @@ class SignupScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 6),
-                            TextFormField(
+                            CustomTextField(
                               controller: provider.passwordController,
+                              placeholder: "Enter your password",
                               obscureText: true,
                               autovalidateMode: AutovalidateMode.onUserInteraction,
                               validator: provider.validatePassword,
-                              decoration: InputDecoration(
-                                hintText: "Enter your password",
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 14, horizontal: 12),
-                              ),
+                              onChanged: (val) => provider.setPassword(val),
+                              suffixIcon: provider.passwordController.text.isNotEmpty
+                                  ? const Icon(Icons.check, color: Colors.green, size: 20)
+                                  : null,
                             ),
                             const SizedBox(height: 14),
 
@@ -136,19 +157,16 @@ class SignupScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 6),
-                            TextFormField(
+                            CustomTextField(
                               controller: provider.confirmPasswordController,
+                              placeholder: "Re-enter your password",
                               obscureText: true,
                               autovalidateMode: AutovalidateMode.onUserInteraction,
                               validator: provider.validateConfirmPassword,
-                              decoration: InputDecoration(
-                                hintText: "Re-enter your password",
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 14, horizontal: 12),
-                              ),
+                              onChanged: (val) => provider.setConfirmPassword(val),
+                              suffixIcon: provider.confirmPasswordController.text.isNotEmpty
+                                  ? const Icon(Icons.check, color: Colors.green, size: 20)
+                                  : null,
                             ),
                             const SizedBox(height: 20),
 
@@ -157,7 +175,7 @@ class SignupScreen extends StatelessWidget {
                               width: double.infinity,
                               height: 45,
                               child: ElevatedButton(
-                                onPressed: provider.loading
+                                onPressed: providerWatch.loading
                                     ? null
                                     : () => provider.signup(context),
                                 style: ElevatedButton.styleFrom(
@@ -166,7 +184,7 @@ class SignupScreen extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
-                                child: provider.loading
+                                child: providerWatch.loading
                                     ? const SizedBox(
                                   height: 22,
                                   width: 22,
@@ -205,7 +223,7 @@ class SignupScreen extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                               Text(
+                              Text(
                                 "Already have an account?",
                                 style: GoogleFonts.poppins(
                                   fontSize: 14,

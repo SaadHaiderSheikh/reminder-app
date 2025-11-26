@@ -45,10 +45,18 @@ class ForgetPasswordController extends ChangeNotifier {
       notifyListeners();
     }
   }
+  void setEmail(String val) {
+    // Update the TextEditingController if needed
+    emailController.text = val;
+
+    // Notify listeners to update UI (for suffix icon or other UI changes)
+    notifyListeners();
+  }
 
   @override
   void dispose() {
     emailController.dispose();
     super.dispose();
   }
+
 }

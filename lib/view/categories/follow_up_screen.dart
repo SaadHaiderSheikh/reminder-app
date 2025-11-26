@@ -34,6 +34,7 @@ class _FollowUpScreenState extends State<FollowUpScreen> {
           child: CustomAppBar(
             title: "Follow Up",
             showBackButton: true,
+            showFilterIcon: true,
             onBackTap: () => Navigator.pop(context),
             onSearchChanged: (value) {
               setState(() {

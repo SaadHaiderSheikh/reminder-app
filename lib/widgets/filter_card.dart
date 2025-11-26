@@ -99,15 +99,25 @@ class _FilterCardState extends State<FilterCard> {
               children: [
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: widget.onCancel,
+                    onPressed: widget.onCancel, // replace with your callback
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.grey[300],
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      backgroundColor: Colors.red.shade500, // simple red
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                       padding: const EdgeInsets.symmetric(vertical: 8),
                     ),
-                    child: Text('Cancel', style: GoogleFonts.montserrat(fontSize: 11, fontWeight: FontWeight.w500)),
+                    child: Text(
+                      'Cancel', // or your button text
+                      style: GoogleFonts.montserrat(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white, // white text for contrast
+                      ),
+                    ),
                   ),
                 ),
+
                 const SizedBox(width: 8),
                 Expanded(
                   child: ElevatedButton(

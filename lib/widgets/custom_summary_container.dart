@@ -57,10 +57,16 @@ class CustomSummaryContainer extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () => _showFilterDialog(context),
-                    child: Image.asset(
-                      'assets/icons/summary.png', // your filter icon
-                      width: 16,
-                      height: 16,
+                    child: Container(
+                      padding: const EdgeInsets.all(8), // increases tappable area
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                      ),
+                      child: Image.asset(
+                        'assets/icons/summary.png', // your filter icon
+                        width: 16,
+                        height: 16,
+                      ),
                     ),
                   ),
                 ],
