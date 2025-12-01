@@ -109,7 +109,7 @@ class _CategoryItem extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: backgroundColor,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(6),
           boxShadow: const [
             BoxShadow(
               color: Color(0x0D000000),
@@ -170,9 +170,9 @@ class _CategoryItem extends StatelessWidget {
 
             // Arrow
             Icon(
-              Icons.arrow_forward_ios_rounded,
-              size: 10,
-              color: Colors.grey[600],
+              Icons.arrow_forward,
+              size: 12,
+              color: const Color(0xFF011640),
             ),
           ],
         ),

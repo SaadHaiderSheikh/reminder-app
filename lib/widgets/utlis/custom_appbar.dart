@@ -226,6 +226,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    gapH20;
     return Container(
       width: width,
       height: height,
@@ -234,7 +235,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         color: Color(0xFF2F80ED),
       ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.end,
         children: [
           gapH20,
 
@@ -299,8 +300,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             ],
           ),
 
-          gapH20,
-
+          gapH16,
           // Search Field
           SizedBox(
             width: width * 0.9,

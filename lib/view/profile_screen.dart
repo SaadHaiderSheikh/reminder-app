@@ -93,39 +93,27 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-       appBar:  AppBar(
-          backgroundColor: Colors.blueAccent,
-          elevation: 1,
-          centerTitle: true,
-          automaticallyImplyLeading: false, // remove default back button
-          title: Row(
-            mainAxisSize: MainAxisSize.min, // center content
-            children: [
-              const SizedBox(width: 8),
-              // 🔹 Title Text
-              Text(
-                "Profile",
-                style: GoogleFonts.poppins(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 18,
-                  color: Colors.white,
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            // 🔹 Right side icon (bell)
-            Padding(
-              padding: const EdgeInsets.only(right: 16),
-              child: Image.asset(
-                "assets/icons/bell.png",
-                width: 24,
-                height: 24,
-              ),
-            ),
-          ],
-          foregroundColor: Colors.white, // text & icon color
-        ),
+       appBar:   AppBar(
+         backgroundColor: Colors.blueAccent,
+         elevation: 1,
+         centerTitle: true,
+         automaticallyImplyLeading: false, // remove default back button
+         title: Row(
+           mainAxisSize: MainAxisSize.min,
+           children: [
+             const SizedBox(width: 8),
+             Text(
+               "Profile",
+               style: GoogleFonts.poppins(
+                 fontWeight: FontWeight.w600, // SemiBold
+                 fontSize: 18,
+                 color: Colors.white,
+               ),
+             ),
+           ],
+         ),
+         foregroundColor: Colors.white, // icon & text color
+       ),
 
         body: Padding(
         padding: const EdgeInsets.all(screenPadding),

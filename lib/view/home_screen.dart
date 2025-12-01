@@ -43,9 +43,9 @@ class HomeScreen extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                       fontSize: 18,
                       height: 27 / 18,
-                      color: Colors.black,
+                      color: Color(0XFF262C3D)
+                      ),
                     ),
-                  ),
                   gapH16,
                   const CustomCategories(),
                   gapH16,

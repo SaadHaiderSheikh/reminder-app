@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app/Auth/signup_screen.dart';
 import 'package:flutter_app/view/dashboard.dart';
 import 'package:flutter_app/view/home_screen.dart';
+import 'package:flutter_app/widgets/utlis/app_spacing.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../widgets/utlis/custom_frame_container.dart';
@@ -91,7 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             CustomTextField(
                               controller: provider.emailController,
                               keyboardType: TextInputType.emailAddress,
-                              placeholder: "Enter your email",
+                              placeholder: "user name",
                               autovalidateMode: AutovalidateMode.onUserInteraction,
                               validator: provider.validateEmail,
                               onChanged: (val) => provider.setEmail(val),
@@ -113,7 +114,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             const SizedBox(height: 6),
                             CustomTextField(
                               controller: provider.passwordController,
-                              placeholder: "Enter your password",
+                              placeholder: "password",
                               obscureText: true,
                               autovalidateMode: AutovalidateMode.onUserInteraction,
                               validator: provider.validatePassword,
@@ -122,30 +123,43 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ? const Icon(Icons.check, color: Colors.green, size: 20)
                                   : null,
                             ),
-                            const SizedBox(height: 10),
-
+                           const SizedBox(height: 5.5),
                             // Forget Password
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: TextButton(
-                                onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => ForgetPasswordScreen()),
-                                  );
-                                },
-                                child: const Text(
-                                  "Forget Password?",
-                                  style: TextStyle(
-                                    color: Color(0xFF2F80ED),
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ForgetPasswordScreen(),
                                 ),
-                              ),
+                              );
+                            },
+                            style: TextButton.styleFrom(
+                              padding: EdgeInsets.zero, // Removes extra padding
+                              minimumSize: Size(0, 0),  // Prevents unwanted height
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
-
-                            // Login Button
+                            child: const Text(
+                              "Forget Password?",
+                              style: TextStyle(
+                                fontFamily: "Montserrat",
+                                fontSize: 11,
+                                fontWeight: FontWeight.w400, // Regular
+                                height: 1.2, // line-height 120%
+                                color: Colors.black,
+                                decoration: TextDecoration.underline,
+                                decorationStyle: TextDecorationStyle.solid,
+                                decorationThickness: 1,
+                                // letterSpacing: 0 (default)
+                              ),
+                              textAlign: TextAlign.right,
+                            ),
+                          ),
+                        ),
+                        gapH32,
+                        // Login Button
                             SizedBox(
                               width: double.infinity,
                               height: 45,
@@ -169,7 +183,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                 )
                                     : const Text(
-                                  "LOGIN",
+                                  "SIGN IN",
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,

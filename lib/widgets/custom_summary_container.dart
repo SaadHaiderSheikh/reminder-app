@@ -44,6 +44,7 @@ class CustomSummaryContainer extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Row 1: Title + Filter Icon
+
               Row(
                 children: [
                   Expanded(
@@ -71,7 +72,7 @@ class CustomSummaryContainer extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
 
               // Row 2: Icon + summary + avatars
               Row(
@@ -110,14 +111,14 @@ class CustomSummaryContainer extends StatelessWidget {
                   _StackedAvatars(avatars: avatars),
                 ],
               ),
-              gapH10,
+              gapH16,
               const Divider(height: 1),
               gapH10,
 
               // Row 3: Stats
               Row(
                 children: [
-                  _StatColumn(label: 'Total Lead', value: totalLeads.toString()),
+                  _StatColumn(label: 'Total Leads', value: totalLeads.toString()),
                   const _VerticalDivider(),
                   _StatColumn(label: 'Follow Ups', value: followUps.toString()),
                   const _VerticalDivider(),

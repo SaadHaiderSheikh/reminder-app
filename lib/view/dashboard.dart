@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_app/view/profile_screen.dart';
 import 'package:flutter_app/view/setting_screen.dart';
@@ -22,7 +21,6 @@ class _DashboardState extends State<Dashboard> {
     const ProfileScreen(),
   ];
 
-  // Asset paths for icons
   final List<String> _iconPaths = [
     "assets/icons/home.png",
     "assets/icons/add.png",
@@ -41,106 +39,44 @@ class _DashboardState extends State<Dashboard> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: _screens[_currentIndex],
-
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: const Color(0xFF2F80ED), // blue
-        unselectedItemColor: Colors.black,           // default black
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        items: List.generate(_iconPaths.length, (index) {
-          return BottomNavigationBarItem(
-            icon: Image.asset(
-              _iconPaths[index],
-              width: 24,
-              height: 24,
-              color: _currentIndex == index
-                  ? const Color(0xFF2F80ED)
-                  : Colors.black,
+      bottomNavigationBar: Container(
+        height: 68,
+        decoration: const BoxDecoration(
+          color: Colors.white, // background color
+          border: Border(
+            top: BorderSide(
+              color: Color(0xFF737373), // top border
+              width: 0.1, // border thickness
             ),
-            label: _labels[index],
-          );
-        }),
+          ),
+        ),
+        child: BottomNavigationBar(
+          backgroundColor: Colors.white, // handled by container
+          currentIndex: _currentIndex,
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: Colors.blueAccent, // white text for selected
+          unselectedItemColor: const Color(0xFF737373), // #737373 unselected
+          onTap: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+          items: List.generate(_iconPaths.length, (index) {
+            final isSelected = _currentIndex == index;
+            return BottomNavigationBarItem(
+              icon: Image.asset(
+                _iconPaths[index],
+                width: 24,
+                height: 24,
+                color: isSelected
+                    ? const Color(0xFF2F80ED) // selected icon white
+                    : const Color(0xFF737373), // unselected icon #737373
+              ),
+              label: _labels[index],
+            );
+          }),
+        ),
       ),
     );
   }
 }
-
-// import 'package:flutter/material.dart';
-// import 'package:flutter_app/provider/reminder_provider.dart';
-// import 'package:flutter_app/widgets/form_dialog.dart';
-// import 'package:flutter_app/widgets/reminder_list.dart';
-// import 'package:flutter_app/widgets/search_bar.dart';
-// import 'package:google_fonts/google_fonts.dart';
-// import 'package:provider/provider.dart';
-//
-// class HomeScreen extends StatefulWidget {
-//   const HomeScreen({Key? key}) : super(key: key);
-//
-//   @override
-//   State<HomeScreen> createState() => _HomeScreenState();
-// }
-//
-// class _HomeScreenState extends State<HomeScreen> {
-//   String _selectedCategoryFilter = 'Lead';
-//   String _searchQuery = '';
-//
-//   void _onSearch(String query) => setState(() => _searchQuery = query);
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     final provider = Provider.of<ReminderProvider>(context);
-//     final reminders = provider.reminders;
-//     final timeFormat = "MMM dd, yyyy – hh:mm a";
-//
-//     int countByCategory(String cat) =>
-//         reminders.where((r) => r.category == cat).length;
-//
-//     return DefaultTabController(
-//       length: 3,
-//       child: Scaffold(
-//         backgroundColor: const Color(0xfff9f9f9),
-//         appBar: AppBar(
-//           elevation: 1,
-//           backgroundColor: Colors.amber,
-//           title: Text('Reminders', style: GoogleFonts.poppins(fontWeight: FontWeight.bold)),
-//           bottom: TabBar(
-//             labelColor: Colors.black,
-//             unselectedLabelColor: Colors.black54,
-//             indicatorColor: Colors.black,
-//             onTap: (i) => setState(() =>
-//                 _selectedCategoryFilter = ['Lead', 'Follow Up', 'Closed'][i]),
-//             tabs: [
-//               Tab(text: 'Lead (${countByCategory('Lead')})'),
-//               Tab(text: 'Follow Up (${countByCategory('Follow Up')})'),
-//               Tab(text: 'Closed (${countByCategory('Closed')})'),
-//             ],
-//           ),
-//         ),
-//         body: Column(
-//           children: [
-//             SearchBarWidget(onChanged: _onSearch),
-//             Expanded(
-//               child: ReminderListWidget(
-//                 selectedCategoryFilter: _selectedCategoryFilter,
-//                 searchQuery: _searchQuery,
-//                 timeFormat: timeFormat,
-//               ),
-//             ),
-//           ],
-//         ),
-//         floatingActionButton: FloatingActionButton.extended(
-//           backgroundColor: Colors.amber,
-//           onPressed: () => showReminderFormDialog(context),
-//           label: const Text('Add Reminder'),
-//           icon: const Icon(Icons.add, color: Colors.black),
-//         ),
-//       ),
-//     );
-//   }
-// }
-//
