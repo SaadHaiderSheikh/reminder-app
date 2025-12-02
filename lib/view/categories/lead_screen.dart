@@ -185,6 +185,7 @@ class _LeadScreenState extends State<LeadScreen> {
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(166),
           child: CustomAppBar(
+            center: true,
             title: "Leads",
             showBackButton: true,
             onBackTap: () => Navigator.pop(context),

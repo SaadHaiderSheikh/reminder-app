@@ -29,6 +29,7 @@ class _ClosedScreenState extends State<ClosedScreen> {
           preferredSize: const Size.fromHeight(166),
           child: CustomAppBar(
             title: "Closed",
+            center: true,
             onBackTap: () => Navigator.pop(context),
             showFilterIcon: true,
             showBackButton: true,

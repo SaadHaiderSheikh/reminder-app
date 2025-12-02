@@ -203,6 +203,7 @@ import 'app_spacing.dart';
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final double width;
   final double height;
+  final bool center; // true = center, false = start
   final String title; // required title
   final ValueChanged<String>? onSearchChanged; // callback for search
   final bool showFilterIcon; // optional filter icon
@@ -212,6 +213,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CustomAppBar({
     super.key,
     required this.title,
+    this.center = false,
     this.width = 375,
     this.height = 166,
     this.onSearchChanged,
@@ -264,17 +266,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ),
                 ),
               Expanded(
-                child: Center(
-                  child: Text(
-                    title,
-                    style: GoogleFonts.montserrat(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 20,
-                      height: 28 / 20,
-                      color: Colors.white,
+                  child: Align(
+                    alignment: center ? Alignment.center : Alignment.centerLeft,
+                    child: Text(
+                      title,
+                      style: GoogleFonts.montserrat(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 20,
+                        height: 28 / 20,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
-                ),
               ),
 
               // 🔹 Filter Icon (optional)
@@ -285,8 +288,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                     onTap: () => _showFilterDialog(context),
                     child: Image.asset(
                       "assets/icons/summary.png",
-                      width: 25,
-                      height: 25,
+                      width: 20,
+                      height: 20,
                       color: Colors.white,
                     ),
                   ),
@@ -294,8 +297,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
               Image.asset(
                 "assets/icons/bell.png",
-                width: 24,
-                height: 24,
+                width: 20,
+                height: 20,
+                color: Colors.white, // optional
               ),
             ],
           ),

@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_app/view/dashboard.dart';
+import 'package:flutter_app/view/home_screen.dart';
 import 'package:flutter_app/widgets/utlis/app_ui.dart';
 import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
 import 'package:flutter_app/widgets/utlis/custom_textfield.dart';
@@ -57,39 +59,65 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar:  AppBar(
-        backgroundColor: Colors.blueAccent,
-        elevation: 1,
-        centerTitle: true,
-        automaticallyImplyLeading: false, // remove default back button
-        title: Row(
-          mainAxisSize: MainAxisSize.min, // center content
-          children: [
-            const SizedBox(width: 8),
-            // 🔹 Title Text
-            Text(
-              "Setting",
-              style: GoogleFonts.poppins(
-                fontWeight: FontWeight.w600,
-                fontSize: 18,
-                color: Colors.white,
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(70), // AppBar height
+        child: AppBar(
+          backgroundColor: Colors.blueAccent,
+          elevation: 1,
+          centerTitle: true,
+          automaticallyImplyLeading: false,
+          toolbarHeight: 50, // ⬅ smaller toolbar height
+
+          leadingWidth: 40, // width of the leading widget
+          leading: GestureDetector(
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => Dashboard(),));
+            },
+            child: Transform.translate(
+              offset: const Offset(8, 0), // moves container to the left
+              child: Container(
+                width: 32,             // small white circle
+                height: 32,
+                padding: const EdgeInsets.all(6), // internal padding
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white,
+                ),
+                child: const Center(
+                  child: Icon(
+                    Icons.arrow_back,
+                    size: 16,
+                    color: Colors.black,
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+
+          title: Text(
+            "Setting",
+            style: GoogleFonts.poppins(
+              fontWeight: FontWeight.w600,
+              fontSize: 18,
+              color: Colors.white,
+            ),
+          ),
+
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: Image.asset(
+                "assets/icons/bell.png",
+                width: 20,
+                height: 20,
               ),
             ),
           ],
         ),
-        actions: [
-          // 🔹 Right side icon (bell)
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Image.asset(
-              "assets/icons/bell.png",
-              width: 24,
-              height: 24,
-            ),
-          ),
-        ],
-        foregroundColor: Colors.white, // text & icon color
       ),
+
+
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Form(

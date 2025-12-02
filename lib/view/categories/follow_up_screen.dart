@@ -33,6 +33,7 @@ class _FollowUpScreenState extends State<FollowUpScreen> {
           preferredSize: const Size.fromHeight(166),
           child: CustomAppBar(
             title: "Follow Up",
+            center: true,
             showBackButton: true,
             showFilterIcon: true,
             onBackTap: () => Navigator.pop(context),

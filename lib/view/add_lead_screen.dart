@@ -113,8 +113,10 @@ class _AddLeadScreenState extends State<AddLeadScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
-        title: "Leads Details",
+        title: "Leads",
         showFilterIcon: true,
+        showBackButton: true,
+        center: true,
         onSearchChanged: (val) => setState(() => searchQuery = val),
       ),
       body: Column(

@@ -322,17 +322,26 @@ class ReminderListWidget extends StatelessWidget {
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Wrap each icon in GestureDetector and make sure ListTile doesn't catch it
                 GestureDetector(
                   onTap: () {},
-                  behavior: HitTestBehavior.translucent, // Important
-                  child: Image.asset('assets/icons/whatsapp.png', width: 20),
+                  behavior: HitTestBehavior.translucent,
+                  child: Image.asset(
+                    'assets/icons/whatsapp.png',
+                    width: 29,
+                    height: 27,
+                    fit: BoxFit.contain, // ensures proper scaling
+                  ),
                 ),
                 gapW10,
                 GestureDetector(
                   onTap: () {},
                   behavior: HitTestBehavior.translucent,
-                  child: Image.asset('assets/icons/call.png', width: 20),
+                  child: Image.asset(
+                    'assets/icons/call.png',
+                    width: 29,
+                    height: 27,
+                    fit: BoxFit.contain,
+                  ),
                 ),
                 gapW10,
                 GestureDetector(
@@ -362,16 +371,27 @@ class ReminderListWidget extends StatelessWidget {
                     );
                   },
                   behavior: HitTestBehavior.translucent,
-                  child: Image.asset('assets/icons/edit.png', width: 20),
+                  child: Image.asset(
+                    'assets/icons/edit.png',
+                    width: 20,
+                    height: 20,
+                    fit: BoxFit.contain,
+                  ),
                 ),
                 gapW10,
                 GestureDetector(
                   onTap: () => provider.deleteReminder(r),
                   behavior: HitTestBehavior.translucent,
-                  child: Image.asset('assets/icons/delet.png', width: 20),
+                  child: Image.asset(
+                    'assets/icons/delet.png',
+                    width: 20,
+                    height: 20,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ],
             ),
+
 
             onTap: () => showReminderDetailsDialog(context, r),
           ),

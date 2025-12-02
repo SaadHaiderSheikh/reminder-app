@@ -37,6 +37,7 @@ class _LeadStatusScreenState extends State<LeadStatusScreen> {
           preferredSize: const Size.fromHeight(166),
           child: CustomAppBar(
             title: "Lead Status",
+            center: true,
             showBackButton: true,
             showFilterIcon: true,
             onBackTap: () => Navigator.pop(context),

@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 // Import the Terms & Conditions screen
 import '../widgets/utlis/terms_and_conditions_screen.dart';
+import 'dashboard.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -92,28 +93,53 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-       appBar:   AppBar(
-         backgroundColor: Colors.blueAccent,
-         elevation: 1,
-         centerTitle: true,
-         automaticallyImplyLeading: false, // remove default back button
-         title: Row(
-           mainAxisSize: MainAxisSize.min,
-           children: [
-             const SizedBox(width: 8),
-             Text(
-               "Profile",
-               style: GoogleFonts.poppins(
-                 fontWeight: FontWeight.w600, // SemiBold
-                 fontSize: 18,
-                 color: Colors.white,
-               ),
-             ),
-           ],
-         ),
-         foregroundColor: Colors.white, // icon & text color
-       ),
+      backgroundColor: Colors.white,  appBar: PreferredSize
+      (
+      preferredSize: const Size.fromHeight(70), // AppBar height
+      child: AppBar(
+        backgroundColor: Colors.blueAccent,
+        elevation: 1,
+        centerTitle: true,
+        automaticallyImplyLeading: false,
+        toolbarHeight: 50, // ⬅ smaller toolbar height
+
+        leadingWidth: 40, // width of the leading widget
+        leading: GestureDetector(
+          onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (context) => Dashboard(),));
+          },
+          child: Transform.translate(
+            offset: const Offset(8, 0), // moves container to the left
+            child: Container(
+              width: 32,             // small white circle
+              height: 32,
+              padding: const EdgeInsets.all(6), // internal padding
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white,
+              ),
+              child: const Center(
+                child: Icon(
+                  Icons.arrow_back,
+                  size: 16,
+                  color: Colors.black,
+                ),
+              ),
+            ),
+          ),
+        ),
+
+
+        title: Text(
+          "Profile",
+          style: GoogleFonts.poppins(
+            fontWeight: FontWeight.w600,
+            fontSize: 18,
+            color: Colors.white,
+          ),
+        ),
+      ),
+    ),
 
         body: Padding(
         padding: const EdgeInsets.all(screenPadding),
