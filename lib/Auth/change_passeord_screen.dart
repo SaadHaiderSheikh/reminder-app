@@ -51,6 +51,10 @@ class _PasswordFormCardState extends State<_PasswordFormCard> {
   final _confirmController = TextEditingController();
   bool loading = false;
 
+  // Password visibility toggles
+  bool _isPasswordVisible = false;
+  bool _isConfirmVisible = false;
+
   @override
   void initState() {
     super.initState();
@@ -119,13 +123,19 @@ class _PasswordFormCardState extends State<_PasswordFormCard> {
             CustomTextField(
               controller: _passwordController,
               placeholder: "Enter new password",
-              obscureText: true,
+              obscureText: !_isPasswordVisible,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: _validatePassword,
-              onChanged: (val) => setState(() {}),
-              suffixIcon: _passwordController.text.isNotEmpty
-                  ? const Icon(Icons.check, color: Colors.green, size: 20)
-                  : null,
+              suffixIcon: IconButton(
+                icon: Icon(
+                  _isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                  color: Colors.grey[600],
+                  size: 20,
+                ),
+                onPressed: () {
+                  setState(() => _isPasswordVisible = !_isPasswordVisible);
+                },
+              ),
             ),
             const SizedBox(height: 14),
 
@@ -142,13 +152,19 @@ class _PasswordFormCardState extends State<_PasswordFormCard> {
             CustomTextField(
               controller: _confirmController,
               placeholder: "Re-enter password",
-              obscureText: true,
+              obscureText: !_isConfirmVisible,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: _validateConfirm,
-              onChanged: (val) => setState(() {}),
-              suffixIcon: _confirmController.text.isNotEmpty
-                  ? const Icon(Icons.check, color: Colors.green, size: 20)
-                  : null,
+              suffixIcon: IconButton(
+                icon: Icon(
+                  _isConfirmVisible ? Icons.visibility : Icons.visibility_off,
+                  color: Colors.grey[600],
+                  size: 20,
+                ),
+                onPressed: () {
+                  setState(() => _isConfirmVisible = !_isConfirmVisible);
+                },
+              ),
             ),
             const SizedBox(height: 20),
 
@@ -160,7 +176,9 @@ class _PasswordFormCardState extends State<_PasswordFormCard> {
                 onPressed: loading ? null : _submit,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF2F80ED),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                 ),
                 child: loading
                     ? const SizedBox(

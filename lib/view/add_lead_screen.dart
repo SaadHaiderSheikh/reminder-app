@@ -137,6 +137,7 @@ class _AddLeadScreenState extends State<AddLeadScreen> {
                   selectedCategoryFilter: "Lead",
                   searchQuery: searchQuery,
                   remindersOverride: filtered,
+                  showStatus: false,   // ❌ status removed
                 );
               },
             ),
@@ -182,7 +183,7 @@ class _AddLeadScreenState extends State<AddLeadScreen> {
                       borderRadius: BorderRadius.circular(10)),
                 ),
                 child: Text(
-                  "Add Lead",
+                  "Add Leads",
                   style: GoogleFonts.poppins(
                       color: Colors.white,
                       fontWeight: FontWeight.w600,

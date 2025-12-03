@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
+import 'package:flutter_app/widgets/utlis/app_icon.dart';
 import 'package:flutter_app/widgets/utlis/app_spacing.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -64,7 +65,7 @@ class CustomSummaryContainer extends StatelessWidget {
                         shape: BoxShape.circle,
                       ),
                       child: Image.asset(
-                        'assets/icons/summary.png', // your filter icon
+                        AppIcons.filter, // your filter icon
                         width: 16,
                         height: 16,
                       ),
@@ -86,7 +87,7 @@ class CustomSummaryContainer extends StatelessWidget {
                     ),
                     child: Center(
                       child: Image.asset(
-                        'assets/icons/analysis1.png',
+                        AppIcons.analysis,
                         width: 14.66,   // icon width
                         height: 14.63,  // icon height
                         fit: BoxFit.contain,

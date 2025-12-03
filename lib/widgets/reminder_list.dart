@@ -220,12 +220,14 @@ class ReminderListWidget extends StatelessWidget {
   final String selectedCategoryFilter;
   final String searchQuery;
   final List<Reminder>? remindersOverride;
+  final bool showStatus;
 
   const ReminderListWidget({
     super.key,
     required this.selectedCategoryFilter,
     required this.searchQuery,
     this.remindersOverride,
+    this.showStatus = false, // default: no status
   });
 
   Color _getStatusColor(String status) {
@@ -296,27 +298,30 @@ class ReminderListWidget extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: _getStatusColor(r.leadStatus),
-                        shape: BoxShape.circle,
+                // STATUS ONLY IF showStatus = true
+                if (showStatus && r.leadStatus != null && r.leadStatus!.trim().isNotEmpty)
+                  Row(
+                    children: [
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: _getStatusColor(r.leadStatus ?? ''),
+                          shape: BoxShape.circle,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      r.leadStatus,
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: _getStatusColor(r.leadStatus),
-                        fontWeight: FontWeight.w500,
+                      const SizedBox(width: 6),
+                      Text(
+                        r.leadStatus ?? '',
+                        style: GoogleFonts.poppins(
+                          fontSize: 12,
+                          color: _getStatusColor(r.leadStatus ?? ''),
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
+
               ],
             ),
             trailing: Row(

@@ -66,35 +66,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           elevation: 1,
           centerTitle: true,
           automaticallyImplyLeading: false,
-          toolbarHeight: 50, // ⬅ smaller toolbar height
-
-          leadingWidth: 40, // width of the leading widget
-          leading: GestureDetector(
-            onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) => Dashboard(),));
-            },
-            child: Transform.translate(
-              offset: const Offset(8, 0), // moves container to the left
-              child: Container(
-                width: 32,             // small white circle
-                height: 32,
-                padding: const EdgeInsets.all(6), // internal padding
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white,
-                ),
-                child: const Center(
-                  child: Icon(
-                    Icons.arrow_back,
-                    size: 16,
-                    color: Colors.black,
-                  ),
-                ),
-              ),
-            ),
-          ),
-
-
+         // toolbarHeight: 50, // ⬅ smaller toolbar height
           title: Text(
             "Setting",
             style: GoogleFonts.poppins(
@@ -195,35 +167,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-
-                // 🚻 Gender (horizontal radio)
-                // 🚻 Gender (vertical layout)
-                // Text("Gender", style: _labelStyle()),
-                // const SizedBox(height: 6),
-                // RadioListTile<String>(
-                //   title: Text("Male", style: GoogleFonts.poppins(fontSize: 14)),
-                //   value: "Male",
-                //   groupValue: selectedGender,
-                //   activeColor: Colors.blueAccent,
-                //   onChanged: (value) {
-                //     setState(() {
-                //       selectedGender = value;
-                //     });
-                //   },
-                // ),
-                // RadioListTile<String>(
-                //   title: Text("Female", style: GoogleFonts.poppins(fontSize: 14)),
-                //   value: "Female",
-                //   groupValue: selectedGender,
-                //   activeColor: Colors.blueAccent,
-                //   onChanged: (value) {
-                //     setState(() {
-                //       selectedGender = value;
-                //     });
-                //   },
-                // ),
-
-
                 // 💾 Save Button
                 SizedBox(
                   width: double.infinity,
@@ -237,7 +180,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
                     child: Text(
-                      "Save Changes",
+                      "Accept",
                       style: GoogleFonts.poppins(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,

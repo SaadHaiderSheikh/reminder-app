@@ -112,7 +112,7 @@ void showReminderFormDialog(
             Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                reminder != null ? 'Edit Reminder' : 'Add Reminder',
+                reminder != null ? 'Edit Reminder' : 'Add Leads',
                 style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 20),
               ),
             ),
@@ -305,7 +305,7 @@ void showReminderFormDialog(
                       if (dialogContext.mounted) Navigator.pop(dialogContext);
                     },
                     child: Text(
-                      reminder != null ? 'Save' : 'Add',
+                      reminder != null ? 'Save' : 'Save',
                       style: GoogleFonts.poppins(color: Colors.white),
                     ),
                   ),

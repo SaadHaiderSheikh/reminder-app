@@ -20,6 +20,10 @@ class SignupProvider extends ChangeNotifier {
   String _password = '';
   String _confirmPassword = '';
   bool _loading = false;
+  bool isPasswordVisible = false;
+  bool isConfirmPasswordVisible = false;
+
+
 
   bool get loading => _loading;
 

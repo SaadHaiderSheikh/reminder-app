@@ -57,6 +57,7 @@ class _LeadStatusScreenState extends State<LeadStatusScreen> {
             selectedCategoryFilter: '',
             searchQuery: searchQuery,
             remindersOverride: filteredReminders,
+            showStatus: true, // ✅ Only here status will show
           ),
         ),
       ),

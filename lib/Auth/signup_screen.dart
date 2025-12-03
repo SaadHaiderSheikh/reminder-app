@@ -134,16 +134,26 @@ class _SignupScreenState extends State<SignupScreen> {
                               ),
                             ),
                             const SizedBox(height: 6),
+                            // Password
                             CustomTextField(
                               controller: provider.passwordController,
                               placeholder: "Enter your password",
-                              obscureText: true,
+                              obscureText: !provider.isPasswordVisible, // toggle obscure
                               autovalidateMode: AutovalidateMode.onUserInteraction,
                               validator: provider.validatePassword,
                               onChanged: (val) => provider.setPassword(val),
-                              suffixIcon: provider.passwordController.text.isNotEmpty
-                                  ? const Icon(Icons.check, color: Colors.green, size: 20)
-                                  : null,
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  provider.isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                                  color: Colors.grey[600],
+                                  size: 20,
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    provider.isPasswordVisible = !provider.isPasswordVisible;
+                                  });
+                                },
+                              ),
                             ),
                             const SizedBox(height: 14),
 
@@ -157,16 +167,26 @@ class _SignupScreenState extends State<SignupScreen> {
                               ),
                             ),
                             const SizedBox(height: 6),
+                            // Confirm Password
                             CustomTextField(
                               controller: provider.confirmPasswordController,
                               placeholder: "Re-enter your password",
-                              obscureText: true,
+                              obscureText: !provider.isConfirmPasswordVisible,
                               autovalidateMode: AutovalidateMode.onUserInteraction,
                               validator: provider.validateConfirmPassword,
                               onChanged: (val) => provider.setConfirmPassword(val),
-                              suffixIcon: provider.confirmPasswordController.text.isNotEmpty
-                                  ? const Icon(Icons.check, color: Colors.green, size: 20)
-                                  : null,
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  provider.isConfirmPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                                  color: Colors.grey[600],
+                                  size: 20,
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    provider.isConfirmPasswordVisible = !provider.isConfirmPasswordVisible;
+                                  });
+                                },
+                              ),
                             ),
                             const SizedBox(height: 20),
 

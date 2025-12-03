@@ -306,64 +306,61 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
           gapH16,
           // Search Field
-          SizedBox(
-            width: width * 0.9,
-            height: 48,
-            child: Row(
-              children: [
-                Expanded(
-                  child: Container(
-                    width: 302,
-                    height: 38,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFEDF6F9),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: TextField(
-                      onChanged: onSearchChanged,
-                      style: GoogleFonts.montserrat(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        height: 1.2,
-                        letterSpacing: 0.12,
-                      ),
-                      decoration: InputDecoration(
-                        hintText: "Search Leads",
-                        border: InputBorder.none,
-                        isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 10,
-                        ),
-                        hintStyle: GoogleFonts.montserrat(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          height: 1.2,
-                          letterSpacing: 0.12,
-                          color: Colors.grey,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Container(
-                  width: 34,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Container(
+                  width: 302,
                   height: 38,
-                  padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: const Color(0xFFEDF6F9),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: Image.asset(
-                    "assets/icons/search.png",
-                    width: 15.75,
-                    height: 15.75,
-                    fit: BoxFit.contain,
+                  child: TextField(
+                    onChanged: onSearchChanged,
+                    style: GoogleFonts.montserrat(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      height: 1.2,
+                      letterSpacing: 0.12,
+                    ),
+                    decoration: InputDecoration(
+                      hintText: "Search Leads",
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 10,
+                      ),
+                      hintStyle: GoogleFonts.montserrat(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        height: 1.2,
+                        letterSpacing: 0.12,
+                        color: Colors.grey,
+                      ),
+                    ),
                   ),
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                width: 34,
+                height: 38,
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFEDF6F9),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Image.asset(
+                  "assets/icons/search.png",
+                  width: 15.75,
+                  height: 15.75,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ],
           ),
         ],
       ),

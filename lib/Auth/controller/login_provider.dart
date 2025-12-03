@@ -11,6 +11,8 @@ class LoginProvider extends ChangeNotifier {
   String _email = '';
   String _password = '';
   bool _loading = false;
+  bool isPasswordVisible = false;
+
 
   bool get loading => _loading;
 
