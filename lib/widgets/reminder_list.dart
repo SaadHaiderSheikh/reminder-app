@@ -1,7 +1,7 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_app/model/reminder_model.dart';
 // import 'package:flutter_app/widgets/reminder_detail_dialogue.dart';
-// import 'package:flutter_app/widgets/form_dialog.dart';
+// import 'package:flutter_app/widgets/reminder_form_screen.dart';
 // import 'package:flutter_app/widgets/utlis/app_spacing.dart';
 // import 'package:google_fonts/google_fonts.dart';
 // import 'package:provider/provider.dart';
@@ -209,7 +209,7 @@
 // // }
 import 'package:flutter/material.dart';
 import 'package:flutter_app/model/reminder_model.dart';
-import 'package:flutter_app/widgets/form_dialog.dart';
+import 'package:flutter_app/widgets/reminder_form_screen.dart';
 import 'package:flutter_app/widgets/reminder_detail_dialogue.dart';
 import 'package:flutter_app/widgets/utlis/app_spacing.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -351,29 +351,35 @@ class ReminderListWidget extends StatelessWidget {
                 gapW10,
                 GestureDetector(
                   onTap: () {
-                    showReminderFormDialog(
+                    Navigator.push(
                       context,
-                      reminder: r,
-                      onSave: (updated) {
-                        final updatedReminder = Reminder(
-                          id: r.id,
-                          name: updated.name,
-                          designation: updated.designation,
-                          company: updated.company,
-                          phone: updated.phone,
-                          email: updated.email,
-                          location: updated.location,
-                          notes: updated.notes,
-                          date: updated.date,
-                          time: updated.time,
-                          category: r.category,
-                          industry: updated.industry,
-                          leadType: updated.leadType,
-                          business: updated.business,
-                        );
-                        provider.updateReminder(updatedReminder);
-                      },
+                      MaterialPageRoute(
+                        builder: (_) => ReminderFormScreen(
+                          reminder: r,
+                          onSave: (updated) {
+                            final updatedReminder = Reminder(
+                              id: r.id,
+                              name: updated.name,
+                              designation: updated.designation,
+                              company: updated.company,
+                              phone: updated.phone,
+                              email: updated.email,
+                              location: updated.location,
+                              notes: updated.notes,
+                              date: updated.date,
+                              time: updated.time,
+                              category: r.category,
+                              industry: updated.industry,
+                              leadType: updated.leadType,
+                              business: updated.business,
+                            );
+
+                            provider.updateReminder(updatedReminder);
+                          },
+                        ),
+                      ),
                     );
+
                   },
                   behavior: HitTestBehavior.translucent,
                   child: Image.asset(

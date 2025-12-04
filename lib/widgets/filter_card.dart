@@ -149,7 +149,7 @@ class _FilterCardState extends State<FilterCard> {
   Widget _buildDropdown(List<String> items, String? value, Function(String?) onChanged) {
     return Container(
       width: 280,
-      height: 30,
+      height: 40,
       padding: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), border: Border.all(color: Colors.grey.shade400, width: 1)),
       child: DropdownButtonHideUnderline(
@@ -168,7 +168,7 @@ class _FilterCardState extends State<FilterCard> {
     final statusColors = {'Hot': Colors.red, 'Warm': Colors.orange, 'Cold': Colors.blue};
     return Container(
       width: 280,
-      height: 30,
+      height: 40,
       padding: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), border: Border.all(color: Colors.grey.shade400, width: 1)),
       child: DropdownButtonHideUnderline(
@@ -200,7 +200,7 @@ class _FilterCardState extends State<FilterCard> {
         if (selected != null) onSelected(selected);
       },
       child: Container(
-        height: 30,
+        height: 40,
         padding: const EdgeInsets.symmetric(horizontal: 8),
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), border: Border.all(color: Colors.grey.shade400, width: 1)),
         alignment: Alignment.centerLeft,

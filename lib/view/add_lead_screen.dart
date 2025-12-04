@@ -1,6 +1,6 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_app/provider/reminder_provider.dart';
-// import 'package:flutter_app/widgets/form_dialog.dart';
+// import 'package:flutter_app/widgets/reminder_form_screen.dart';
 // import 'package:flutter_app/widgets/utlis/app_spacing.dart';
 // import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
 // import 'package:google_fonts/google_fonts.dart';
@@ -92,7 +92,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
-import 'package:flutter_app/widgets/form_dialog.dart';
+import 'package:flutter_app/widgets/reminder_form_screen.dart';
 import '../widgets/reminder_list.dart';
 import '../widgets/utlis/app_spacing.dart';
 import '../widgets/utlis/custom_appbar.dart';
@@ -115,7 +115,7 @@ class _AddLeadScreenState extends State<AddLeadScreen> {
       appBar: CustomAppBar(
         title: "Leads",
         showFilterIcon: true,
-        showBackButton: true,
+       // showBackButton: true,
         center: true,
         onSearchChanged: (val) => setState(() => searchQuery = val),
       ),
@@ -150,31 +150,37 @@ class _AddLeadScreenState extends State<AddLeadScreen> {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () {
-                  showReminderFormDialog(
+                  Navigator.push(
                     context,
-                    onSave: (newLead) {
-                      // Generate unique ID
-                      final id = DateTime.now().millisecondsSinceEpoch;
-                      final reminder = Reminder(
-                        id: id,
-                        name: newLead.name,
-                        designation: newLead.designation,
-                        company: newLead.company,
-                        phone: newLead.phone,
-                        email: newLead.email,
-                        location: newLead.location,
-                        notes: newLead.notes,
-                        date: newLead.date,
-                        time: newLead.time,
-                        category: "Lead",
-                        industry: newLead.industry,
-                        leadType: newLead.leadType,
-                        business: newLead.business,
-                      );
-                      Provider.of<ReminderProvider>(context, listen: false)
-                          .addReminder(reminder);
-                    },
+                    MaterialPageRoute(
+                      builder: (context) => ReminderFormScreen(
+                        onSave: (newLead) {
+                          final id = DateTime.now().millisecondsSinceEpoch;
+
+                          final reminder = Reminder(
+                            id: id,
+                            name: newLead.name,
+                            designation: newLead.designation,
+                            company: newLead.company,
+                            phone: newLead.phone,
+                            email: newLead.email,
+                            location: newLead.location,
+                            notes: newLead.notes,
+                            date: newLead.date,
+                            time: newLead.time,
+                            category: "Lead",
+                            industry: newLead.industry,
+                            leadType: newLead.leadType,
+                            business: newLead.business,
+                          );
+
+                          Provider.of<ReminderProvider>(context, listen: false)
+                              .addReminder(reminder);
+                        },
+                      ),
+                    ),
                   );
+
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blueAccent,
