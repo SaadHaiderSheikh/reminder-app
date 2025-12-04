@@ -19,7 +19,7 @@ class HomeScreen extends StatelessWidget {
     final reminderProvider = Provider.of<ReminderProvider>(context);
     final activityProvider = Provider.of<RecentActivityProvider>(context);
 
-    // Convert reminders to recent activities
+    
     activityProvider.loadFromReminders(reminderProvider.reminders);
 
     return GestureDetector(

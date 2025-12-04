@@ -4,6 +4,7 @@ import 'package:flutter_app/Auth/controller/signup_provider.dart';
 import 'package:flutter_app/Auth/login_screen.dart';
 import 'package:flutter_app/provider/lead_filter_provider.dart';
 import 'package:flutter_app/provider/recent_activity_provider.dart';
+import 'package:flutter_app/view/dashboard.dart';
 import 'package:flutter_app/view/home_screen.dart';
 import 'package:flutter_app/notification_service.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
@@ -46,7 +47,7 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         ),
-        home: const SplashScreen(),
+        home: const Dashboard(),
       ),
     );
   }

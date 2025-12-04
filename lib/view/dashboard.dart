@@ -39,21 +39,14 @@ class _DashboardState extends State<Dashboard> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      // don't use SafeArea here, let CustomAppBar handle it
-      body: _screens[_currentIndex],
-      bottomNavigationBar: Container(
-        height: 68,
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          border: Border(
-            top: BorderSide(
-              color: Color(0xFF737373),
-              width: 0.1,
-            ),
-          ),
-        ),
-        child: BottomNavigationBar(
+    return SafeArea(
+      top: false,
+      left: false,
+      right: false,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: _screens[_currentIndex],
+        bottomNavigationBar: BottomNavigationBar(
           backgroundColor: Colors.white,
           currentIndex: _currentIndex,
           type: BottomNavigationBarType.fixed,
