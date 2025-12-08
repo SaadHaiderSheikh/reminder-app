@@ -195,10 +195,8 @@
 //     ),
 //   );
 // }
-import 'package:flutter/material.dart';
-import 'package:flutter_app/widgets/filter_card.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'app_spacing.dart';
+
+import '../export.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final double width;
@@ -207,9 +205,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title; // required title
   final ValueChanged<String>? onSearchChanged; // callback for search
   final bool showFilterIcon; // optional filter icon
-  final VoidCallback? onFilterTapped; // It can be nullable if the icon isn't always shown
-  final bool showBackButton;      // 🔥 NEW
-  final VoidCallback? onBackTap;  // 🔥 NEW for custom back action
+  final VoidCallback?
+  onFilterTapped; // It can be nullable if the icon isn't always shown
+  final bool showBackButton; // NEW
+  final VoidCallback? onBackTap; //  NEW for custom back action
   const CustomAppBar({
     super.key,
     required this.title,
@@ -218,7 +217,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.height = 166,
     this.onSearchChanged,
     this.showFilterIcon = false,
-    this.showBackButton = false,  // 🔥 default false
+    this.showBackButton = false, //  default false
     this.onBackTap,
     this.onFilterTapped,
   });
@@ -233,9 +232,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       width: width,
       height: height,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      decoration: const BoxDecoration(
-        color: Color(0xFF2F80ED),
-      ),
+      decoration: const BoxDecoration(color: Color(0xFF2F80ED)),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
@@ -245,7 +242,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // ⬅️ Optional Back Button
+              // Optional Back Button
               if (showBackButton)
                 GestureDetector(
                   onTap: onBackTap ?? () => Navigator.pop(context),
@@ -254,7 +251,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                     height: 36,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.white
+                      color: Colors.white,
                       // border: Border.all(color: Colors.white, width: 1),
                     ),
                     padding: const EdgeInsets.all(8),
@@ -266,18 +263,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ),
                 ),
               Expanded(
-                  child: Align(
-                    alignment: center ? Alignment.center : Alignment.centerLeft,
-                    child: Text(
-                      title,
-                      style: GoogleFonts.montserrat(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 20,
-                        height: 28 / 20,
-                        color: Colors.white,
-                      ),
+                child: Align(
+                  alignment: center ? Alignment.center : Alignment.centerLeft,
+                  child: Text(
+                    title,
+                    style: GoogleFonts.montserrat(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 20,
+                      height: 28 / 20,
+                      color: Colors.white,
                     ),
                   ),
+                ),
               ),
 
               // 🔹 Filter Icon (optional)
@@ -307,57 +304,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           gapH16,
           // Search Field
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: Container(
-                  width: 302,
-                  height: 38,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFEDF6F9),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: TextField(
-                    onChanged: onSearchChanged,
-                    style: GoogleFonts.montserrat(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                      height: 1.2,
-                      letterSpacing: 0.12,
-                    ),
-                    decoration: InputDecoration(
-                      hintText: "Search Leads",
-                      border: InputBorder.none,
-                      isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 10,
-                      ),
-                      hintStyle: GoogleFonts.montserrat(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        height: 1.2,
-                        letterSpacing: 0.12,
-                        color: Colors.grey,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                width: 34,
-                height: 38,
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFEDF6F9),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Image.asset(
-                  "assets/icons/search.png",
-                  width: 15.75,
-                  height: 15.75,
-                  fit: BoxFit.contain,
+                child: ModernSearchBar(
+                  // onChanged: onSearchChanged,
+                  onChanged: onSearchChanged,
                 ),
               ),
             ],
@@ -380,25 +331,68 @@ void _showFilterDialog(BuildContext context) {
           businesses: ['Business A', 'Business B', 'Business C'],
           leadStatuses: ['Hot', 'Warm', 'Cold'],
           onCancel: () => Navigator.pop(context),
-          onApply: ({
-            String? industry,
-            String? business,
-            String? leadStatus,
-            DateTime? fromDate,
-            TimeOfDay? fromTime,
-            DateTime? toDate,
-            TimeOfDay? toTime,
-          }) {
-            // Handle filtered values here
-            print('Selected Industry: $industry');
-            print('Selected Business: $business');
-            print('Selected Lead Status: $leadStatus');
-            print('From: $fromDate $fromTime');
-            print('To: $toDate $toTime');
-            Navigator.pop(context);
-          },
+          onApply:
+              ({
+                String? industry,
+                String? business,
+                String? leadStatus,
+                DateTime? fromDate,
+                TimeOfDay? fromTime,
+                DateTime? toDate,
+                TimeOfDay? toTime,
+              }) {
+                // Handle filtered values here
+                print('Selected Industry: $industry');
+                print('Selected Business: $business');
+                print('Selected Lead Status: $leadStatus');
+                print('From: $fromDate $fromTime');
+                print('To: $toDate $toTime');
+                Navigator.pop(context);
+              },
         ),
       ),
     ),
   );
+}
+
+// search
+class ModernSearchBar extends StatelessWidget {
+  final ValueChanged<String>? onChanged;
+
+  const ModernSearchBar({super.key, this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 40,
+      decoration: BoxDecoration(
+        color: const Color(0xFFEDF6F9),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: TextField(
+        onChanged: onChanged, // null allowed
+        style: GoogleFonts.montserrat(
+          fontSize: 13,
+          fontWeight: FontWeight.w500,
+          height: 1.2,
+        ),
+        decoration: InputDecoration(
+          prefixIcon: const Icon(Icons.search, size: 20, color: Colors.grey),
+          hintText: "Search Leads",
+          border: InputBorder.none,
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 0,
+            vertical: 10,
+          ),
+          hintStyle: GoogleFonts.montserrat(
+            fontSize: 13,
+            fontWeight: FontWeight.w400,
+            height: 1.4,
+            color: Colors.grey,
+          ),
+        ),
+      ),
+    );
+  }
 }

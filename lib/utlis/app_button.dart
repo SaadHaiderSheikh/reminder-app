@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
-import 'app_colors.dart';
-import 'app_ui.dart';
+import '../export.dart';
 
 class AppButton extends StatefulWidget {
   final String title;
@@ -50,16 +48,16 @@ class _AppButtonState extends State<AppButton> {
       ),
       child: _isLoading
           ? const SizedBox(
-        width: 20,
-        height: 20,
-        child: CircularProgressIndicator(
-          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-        ),
-      )
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+              ),
+            )
           : Text(
-        widget.title,
-        style: const TextStyle(fontSize: 18, color: Colors.white),
-      ),
+              widget.title,
+              style: const TextStyle(fontSize: 18, color: Colors.white),
+            ),
     );
   }
 }

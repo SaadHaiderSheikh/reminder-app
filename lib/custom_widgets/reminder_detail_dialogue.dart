@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_app/model/reminder_model.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
+import '../export.dart';
+
 void showReminderDetailsDialog(BuildContext context, Reminder r) {
-  final formatted = DateFormat("MMM dd, yyyy – hh:mm a")
-      .format(DateTime(r.date.year, r.date.month, r.date.day, r.time.hour, r.time.minute));
+  final formatted = DateFormat("MMM dd, yyyy – hh:mm a").format(
+    DateTime(r.date.year, r.date.month, r.date.day, r.time.hour, r.time.minute),
+  );
 
   showDialog(
     context: context,
@@ -28,15 +28,24 @@ void showReminderDetailsDialog(BuildContext context, Reminder r) {
             Text('📧 Email: ${r.email}'),
             Text('📍 Location: ${r.location}'),
             const SizedBox(height: 8),
-            Text('📝 Notes: ${r.notes}', style: GoogleFonts.poppins(fontSize: 14)),
+            Text(
+              '📝 Notes: ${r.notes}',
+              style: GoogleFonts.poppins(fontSize: 14),
+            ),
             const SizedBox(height: 8),
             Text('🏷 Category: ${r.category}'),
             const SizedBox(height: 8),
             // 🔹 Industry
-            Text("🏭 Industry: ${r.industry}", style: GoogleFonts.poppins(fontSize: 14)),
+            Text(
+              "🏭 Industry: ${r.industry}",
+              style: GoogleFonts.poppins(fontSize: 14),
+            ),
             const SizedBox(height: 8),
             // 🔹 Lead Status
-            Text("🔥 Lead Status: ${r.leadType}", style: GoogleFonts.poppins(fontSize: 14)),
+            Text(
+              "🔥 Lead Status: ${r.leadType}",
+              style: GoogleFonts.poppins(fontSize: 14),
+            ),
             const SizedBox(height: 8),
           ],
         ),

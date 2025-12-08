@@ -1,51 +1,29 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_app/Auth/login_screen.dart';
-import 'package:flutter_app/widgets/utlis/app_ui.dart';
-import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
+import 'package:flutter_app/utlis/app_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 // Import the Terms & Conditions screen
-import '../widgets/utlis/terms_and_conditions_screen.dart';
-import 'dashboard.dart';
+import '../utlis/terms_and_conditions_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   final List<Map<String, dynamic>> menuItems = const [
-    {
-      'icon': CupertinoIcons.phone,
-      'title': 'Contact Us',
-    },
-    {
-      'icon': CupertinoIcons.exclamationmark_circle,
-      'title': 'Report Problem',
-    },
-    {
-      'icon': CupertinoIcons.doc_text,
-      'title': 'Terms & Conditions',
-    },
-    {
-      'icon': CupertinoIcons.lock_shield,
-      'title': 'Privacy & Policy',
-    },
-    {
-      'icon': CupertinoIcons.question_circle,
-      'title': 'FAQ & Support',
-    },
-    {
-      'icon': CupertinoIcons.arrowshape_turn_up_left,
-      'title': 'Logout',
-    },
+    {'icon': CupertinoIcons.phone, 'title': 'Contact Us'},
+    {'icon': CupertinoIcons.exclamationmark_circle, 'title': 'Report Problem'},
+    {'icon': CupertinoIcons.doc_text, 'title': 'Terms & Conditions'},
+    {'icon': CupertinoIcons.lock_shield, 'title': 'Privacy & Policy'},
+    {'icon': CupertinoIcons.question_circle, 'title': 'FAQ & Support'},
+    {'icon': CupertinoIcons.arrowshape_turn_up_left, 'title': 'Logout'},
   ];
 
   void handleMenuTap(BuildContext context, String title) {
     if (title == 'Terms & Conditions') {
       Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (_) => const TermsAndConditionsScreen(),
-        ),
+        MaterialPageRoute(builder: (_) => const TermsAndConditionsScreen()),
       );
     } else if (title == 'Logout') {
       showDialog(
@@ -62,17 +40,17 @@ class ProfileScreen extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text(
-                'Cancel',
-                style: GoogleFonts.montserrat(),
-              ),
+              child: Text('Cancel', style: GoogleFonts.montserrat()),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(context); // Close dialog
                 // TODO: Add your logout logic here
                 // Example: clear user session and navigate to login
-                Navigator.push(context,MaterialPageRoute(builder: (context) => LoginScreen(),));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => LoginScreen()),
+                );
               },
               child: Text(
                 'Logout',
@@ -84,38 +62,38 @@ class ProfileScreen extends StatelessWidget {
       );
     } else {
       // Handle other menu items
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$title tapped')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('$title tapped')));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,  appBar: PreferredSize
-      (
-      preferredSize: const Size.fromHeight(70), // AppBar height
-      child: AppBar(
-        backgroundColor: Colors.blueAccent,
-        elevation: 1,
-        centerTitle: true,
-        automaticallyImplyLeading: false,
-       // toolbarHeight: 50, // ⬅ smaller toolbar height
-        //leadingWidth: 40, // width of the leading widget
+      backgroundColor: Colors.white,
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(70), // AppBar height
+        child: AppBar(
+          backgroundColor: Colors.blueAccent,
+          elevation: 1,
+          centerTitle: true,
+          automaticallyImplyLeading: false,
 
-        title: Text(
-          "Profile",
-          style: GoogleFonts.poppins(
-            fontWeight: FontWeight.w600,
-            fontSize: 18,
-            color: Colors.white,
+          // toolbarHeight: 50, // ⬅ smaller toolbar height
+          //leadingWidth: 40, // width of the leading widget
+          title: Text(
+            "Profile",
+            style: GoogleFonts.poppins(
+              fontWeight: FontWeight.w600,
+              fontSize: 18,
+              color: Colors.white,
+            ),
           ),
         ),
       ),
-    ),
 
-        body: Padding(
+      body: Padding(
         padding: const EdgeInsets.all(screenPadding),
         child: Column(
           children: [
@@ -149,7 +127,7 @@ class ProfileScreen extends StatelessWidget {
                     onTap: () {},
                     child: Image.asset(
                       'assets/icons/call.png',
-                      width: 20,  // smaller
+                      width: 20, // smaller
                       height: 20, // smaller
                     ),
                   ),
@@ -184,7 +162,10 @@ class ProfileScreen extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final item = menuItems[index];
                   return ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4), // smaller padding
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
+                    ), // smaller padding
                     leading: Icon(
                       item['icon'],
                       color: const Color(0xFF2F80ED), // blue color
@@ -207,8 +188,6 @@ class ProfileScreen extends StatelessWidget {
                 },
               ),
             ),
-
-
           ],
         ),
       ),

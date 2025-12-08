@@ -1,38 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-import '../widgets/utlis/custom_frame_container.dart';
-import '../widgets/utlis/custom_textfield.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../utlis/custom_frame_container.dart';
+import '../utlis/custom_textfield.dart';
 import 'controller/forget_password_controller.dart';
 
-class ForgetPasswordScreen extends StatefulWidget {
+class ForgetPasswordScreen extends ConsumerStatefulWidget {
   const ForgetPasswordScreen({super.key});
 
   @override
-  State<ForgetPasswordScreen> createState() => _ForgetPasswordScreenState();
+  ConsumerState<ForgetPasswordScreen> createState() => _ForgetPasswordScreenState();
 }
 
-class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
-  late ForgetPasswordController controller;
+class _ForgetPasswordScreenState extends ConsumerState<ForgetPasswordScreen> {
+  late TextEditingController emailController;
 
   @override
   void initState() {
     super.initState();
-    controller = context.read<ForgetPasswordController>();
-
-    // Listener to rebuild UI when email text changes
-    controller.emailController.addListener(() => setState(() {}));
+    final controller = ref.read(forgetPasswordControllerProvider.notifier);
+    emailController = controller.emailController;
+    
+    emailController.addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
-    controller.emailController.removeListener(() => setState(() {}));
+    emailController.removeListener(() => setState(() {}));
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final controllerWatch = context.watch<ForgetPasswordController>();
+    final controller = ref.read(forgetPasswordControllerProvider.notifier);
+    final loading = ref.watch(forgetPasswordControllerProvider);
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -83,13 +84,13 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                             ),
                             const SizedBox(height: 6),
                             CustomTextField(
-                              controller: controller.emailController,
+                              controller: emailController,
                               keyboardType: TextInputType.emailAddress,
                               placeholder: "Enter your email",
                               autovalidateMode: AutovalidateMode.onUserInteraction,
                               validator: controller.validateEmail,
                               onChanged: (val) => controller.setEmail(val),
-                              suffixIcon: controller.emailController.text.isNotEmpty
+                              suffixIcon: emailController.text.isNotEmpty
                                   ? const Icon(Icons.check, color: Colors.green, size: 20)
                                   : null,
                             ),
@@ -100,7 +101,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                               width: double.infinity,
                               height: 45,
                               child: ElevatedButton(
-                                onPressed: controllerWatch.loading
+                                onPressed: loading
                                     ? null
                                     : () => controller.submitForgetPassword(context),
                                 style: ElevatedButton.styleFrom(
@@ -109,23 +110,23 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
-                                child: controllerWatch.loading
+                                child: loading
                                     ? const SizedBox(
-                                  height: 22,
-                                  width: 22,
-                                  child: CircularProgressIndicator(
-                                    color: Colors.white,
-                                    strokeWidth: 2.5,
-                                  ),
-                                )
+                                        height: 22,
+                                        width: 22,
+                                        child: CircularProgressIndicator(
+                                          color: Colors.white,
+                                          strokeWidth: 2.5,
+                                        ),
+                                      )
                                     : const Text(
-                                  "Reset Password",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
-                                ),
+                                        "Reset Password",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white,
+                                        ),
+                                      ),
                               ),
                             ),
                           ],
@@ -163,7 +164,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                 ),
                                 onPressed: () {
-                                  Navigator.pop(context); // Go back to Login
+                                  Navigator.pop(context);
                                 },
                                 child: Text(
                                   "Login",
@@ -171,7 +172,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                                     fontSize: 14,
                                     fontWeight: FontWeight.w500,
                                     decoration: TextDecoration.underline,
-                                    color: Color(0xFF2F80ED),
+                                    color: const Color(0xFF2F80ED),
                                   ),
                                 ),
                               ),

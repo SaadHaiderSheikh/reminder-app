@@ -318,31 +318,22 @@
 //     ),
 //   );
 // }
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_app/model/reminder_model.dart';
-import 'package:flutter_app/provider/reminder_provider.dart';
-import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
-import 'package:flutter_app/widgets/utlis/custom_textfield.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
-import 'package:provider/provider.dart';
 
-class ReminderFormScreen extends StatefulWidget {
+import 'package:intl/intl.dart';
+
+import '../export.dart';
+
+class ReminderFormScreen extends ConsumerStatefulWidget {
   final Reminder? reminder;
   final Function(Reminder reminder) onSave;
 
-  const ReminderFormScreen({
-    super.key,
-    this.reminder,
-    required this.onSave,
-  });
+  const ReminderFormScreen({super.key, this.reminder, required this.onSave});
 
   @override
-  State<ReminderFormScreen> createState() => _ReminderFormScreenState();
+  ConsumerState<ReminderFormScreen> createState() => _ReminderFormScreenState();
 }
 
-class _ReminderFormScreenState extends State<ReminderFormScreen> {
+class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
   final formKey = GlobalKey<FormState>();
 
   late TextEditingController name;
@@ -388,7 +379,13 @@ class _ReminderFormScreenState extends State<ReminderFormScreen> {
 
     if (r != null) {
       dateTime.text = DateFormat(timeFormat).format(
-        DateTime(r.date.year, r.date.month, r.date.day, r.time.hour, r.time.minute),
+        DateTime(
+          r.date.year,
+          r.date.month,
+          r.date.day,
+          r.time.hour,
+          r.time.minute,
+        ),
       );
     }
   }
@@ -411,27 +408,30 @@ class _ReminderFormScreenState extends State<ReminderFormScreen> {
     selectedDay = date;
     selectedTime = time;
 
-    dateTime.text = DateFormat(timeFormat).format(
-      DateTime(date.year, date.month, date.day, time.hour, time.minute),
-    );
+    dateTime.text = DateFormat(
+      timeFormat,
+    ).format(DateTime(date.year, date.month, date.day, time.hour, time.minute));
 
     setState(() {});
   }
 
   Widget buildField(
-      String label,
-      TextEditingController controller, {
-        TextInputType keyboardType = TextInputType.text,
-        int maxLines = 1,
-        Widget? prefixIcon,
-        bool readOnly = false,
-        VoidCallback? onTap,
-        bool validate = false,
-      }) {
+    String label,
+    TextEditingController controller, {
+    TextInputType keyboardType = TextInputType.text,
+    int maxLines = 1,
+    Widget? prefixIcon,
+    bool readOnly = false,
+    VoidCallback? onTap,
+    bool validate = false,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
+        Text(
+          label,
+          style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14),
+        ),
         const SizedBox(height: 6),
         CustomTextField(
           controller: controller,
@@ -441,9 +441,12 @@ class _ReminderFormScreenState extends State<ReminderFormScreen> {
           prefixIcon: prefixIcon,
           readOnly: readOnly,
           onTap: onTap,
-          autovalidateMode:
-          validate ? AutovalidateMode.onUserInteraction : AutovalidateMode.disabled,
-          validator: validate ? (v) => v!.isEmpty ? "Enter $label" : null : null,
+          autovalidateMode: validate
+              ? AutovalidateMode.onUserInteraction
+              : AutovalidateMode.disabled,
+          validator: validate
+              ? (v) => v!.isEmpty ? "Enter $label" : null
+              : null,
         ),
       ],
     );
@@ -452,7 +455,7 @@ class _ReminderFormScreenState extends State<ReminderFormScreen> {
   void saveReminder() async {
     if (!formKey.currentState!.validate()) return;
 
-    final provider = Provider.of<ReminderProvider>(context, listen: false);
+    final provider = ref.read(reminderControllerProvider.notifier);
 
     final safeDate = selectedDay ?? DateTime.now();
     final safeTime = selectedTime ?? TimeOfDay.now();
@@ -494,9 +497,10 @@ class _ReminderFormScreenState extends State<ReminderFormScreen> {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
-        appBar: CustomAppBar(title: widget.reminder != null ? "Edit Reminder" : "Leads Details",
-        showBackButton: true,
-        center: true
+        appBar: CustomAppBar(
+          title: widget.reminder != null ? "Edit Reminder" : "Leads Details",
+          showBackButton: true,
+          center: true,
         ),
         backgroundColor: Colors.white,
         body: SingleChildScrollView(
@@ -505,68 +509,125 @@ class _ReminderFormScreenState extends State<ReminderFormScreen> {
             key: formKey,
             child: Column(
               children: [
-                buildField("Name", name,
-                    prefixIcon: const Icon(CupertinoIcons.person, color: Colors.blueAccent),
-                    validate: true),
+                buildField(
+                  "Name",
+                  name,
+                  prefixIcon: const Icon(
+                    Icons.person,
+                    color: Colors.blueAccent,
+                  ),
+                  validate: true,
+                ),
                 const SizedBox(height: 10),
 
-                buildField("Designation", designation,
-                    prefixIcon: const Icon(CupertinoIcons.briefcase, color: Colors.blueAccent)),
+                buildField(
+                  "Designation",
+                  designation,
+                  prefixIcon: const Icon(Icons.work, color: Colors.blueAccent),
+                ),
                 const SizedBox(height: 10),
 
-                buildField("Company", company,
-                    prefixIcon: const Icon(CupertinoIcons.building_2_fill, color: Colors.blueAccent)),
+                buildField(
+                  "Company",
+                  company,
+                  prefixIcon: const Icon(
+                    Icons.business,
+                    color: Colors.blueAccent,
+                  ),
+                ),
                 const SizedBox(height: 10),
 
-                buildField("Email", email,
-                    keyboardType: TextInputType.emailAddress,
-                    prefixIcon: const Icon(CupertinoIcons.mail, color: Colors.blueAccent)),
+                buildField(
+                  "Email",
+                  email,
+                  keyboardType: TextInputType.emailAddress,
+                  prefixIcon: const Icon(Icons.email, color: Colors.blueAccent),
+                ),
                 const SizedBox(height: 10),
 
-                buildField("Phone", phone,
-                    keyboardType: TextInputType.phone,
-                    prefixIcon: const Icon(CupertinoIcons.phone, color: Colors.blueAccent),
-                    validate: true),
+                buildField(
+                  "Phone",
+                  phone,
+                  keyboardType: TextInputType.phone,
+                  prefixIcon: const Icon(Icons.phone, color: Colors.blueAccent),
+                  validate: true,
+                ),
                 const SizedBox(height: 10),
 
-                buildField("Business", business,
-                    prefixIcon:
-                    const Icon(CupertinoIcons.chart_bar_square_fill, color: Colors.blueAccent)),
+                buildField(
+                  "Business",
+                  business,
+                  prefixIcon: const Icon(
+                    Icons.bar_chart,
+                    color: Colors.blueAccent,
+                  ),
+                ),
                 const SizedBox(height: 10),
 
-                buildField("Location", location,
-                    prefixIcon: const Icon(CupertinoIcons.location_solid, color: Colors.blueAccent)),
+                buildField(
+                  "Location",
+                  location,
+                  prefixIcon: const Icon(
+                    Icons.location_on,
+                    color: Colors.blueAccent,
+                  ),
+                ),
                 const SizedBox(height: 10),
 
                 // Industry Dropdown
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Industry",
-                        style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
+                    Text(
+                      "Industry",
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
                     const SizedBox(height: 6),
                     DropdownButtonFormField<String>(
                       value: selectedIndustry,
                       items: const [
                         DropdownMenuItem(value: 'IT', child: Text('IT')),
-                        DropdownMenuItem(value: 'Finance', child: Text('Finance')),
-                        DropdownMenuItem(value: 'Marketing', child: Text('Marketing')),
-                        DropdownMenuItem(value: 'Education', child: Text('Education')),
-                        DropdownMenuItem(value: 'Healthcare', child: Text('Healthcare')),
-                        DropdownMenuItem(value: 'Manufacturing', child: Text('Manufacturing')),
+                        DropdownMenuItem(
+                          value: 'Finance',
+                          child: Text('Finance'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Marketing',
+                          child: Text('Marketing'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Education',
+                          child: Text('Education'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Healthcare',
+                          child: Text('Healthcare'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Manufacturing',
+                          child: Text('Manufacturing'),
+                        ),
                       ],
                       onChanged: (v) => setState(() => selectedIndustry = v!),
                       decoration: InputDecoration(
                         filled: true,
                         fillColor: Colors.white,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 14,
+                        ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: const BorderSide(color: Colors.grey),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Color(0xFFD0D5DD)),
+                          borderSide: const BorderSide(
+                            color: Color(0xFFD0D5DD),
+                          ),
                         ),
                       ),
                     ),
@@ -578,28 +639,41 @@ class _ReminderFormScreenState extends State<ReminderFormScreen> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Lead",
-                        style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
+                    Text(
+                      "Lead",
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
                     const SizedBox(height: 6),
                     DropdownButtonFormField<String>(
                       value: selectedLeadType,
                       items: const [
                         DropdownMenuItem(value: 'Cold', child: Text('Cold')),
                         DropdownMenuItem(value: 'Warm', child: Text('Warm')),
-                        DropdownMenuItem(value: 'Hot', child: Text('Hot Leads')),
+                        DropdownMenuItem(
+                          value: 'Hot',
+                          child: Text('Hot Leads'),
+                        ),
                       ],
                       onChanged: (v) => setState(() => selectedLeadType = v!),
                       decoration: InputDecoration(
                         filled: true,
                         fillColor: Colors.white,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 14,
+                        ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: const BorderSide(color: Colors.grey),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Color(0xFFD0D5DD)),
+                          borderSide: const BorderSide(
+                            color: Color(0xFFD0D5DD),
+                          ),
                         ),
                       ),
                     ),
@@ -607,15 +681,24 @@ class _ReminderFormScreenState extends State<ReminderFormScreen> {
                 ),
                 const SizedBox(height: 10),
 
-                buildField("Select Date & Time", dateTime,
-                    readOnly: true,
-                    prefixIcon: const Icon(CupertinoIcons.calendar, color: Colors.blueAccent),
-                    onTap: pickDateTime),
+                buildField(
+                  "Select Date & Time",
+                  dateTime,
+                  readOnly: true,
+                  prefixIcon: const Icon(
+                    Icons.calendar_today,
+                    color: Colors.blueAccent,
+                  ),
+                  onTap: pickDateTime,
+                ),
                 const SizedBox(height: 20),
 
-                buildField("Notes", notes,
-                    maxLines: 3,
-                    prefixIcon: const Icon(CupertinoIcons.doc_text, color: Colors.blueAccent)),
+                buildField(
+                  "Notes",
+                  notes,
+                  maxLines: 3,
+                  prefixIcon: const Icon(Icons.note, color: Colors.blueAccent),
+                ),
                 const SizedBox(height: 20),
 
                 Row(
@@ -672,7 +755,7 @@ class _ReminderFormScreenState extends State<ReminderFormScreen> {
                       ),
                     ),
                   ],
-                )
+                ),
               ],
             ),
           ),

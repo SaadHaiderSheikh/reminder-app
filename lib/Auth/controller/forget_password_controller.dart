@@ -2,61 +2,115 @@ import 'package:flutter/material.dart';
 
 import '../change_passeord_screen.dart';
 
-class ForgetPasswordController extends ChangeNotifier {
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'forget_password_controller.g.dart';
+
+@riverpod
+class ForgetPasswordController extends _$ForgetPasswordController {
   final formKey = GlobalKey<FormState>();
-  final emailController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
 
-  bool loading = false;
+  String _email = '';
 
-  // ✅ Email validation
-  String? validateEmail(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Email is required';
-    }
-    final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-    if (!emailRegex.hasMatch(value)) {
-      return 'Enter a valid email';
-    }
-    return null;
+  @override
+  bool build() {
+    return false; // loading state
   }
 
-  // 🔄 Reset password action
+  void setEmail(String value) {
+    _email = value;
+  }
+
   Future<void> submitForgetPassword(BuildContext context) async {
     if (!formKey.currentState!.validate()) return;
 
-    loading = true;
-    notifyListeners();
+    state = true; // loading true
 
-    try {
-      await Future.delayed(const Duration(seconds: 2)); // simulate API call
+    // Simulate API call
+    await Future.delayed(const Duration(seconds: 2));
 
-      // After successful reset, navigate to Change Password screen
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => const ChangePasswordScreen(),
+    state = false; // loading false
+
+    debugPrint("✅ Password reset email sent to $_email");
+
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Password reset email sent!'),
+          backgroundColor: Colors.green,
         ),
       );
-    } catch (e) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Something went wrong')));
-    } finally {
-      loading = false;
-      notifyListeners();
+      
+      Navigator.pop(context);
     }
   }
-  void setEmail(String val) {
-    // Update the TextEditingController if needed
-    emailController.text = val;
 
-    // Notify listeners to update UI (for suffix icon or other UI changes)
-    notifyListeners();
+  String? validateEmail(String? value) {
+    if (value == null || value.isEmpty) return 'Email required';
+    final regex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
+    if (!regex.hasMatch(value)) return 'Enter a valid email';
+    return null;
   }
-
-  @override
-  void dispose() {
-    emailController.dispose();
-    super.dispose();
-  }
-
 }
+
+// class ForgetPasswordController extends ChangeNotifier {
+//   final formKey = GlobalKey<FormState>();
+//   final emailController = TextEditingController();
+
+//   bool loading = false;
+
+//   // ✅ Email validation
+//   String? validateEmail(String? value) {
+//     if (value == null || value.isEmpty) {
+//       return 'Email is required';
+//     }
+//     final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+//     if (!emailRegex.hasMatch(value)) {
+//       return 'Enter a valid email';
+//     }
+//     return null;
+//   }
+
+//   // 🔄 Reset password action
+//   Future<void> submitForgetPassword(BuildContext context) async {
+//     if (!formKey.currentState!.validate()) return;
+
+//     loading = true;
+//     notifyListeners();
+
+//     try {
+//       await Future.delayed(const Duration(seconds: 2)); // simulate API call
+
+//       // After successful reset, navigate to Change Password screen
+//       Navigator.push(
+//         context,
+//         MaterialPageRoute(
+//           builder: (_) => const ChangePasswordScreen(),
+//         ),
+//       );
+//     } catch (e) {
+//       ScaffoldMessenger.of(context)
+//           .showSnackBar(const SnackBar(content: Text('Something went wrong')));
+//     } finally {
+//       loading = false;
+//       notifyListeners();
+//     }
+//   }
+//   void setEmail(String val) {
+//     // Update the TextEditingController if needed
+//     emailController.text = val;
+
+//     // Notify listeners to update UI (for suffix icon or other UI changes)
+//     notifyListeners();
+//   }
+
+//   @override
+//   void dispose() {
+//     emailController.dispose();
+//     super.dispose();
+//   }
+
+// }

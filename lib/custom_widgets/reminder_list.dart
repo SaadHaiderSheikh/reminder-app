@@ -207,16 +207,10 @@
 // //     ),
 // //   );
 // // }
-import 'package:flutter/material.dart';
-import 'package:flutter_app/model/reminder_model.dart';
-import 'package:flutter_app/widgets/reminder_form_screen.dart';
-import 'package:flutter_app/widgets/reminder_detail_dialogue.dart';
-import 'package:flutter_app/widgets/utlis/app_spacing.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-import 'package:flutter_app/provider/reminder_provider.dart';
 
-class ReminderListWidget extends StatelessWidget {
+import '../export.dart';
+
+class ReminderListWidget extends ConsumerWidget {
   final String selectedCategoryFilter;
   final String searchQuery;
   final List<Reminder>? remindersOverride;
@@ -227,7 +221,7 @@ class ReminderListWidget extends StatelessWidget {
     required this.selectedCategoryFilter,
     required this.searchQuery,
     this.remindersOverride,
-    this.showStatus = false, // default: no status
+    this.showStatus = false,
   });
 
   Color _getStatusColor(String status) {
@@ -246,168 +240,199 @@ class ReminderListWidget extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final provider = Provider.of<ReminderProvider>(
-      context,
-      listen: remindersOverride == null,
-    );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final remindersAsync = ref.watch(reminderControllerProvider);
 
-    final reminders = remindersOverride ?? provider.reminders;
+    return remindersAsync.when(
+      data: (allReminders) {
+        final reminders = remindersOverride ?? allReminders;
 
-    if (reminders.isEmpty) {
-      return Center(
-        child: Text(
-          'No leads found.',
-          style: GoogleFonts.poppins(color: Colors.grey[700]),
-        ),
-      );
-    }
-
-    return ListView.builder(
-      padding: const EdgeInsets.all(12),
-      itemCount: reminders.length,
-      itemBuilder: (_, index) {
-        final r = reminders[index];
-
-        return Card(
-          color: Colors.white,
-          margin: const EdgeInsets.symmetric(vertical: 6),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          elevation: 2,
-          child: ListTile(
-            contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            leading: const CircleAvatar(
-              radius: 25,
-              backgroundImage: AssetImage('assets/images/avatar.jpg'),
+        if (reminders.isEmpty) {
+          return Center(
+            child: Text(
+              'No leads found.',
+              style: GoogleFonts.poppins(color: Colors.grey[700]),
             ),
-            title: Text(
-              r.name,
-              style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
-            ),
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  r.company,
-                  style: GoogleFonts.poppins(
-                    fontSize: 13,
-                    color: Colors.grey[700],
-                  ),
+          );
+        }
+
+        return ListView.builder(
+          padding: const EdgeInsets.all(12),
+          itemCount: reminders.length,
+          itemBuilder: (_, index) {
+            final r = reminders[index];
+
+            return Card(
+              color: Colors.white,
+              margin: const EdgeInsets.symmetric(vertical: 6),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              elevation: 2,
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
                 ),
-                const SizedBox(height: 4),
-                // STATUS ONLY IF showStatus = true
-                if (showStatus && r.leadStatus != null && r.leadStatus!.trim().isNotEmpty)
-                  Row(
-                    children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: _getStatusColor(r.leadStatus ?? ''),
-                          shape: BoxShape.circle,
-                        ),
+                leading: const CircleAvatar(
+                  radius: 25,
+                  backgroundImage: AssetImage('assets/images/avatar.jpg'),
+                ),
+                title: Text(
+                  r.name,
+                  style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+                ),
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      r.company,
+                      style: GoogleFonts.poppins(
+                        fontSize: 13,
+                        color: Colors.grey[700],
                       ),
-                      const SizedBox(width: 6),
-                      Text(
-                        r.leadStatus ?? '',
-                        style: GoogleFonts.poppins(
-                          fontSize: 12,
-                          color: _getStatusColor(r.leadStatus ?? ''),
-                          fontWeight: FontWeight.w500,
-                        ),
+                    ),
+                    const SizedBox(height: 4),
+                    // STATUS ONLY IF showStatus = true
+                    if (showStatus && r.leadStatus.trim().isNotEmpty)
+                      Row(
+                        children: [
+                          Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: _getStatusColor(r.leadStatus),
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            r.leadStatus,
+                            style: GoogleFonts.poppins(
+                              fontSize: 12,
+                              color: _getStatusColor(r.leadStatus),
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-
-              ],
-            ),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                GestureDetector(
-                  onTap: () {},
-                  behavior: HitTestBehavior.translucent,
-                  child: Image.asset(
-                    'assets/icons/whatsapp.png',
-                    width: 29,
-                    height: 27,
-                    fit: BoxFit.contain, // ensures proper scaling
-                  ),
+                  ],
                 ),
-                gapW10,
-                GestureDetector(
-                  onTap: () {},
-                  behavior: HitTestBehavior.translucent,
-                  child: Image.asset(
-                    'assets/icons/call.png',
-                    width: 29,
-                    height: 27,
-                    fit: BoxFit.contain,
-                  ),
-                ),
-                gapW10,
-                GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => ReminderFormScreen(
-                          reminder: r,
-                          onSave: (updated) {
-                            final updatedReminder = Reminder(
-                              id: r.id,
-                              name: updated.name,
-                              designation: updated.designation,
-                              company: updated.company,
-                              phone: updated.phone,
-                              email: updated.email,
-                              location: updated.location,
-                              notes: updated.notes,
-                              date: updated.date,
-                              time: updated.time,
-                              category: r.category,
-                              industry: updated.industry,
-                              leadType: updated.leadType,
-                              business: updated.business,
-                            );
-
-                            provider.updateReminder(updatedReminder);
-                          },
-                        ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    GestureDetector(
+                      onTap: () {},
+                      behavior: HitTestBehavior.translucent,
+                      child: Image.asset(
+                        'assets/icons/whatsapp.png',
+                        width: 29,
+                        height: 27,
+                        fit: BoxFit.contain,
                       ),
-                    );
+                    ),
+                    gapW10,
+                    GestureDetector(
+                      onTap: () {},
+                      behavior: HitTestBehavior.translucent,
+                      child: Image.asset(
+                        'assets/icons/call.png',
+                        width: 29,
+                        height: 27,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                    gapW10,
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ReminderFormScreen(
+                              reminder: r,
+                              onSave: (updated) {
+                                final updatedReminder = Reminder(
+                                  id: r.id,
+                                  name: updated.name,
+                                  designation: updated.designation,
+                                  company: updated.company,
+                                  phone: updated.phone,
+                                  email: updated.email,
+                                  location: updated.location,
+                                  notes: updated.notes,
+                                  date: updated.date,
+                                  time: updated.time,
+                                  category: r.category,
+                                  industry: updated.industry,
+                                  leadType: updated.leadType,
+                                  business: updated.business,
+                                );
 
-                  },
-                  behavior: HitTestBehavior.translucent,
-                  child: Image.asset(
-                    'assets/icons/edit.png',
-                    width: 20,
-                    height: 20,
-                    fit: BoxFit.contain,
-                  ),
+                                ref
+                                    .read(reminderControllerProvider.notifier)
+                                    .updateReminder(updatedReminder);
+                              },
+                            ),
+                          ),
+                        );
+                      },
+                      behavior: HitTestBehavior.translucent,
+                      child: Image.asset(
+                        'assets/icons/edit.png',
+                        width: 20,
+                        height: 20,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                    gapW10,
+                    GestureDetector(
+                      onTap: () => ref
+                          .read(reminderControllerProvider.notifier)
+                          .deleteReminder(r),
+                      behavior: HitTestBehavior.translucent,
+                      child: Image.asset(
+                        'assets/icons/delet.png',
+                        width: 20,
+                        height: 20,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  ],
                 ),
-                gapW10,
-                GestureDetector(
-                  onTap: () => provider.deleteReminder(r),
-                  behavior: HitTestBehavior.translucent,
-                  child: Image.asset(
-                    'assets/icons/delet.png',
-                    width: 20,
-                    height: 20,
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ],
-            ),
-
-
-            onTap: () => showReminderDetailsDialog(context, r),
-          ),
+                onTap: () => showReminderDetailsDialog(context, r),
+              ),
+            );
+          },
         );
       },
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (error, stack) => Center(child: Text('Error: $error')),
     );
   }
+}
+
+// Dialog function (unchanged)
+void showReminderDetailsDialog(BuildContext context, Reminder reminder) {
+  showDialog(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(reminder.name),
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text('Company: ${reminder.company}'),
+          Text('Phone: ${reminder.phone}'),
+          Text('Email: ${reminder.email}'),
+          Text('Category: ${reminder.category}'),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Close'),
+        ),
+      ],
+    ),
+  );
 }

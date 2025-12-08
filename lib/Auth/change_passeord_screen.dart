@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../widgets/utlis/custom_frame_container.dart';
-import '../widgets/utlis/custom_textfield.dart';
+import '../utlis/custom_frame_container.dart';
+import '../utlis/custom_textfield.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
   const ChangePasswordScreen({super.key});

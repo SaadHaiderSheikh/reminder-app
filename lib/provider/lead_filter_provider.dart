@@ -1,14 +1,24 @@
-import 'package:flutter/material.dart';
 import '../model/reminder_model.dart';
 
-class LeadFilterProvider with ChangeNotifier {
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'lead_filter_provider.g.dart';
+
+@riverpod
+class LeadFilterController extends _$LeadFilterController {
   String? selectedIndustry;
   String? selectedBusiness;
   String? selectedLeadStatus;
   DateTime? fromDate;
   DateTime? toDate;
 
-  // Set filters and notify listeners
+  @override
+  Map<String, dynamic> build() {
+    return {}; // Return empty filter state
+  }
+
+  // Set filters and update state
   void setFilters({
     String? industry,
     String? business,
@@ -21,30 +31,54 @@ class LeadFilterProvider with ChangeNotifier {
     selectedLeadStatus = leadStatus;
     this.fromDate = fromDate;
     this.toDate = toDate;
-    notifyListeners();
+
+    // Update state with current filters
+    state = {
+      'industry': selectedIndustry,
+      'business': selectedBusiness,
+      'leadStatus': selectedLeadStatus,
+      'fromDate': fromDate,
+      'toDate': toDate,
+    };
   }
 
   // Filter a list of reminders
   List<Reminder> filterReminders(List<Reminder> reminders) {
     return reminders.where((r) {
-      bool matchesIndustry = selectedIndustry == null || selectedIndustry!.isEmpty || r.industry == selectedIndustry;
-      bool matchesBusiness = selectedBusiness == null || selectedBusiness!.isEmpty || r.business == selectedBusiness;
-      bool matchesLeadStatus = selectedLeadStatus == null || selectedLeadStatus!.isEmpty || r.leadStatus == selectedLeadStatus;
+      bool matchesIndustry =
+          selectedIndustry == null ||
+          selectedIndustry!.isEmpty ||
+          r.industry == selectedIndustry;
 
-      bool matchesFromDate = fromDate == null || (r.date != null && !r.date!.isBefore(fromDate!));
-      bool matchesToDate = toDate == null || (r.date != null && !r.date!.isAfter(toDate!));
+      bool matchesBusiness =
+          selectedBusiness == null ||
+          selectedBusiness!.isEmpty ||
+          r.business == selectedBusiness;
 
-      return matchesIndustry && matchesBusiness && matchesLeadStatus && matchesFromDate && matchesToDate;
+      bool matchesLeadStatus =
+          selectedLeadStatus == null ||
+          selectedLeadStatus!.isEmpty ||
+          r.leadStatus == selectedLeadStatus;
+
+      bool matchesFromDate = fromDate == null || (!r.date.isBefore(fromDate!));
+
+      bool matchesToDate = toDate == null || (!r.date.isAfter(toDate!));
+
+      return matchesIndustry &&
+          matchesBusiness &&
+          matchesLeadStatus &&
+          matchesFromDate &&
+          matchesToDate;
     }).toList();
   }
 
-  // Optional: clear filters
+  // Clear filters
   void clearFilters() {
     selectedIndustry = null;
     selectedBusiness = null;
     selectedLeadStatus = null;
     fromDate = null;
     toDate = null;
-    notifyListeners();
+    state = {};
   }
 }

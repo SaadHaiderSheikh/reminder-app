@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import '../model/recent_activity_model.dart';
+import '../export.dart';
 
 class RecentActivities extends StatelessWidget {
   final List<RecentActivityModel> activities;
 
-  const RecentActivities({Key? key, required this.activities}) : super(key: key);
+  const RecentActivities({Key? key, required this.activities})
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +21,8 @@ class RecentActivities extends StatelessWidget {
         final item = activities[index];
         return _ActivityCard(
           title: item.title,
-          time: "${item.dateTime.hour}:${item.dateTime.minute.toString().padLeft(2,'0')}",
+          time:
+              "${item.dateTime.hour}:${item.dateTime.minute.toString().padLeft(2, '0')}",
           status: item.status,
         );
       },
@@ -72,23 +72,31 @@ class _ActivityCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title,
-                    style: GoogleFonts.montserrat(
-                        fontWeight: FontWeight.w600, fontSize: 14)),
-                Text(time,
-                    style: GoogleFonts.montserrat(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 12,
-                        color: Colors.grey[600])),
+                Text(
+                  title,
+                  style: GoogleFonts.montserrat(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
+                ),
+                Text(
+                  time,
+                  style: GoogleFonts.montserrat(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 12,
+                    color: Colors.grey[600],
+                  ),
+                ),
               ],
             ),
           ),
           Text(
             status,
             style: GoogleFonts.montserrat(
-                fontWeight: FontWeight.w400,
-                fontSize: 12,
-                color: Colors.grey[600]),
+              fontWeight: FontWeight.w400,
+              fontSize: 12,
+              color: Colors.grey[600],
+            ),
           ),
         ],
       ),

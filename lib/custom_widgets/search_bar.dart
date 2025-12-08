@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import '../export.dart';
 
 class SearchBarWidget extends StatelessWidget {
   final ValueChanged<String> onChanged;

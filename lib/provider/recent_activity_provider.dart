@@ -1,38 +1,49 @@
-import 'package:flutter/material.dart';
 import '../model/recent_activity_model.dart';
 import '../model/reminder_model.dart';
 
-class RecentActivityProvider with ChangeNotifier {
-  List<RecentActivityModel> _activities = [];
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-  List<RecentActivityModel> get activities => _activities;
+part 'recent_activity_provider.g.dart';
+
+@riverpod
+class RecentActivityController extends _$RecentActivityController {
+  @override
+  List<RecentActivityModel> build() {
+    return [];
+  }
 
   /// Load activities from ReminderProvider
   void loadFromReminders(List<Reminder> reminders) {
-    _activities = reminders
-        .where((r) => r.category.toLowerCase() == 'follow up') // only follow-ups
-        .map((r) => RecentActivityModel(
-      id: r.hashCode.toString(), // use hashCode as unique id
-      title: r.name,
-      type: 'Call',
-      dateTime: DateTime(
-          r.date.year, r.date.month, r.date.day, r.time.hour, r.time.minute),
-      status: 'Scheduled',
-    ))
+    final activities = reminders
+        .where((r) => r.category.toLowerCase() == 'follow up')
+        .map(
+          (r) => RecentActivityModel(
+            id: r.hashCode.toString(),
+            title: r.name,
+            type: 'Call',
+            dateTime: DateTime(
+              r.date.year,
+              r.date.month,
+              r.date.day,
+              r.time.hour,
+              r.time.minute,
+            ),
+            status: 'Scheduled',
+          ),
+        )
         .toList();
 
-    notifyListeners();
+    state = activities;
   }
 
   /// Add a new activity manually
   void addActivity(RecentActivityModel activity) {
-    _activities.insert(0, activity); // latest on top
-    notifyListeners();
+    state = [activity, ...state];
   }
 
   /// Remove an activity
   void removeActivity(String id) {
-    _activities.removeWhere((element) => element.id == id);
-    notifyListeners();
+    state = state.where((element) => element.id != id).toList();
   }
 }

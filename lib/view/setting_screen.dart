@@ -1,10 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_app/view/dashboard.dart';
-import 'package:flutter_app/view/home_screen.dart';
-import 'package:flutter_app/widgets/utlis/app_ui.dart';
-import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
-import 'package:flutter_app/widgets/utlis/custom_textfield.dart';
+import 'package:flutter_app/utlis/app_ui.dart';
+import 'package:flutter_app/utlis/custom_textfield.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -197,11 +194,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  TextStyle _labelStyle() {
-    return GoogleFonts.poppins(
-      fontWeight: FontWeight.w600,
-      fontSize: 14,
-      color: Colors.black87,
-    );
-  }
+  // TextStyle _labelStyle() {
+  //   return GoogleFonts.poppins(
+  //     fontWeight: FontWeight.w600,
+  //     fontSize: 14,
+  //     color: Colors.black87,
+  //   );
+  // }
 }

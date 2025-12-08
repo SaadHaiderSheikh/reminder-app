@@ -1,29 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/provider/reminder_provider.dart';
-import 'package:flutter_app/widgets/recent_activities.dart';
-import 'package:flutter_app/widgets/utlis/app_ui.dart';
-import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_app/custom_widgets/recent_activities.dart';
+import 'package:flutter_app/utlis/app_ui.dart';
+import 'package:flutter_app/utlis/custom_appbar.dart';
 
 import '../../provider/recent_activity_provider.dart';
 
-class FollowUpScreen extends StatefulWidget {
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+
+class FollowUpScreen extends ConsumerStatefulWidget {
   const FollowUpScreen({super.key});
 
   @override
-  State<FollowUpScreen> createState() => _FollowUpScreenState();
+  ConsumerState<FollowUpScreen> createState() => _FollowUpScreenState();
 }
 
-class _FollowUpScreenState extends State<FollowUpScreen> {
+class _FollowUpScreenState extends ConsumerState<FollowUpScreen> {
   String searchQuery = "";
-  final String category = "Follow Up";
-  // Access providers here
-  late final reminderProvider = Provider.of<ReminderProvider>(context);
-  late final activityProvider = Provider.of<RecentActivityProvider>(context);
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<ReminderProvider>(context);
+    final activities = ref.watch(recentActivityControllerProvider);
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -46,8 +43,7 @@ class _FollowUpScreenState extends State<FollowUpScreen> {
         ),
         body: Padding(
           padding: const EdgeInsets.all(screenPadding),
-          child:
-          RecentActivities(activities: activityProvider.activities),
+          child: RecentActivities(activities: activities),
         ),
       ),
     );

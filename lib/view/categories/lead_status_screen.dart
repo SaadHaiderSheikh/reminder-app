@@ -1,33 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
-import 'package:flutter_app/widgets/reminder_list.dart';
-import 'package:flutter_app/widgets/utlis/app_ui.dart';
-import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_app/custom_widgets/reminder_list.dart';
+import 'package:flutter_app/utlis/app_ui.dart';
+import 'package:flutter_app/utlis/custom_appbar.dart';
 
-class LeadStatusScreen extends StatefulWidget {
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+
+class LeadStatusScreen extends ConsumerStatefulWidget {
   const LeadStatusScreen({super.key});
 
   @override
-  State<LeadStatusScreen> createState() => _LeadStatusScreenState();
+  ConsumerState<LeadStatusScreen> createState() => _LeadStatusScreenState();
 }
 
-class _LeadStatusScreenState extends State<LeadStatusScreen> {
+class _LeadStatusScreenState extends ConsumerState<LeadStatusScreen> {
   String searchQuery = "";
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<ReminderProvider>(context);
-    final reminders = provider.reminders;
-
-    // 🔹 Filter reminders based on search query
-    final filteredReminders = reminders.where((r) {
-      final q = searchQuery.toLowerCase();
-      return r.name.toLowerCase().contains(q) ||
-          r.company.toLowerCase().contains(q) ||
-          r.email.toLowerCase().contains(q) ||
-          r.notes.toLowerCase().contains(q);
-    }).toList();
+    final remindersAsync = ref.watch(reminderControllerProvider);
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -46,18 +38,35 @@ class _LeadStatusScreenState extends State<LeadStatusScreen> {
         ),
         body: Padding(
           padding: const EdgeInsets.all(screenPadding),
-          child: filteredReminders.isEmpty
-              ? Center(
-            child: Text(
-              'No leads found.',
-              style: TextStyle(color: Colors.grey[700]),
-            ),
-          )
-              : ReminderListWidget(
-            selectedCategoryFilter: '',
-            searchQuery: searchQuery,
-            remindersOverride: filteredReminders,
-            showStatus: true, // ✅ Only here status will show
+          child: remindersAsync.when(
+            data: (reminders) {
+              // Filter reminders based on search query
+              final filteredReminders = reminders.where((r) {
+                final q = searchQuery.toLowerCase();
+                return r.name.toLowerCase().contains(q) ||
+                    r.company.toLowerCase().contains(q) ||
+                    r.email.toLowerCase().contains(q) ||
+                    r.notes.toLowerCase().contains(q);
+              }).toList();
+
+              if (filteredReminders.isEmpty) {
+                return Center(
+                  child: Text(
+                    'No leads found.',
+                    style: TextStyle(color: Colors.grey[700]),
+                  ),
+                );
+              }
+
+              return ReminderListWidget(
+                selectedCategoryFilter: '',
+                searchQuery: searchQuery,
+                remindersOverride: filteredReminders,
+                showStatus: true, // ✅ Only here status will show
+              );
+            },
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (error, stack) => Center(child: Text('Error: $error')),
           ),
         ),
       ),

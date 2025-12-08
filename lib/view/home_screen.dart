@@ -1,26 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
 import 'package:flutter_app/provider/recent_activity_provider.dart';
-import 'package:flutter_app/widgets/custom_summary_container.dart';
-import 'package:flutter_app/widgets/custom_categories.dart';
-import 'package:flutter_app/widgets/recent_activities.dart';
-import 'package:flutter_app/widgets/utlis/app_spacing.dart';
-import 'package:flutter_app/widgets/utlis/app_ui.dart';
-import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
+import 'package:flutter_app/custom_widgets/custom_summary_container.dart';
+import 'package:flutter_app/custom_widgets/custom_categories.dart';
+import 'package:flutter_app/custom_widgets/recent_activities.dart';
+import 'package:flutter_app/utlis/app_spacing.dart';
+import 'package:flutter_app/utlis/app_ui.dart';
+import 'package:flutter_app/utlis/custom_appbar.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 
-class HomeScreen extends StatelessWidget {
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    // Access providers here
-    final reminderProvider = Provider.of<ReminderProvider>(context);
-    final activityProvider = Provider.of<RecentActivityProvider>(context);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final remindersAsync = ref.watch(reminderControllerProvider);
+    final activityController = ref.read(
+      recentActivityControllerProvider.notifier,
+    );
 
-    
-    activityProvider.loadFromReminders(reminderProvider.reminders);
+    // Load activities when reminders are available
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (remindersAsync.value != null) {
+        activityController.loadFromReminders(remindersAsync.value!);
+      }
+    });
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -43,9 +49,9 @@ class HomeScreen extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                       fontSize: 18,
                       height: 27 / 18,
-                      color: Color(0XFF262C3D)
-                      ),
+                      color: Color(0XFF262C3D),
                     ),
+                  ),
                   gapH16,
                   const CustomCategories(),
                   gapH16,
@@ -61,8 +67,15 @@ class HomeScreen extends StatelessWidget {
                   ),
                   gapH16,
 
-                  // Pass activities from provider to widget
-                  RecentActivities(activities: activityProvider.activities),
+                  // Recent Activities
+                  Consumer(
+                    builder: (context, ref, child) {
+                      final activities = ref.watch(
+                        recentActivityControllerProvider,
+                      );
+                      return RecentActivities(activities: activities);
+                    },
+                  ),
                 ],
               ),
             ),

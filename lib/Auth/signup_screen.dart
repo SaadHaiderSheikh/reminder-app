@@ -1,45 +1,61 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/view/home_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-import '../widgets/utlis/custom_frame_container.dart';
-import '../widgets/utlis/custom_textfield.dart';
+import '../utlis/custom_frame_container.dart';
+import '../utlis/custom_textfield.dart';
 import 'controller/signup_provider.dart';
 
-class SignupScreen extends StatefulWidget {
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../utlis/custom_frame_container.dart';
+import '../utlis/custom_textfield.dart';
+import 'controller/signup_provider.dart';
+
+class SignupScreen extends ConsumerStatefulWidget {
   const SignupScreen({super.key});
 
   @override
-  State<SignupScreen> createState() => _SignupScreenState();
+  ConsumerState<SignupScreen> createState() => _SignupScreenState();
 }
 
-class _SignupScreenState extends State<SignupScreen> {
-  late SignupProvider provider;
+class _SignupScreenState extends ConsumerState<SignupScreen> {
+  late TextEditingController nameController;
+  late TextEditingController emailController;
+  late TextEditingController passwordController;
+  late TextEditingController confirmPasswordController;
 
   @override
   void initState() {
     super.initState();
-    provider = context.read<SignupProvider>();
-
-    // Add listeners to rebuild UI when text changes
-    provider.nameController.addListener(() => setState(() {}));
-    provider.emailController.addListener(() => setState(() {}));
-    provider.passwordController.addListener(() => setState(() {}));
-    provider.confirmPasswordController.addListener(() => setState(() {}));
+    final controller = ref.read(signupControllerProvider.notifier);
+    nameController = controller.nameController;
+    emailController = controller.emailController;
+    passwordController = controller.passwordController;
+    confirmPasswordController = controller.confirmPasswordController;
+    
+    // Add listeners
+    nameController.addListener(() => setState(() {}));
+    emailController.addListener(() => setState(() {}));
+    passwordController.addListener(() => setState(() {}));
+    confirmPasswordController.addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
-    provider.nameController.removeListener(() => setState(() {}));
-    provider.emailController.removeListener(() => setState(() {}));
-    provider.passwordController.removeListener(() => setState(() {}));
-    provider.confirmPasswordController.removeListener(() => setState(() {}));
+    nameController.removeListener(() => setState(() {}));
+    emailController.removeListener(() => setState(() {}));
+    passwordController.removeListener(() => setState(() {}));
+    confirmPasswordController.removeListener(() => setState(() {}));
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final providerWatch = context.watch<SignupProvider>();
+    final controller = ref.read(signupControllerProvider.notifier);
+    final loading = ref.watch(signupControllerProvider);
+    final isPasswordVisible = controller.isPasswordVisible;
+    final isConfirmPasswordVisible = controller.isConfirmPasswordVisible;
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -75,7 +91,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         ],
                       ),
                       child: Form(
-                        key: provider.formKey,
+                        key: controller.formKey,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -90,12 +106,12 @@ class _SignupScreenState extends State<SignupScreen> {
                             ),
                             const SizedBox(height: 6),
                             CustomTextField(
-                              controller: provider.nameController,
+                              controller: nameController,
                               placeholder: "Enter your name",
                               autovalidateMode: AutovalidateMode.onUserInteraction,
-                              validator: provider.validateName,
-                              onChanged: (val) => provider.setName(val),
-                              suffixIcon: provider.nameController.text.isNotEmpty
+                              validator: controller.validateName,
+                              onChanged: (val) => controller.setName(val),
+                              suffixIcon: nameController.text.isNotEmpty
                                   ? const Icon(Icons.check, color: Colors.green, size: 20)
                                   : null,
                             ),
@@ -112,13 +128,13 @@ class _SignupScreenState extends State<SignupScreen> {
                             ),
                             const SizedBox(height: 6),
                             CustomTextField(
-                              controller: provider.emailController,
+                              controller: emailController,
                               keyboardType: TextInputType.emailAddress,
                               placeholder: "Enter your email",
                               autovalidateMode: AutovalidateMode.onUserInteraction,
-                              validator: provider.validateEmail,
-                              onChanged: (val) => provider.setEmail(val),
-                              suffixIcon: provider.emailController.text.isNotEmpty
+                              validator: controller.validateEmail,
+                              onChanged: (val) => controller.setEmail(val),
+                              suffixIcon: emailController.text.isNotEmpty
                                   ? const Icon(Icons.check, color: Colors.green, size: 20)
                                   : null,
                             ),
@@ -136,22 +152,20 @@ class _SignupScreenState extends State<SignupScreen> {
                             const SizedBox(height: 6),
                             // Password
                             CustomTextField(
-                              controller: provider.passwordController,
+                              controller: passwordController,
                               placeholder: "Enter your password",
-                              obscureText: !provider.isPasswordVisible, // toggle obscure
+                              obscureText: !isPasswordVisible,
                               autovalidateMode: AutovalidateMode.onUserInteraction,
-                              validator: provider.validatePassword,
-                              onChanged: (val) => provider.setPassword(val),
+                              validator: controller.validatePassword,
+                              onChanged: (val) => controller.setPassword(val),
                               suffixIcon: IconButton(
                                 icon: Icon(
-                                  provider.isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                                  isPasswordVisible ? Icons.visibility : Icons.visibility_off,
                                   color: Colors.grey[600],
                                   size: 20,
                                 ),
                                 onPressed: () {
-                                  setState(() {
-                                    provider.isPasswordVisible = !provider.isPasswordVisible;
-                                  });
+                                  controller.togglePasswordVisibility();
                                 },
                               ),
                             ),
@@ -169,22 +183,20 @@ class _SignupScreenState extends State<SignupScreen> {
                             const SizedBox(height: 6),
                             // Confirm Password
                             CustomTextField(
-                              controller: provider.confirmPasswordController,
+                              controller: confirmPasswordController,
                               placeholder: "Re-enter your password",
-                              obscureText: !provider.isConfirmPasswordVisible,
+                              obscureText: !isConfirmPasswordVisible,
                               autovalidateMode: AutovalidateMode.onUserInteraction,
-                              validator: provider.validateConfirmPassword,
-                              onChanged: (val) => provider.setConfirmPassword(val),
+                              validator: controller.validateConfirmPassword,
+                              onChanged: (val) => controller.setConfirmPassword(val),
                               suffixIcon: IconButton(
                                 icon: Icon(
-                                  provider.isConfirmPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                                  isConfirmPasswordVisible ? Icons.visibility : Icons.visibility_off,
                                   color: Colors.grey[600],
                                   size: 20,
                                 ),
                                 onPressed: () {
-                                  setState(() {
-                                    provider.isConfirmPasswordVisible = !provider.isConfirmPasswordVisible;
-                                  });
+                                  controller.toggleConfirmPasswordVisibility();
                                 },
                               ),
                             ),
@@ -195,32 +207,32 @@ class _SignupScreenState extends State<SignupScreen> {
                               width: double.infinity,
                               height: 45,
                               child: ElevatedButton(
-                                onPressed: providerWatch.loading
+                                onPressed: loading
                                     ? null
-                                    : () => provider.signup(context),
+                                    : () => controller.signup(context),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xFF2F80ED),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
-                                child: providerWatch.loading
+                                child: loading
                                     ? const SizedBox(
-                                  height: 22,
-                                  width: 22,
-                                  child: CircularProgressIndicator(
-                                    color: Colors.white,
-                                    strokeWidth: 2.5,
-                                  ),
-                                )
+                                        height: 22,
+                                        width: 22,
+                                        child: CircularProgressIndicator(
+                                          color: Colors.white,
+                                          strokeWidth: 2.5,
+                                        ),
+                                      )
                                     : const Text(
-                                  "SIGN UP",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
-                                ),
+                                        "SIGN UP",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white,
+                                        ),
+                                      ),
                               ),
                             ),
                           ],
@@ -258,7 +270,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                 ),
                                 onPressed: () {
-                                  Navigator.pop(context); // Go back to Login
+                                  Navigator.pop(context);
                                 },
                                 child: Text(
                                   "Login",
@@ -266,7 +278,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                     fontSize: 14,
                                     fontWeight: FontWeight.w500,
                                     decoration: TextDecoration.underline,
-                                    color: Color(0xFF2F80ED),
+                                    color: const Color(0xFF2F80ED),
                                   ),
                                 ),
                               ),

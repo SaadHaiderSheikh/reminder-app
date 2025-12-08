@@ -1,26 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
-import 'package:flutter_app/view/dashboard.dart';
-import 'package:flutter_app/widgets/reminder_list.dart';
-import 'package:flutter_app/widgets/utlis/app_ui.dart';
-import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_app/custom_widgets/reminder_list.dart';
+import 'package:flutter_app/utlis/app_ui.dart';
+import 'package:flutter_app/utlis/custom_appbar.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class ClosedScreen extends StatefulWidget {
+
+class ClosedScreen extends ConsumerStatefulWidget {
   const ClosedScreen({super.key});
 
   @override
-  State<ClosedScreen> createState() => _ClosedScreenState();
+  ConsumerState<ClosedScreen> createState() => _ClosedScreenState();
 }
 
-class _ClosedScreenState extends State<ClosedScreen> {
+class _ClosedScreenState extends ConsumerState<ClosedScreen> {
   String searchQuery = "";
   final String category = "Closed";
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<ReminderProvider>(context);
-
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
@@ -42,10 +40,24 @@ class _ClosedScreenState extends State<ClosedScreen> {
         ),
         body: Padding(
           padding: const EdgeInsets.all(screenPadding),
-          child: ReminderListWidget(
-            selectedCategoryFilter: category,
-            searchQuery: searchQuery,
-            remindersOverride: provider.reminders, // live data
+          child: Consumer(
+            builder: (context, ref, child) {
+              final remindersAsync = ref.watch(reminderControllerProvider);
+              return remindersAsync.when(
+                data: (reminders) {
+                  final closedReminders = reminders
+                      .where((r) => r.category == category)
+                      .toList();
+                  return ReminderListWidget(
+                    selectedCategoryFilter: category,
+                    searchQuery: searchQuery,
+                    remindersOverride: closedReminders,
+                  );
+                },
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (error, stack) => Center(child: Text('Error: $error')),
+              );
+            },
           ),
         ),
       ),

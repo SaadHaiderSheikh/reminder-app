@@ -88,58 +88,60 @@
 //     );
 //   }
 // }
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'package:flutter_app/provider/reminder_provider.dart';
-import 'package:flutter_app/widgets/reminder_form_screen.dart';
-import '../widgets/reminder_list.dart';
-import '../widgets/utlis/app_spacing.dart';
-import '../widgets/utlis/custom_appbar.dart';
+import 'package:flutter_app/custom_widgets/reminder_form_screen.dart';
+import '../custom_widgets/reminder_list.dart';
+import '../utlis/app_spacing.dart';
+import '../utlis/custom_appbar.dart';
 import '../model/reminder_model.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class AddLeadScreen extends StatefulWidget {
+class AddLeadScreen extends ConsumerStatefulWidget {
   const AddLeadScreen({super.key});
 
   @override
-  State<AddLeadScreen> createState() => _AddLeadScreenState();
+  ConsumerState<AddLeadScreen> createState() => _AddLeadScreenState();
 }
 
-class _AddLeadScreenState extends State<AddLeadScreen> {
+class _AddLeadScreenState extends ConsumerState<AddLeadScreen> {
   String searchQuery = '';
 
   @override
   Widget build(BuildContext context) {
+    final remindersAsync = ref.watch(reminderControllerProvider);
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: "Leads",
         showFilterIcon: true,
-       // showBackButton: true,
         center: true,
         onSearchChanged: (val) => setState(() => searchQuery = val),
       ),
       body: Column(
         children: [
           Expanded(
-            child: Consumer<ReminderProvider>(
-              builder: (context, provider, _) {
-                final filtered = provider.reminders
+            child: remindersAsync.when(
+              data: (reminders) {
+                final filtered = reminders
                     .where((r) =>
-                r.category == "Lead" &&
-                    (r.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
-                        r.company
-                            .toLowerCase()
-                            .contains(searchQuery.toLowerCase())))
+                        r.category == "Lead" &&
+                        (r.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
+                            r.company.toLowerCase().contains(searchQuery.toLowerCase())))
                     .toList();
 
                 return ReminderListWidget(
                   selectedCategoryFilter: "Lead",
                   searchQuery: searchQuery,
                   remindersOverride: filtered,
-                  showStatus: false,   // ❌ status removed
+                  showStatus: false,
                 );
               },
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (error, stack) => Center(child: Text('Error: $error')),
             ),
           ),
 
@@ -174,26 +176,26 @@ class _AddLeadScreenState extends State<AddLeadScreen> {
                             business: newLead.business,
                           );
 
-                          Provider.of<ReminderProvider>(context, listen: false)
-                              .addReminder(reminder);
+                          ref.read(reminderControllerProvider.notifier).addReminder(reminder);
                         },
                       ),
                     ),
                   );
-
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blueAccent,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10)),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
                 child: Text(
                   "Add Leads",
                   style: GoogleFonts.poppins(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16),
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                  ),
                 ),
               ),
             ),
@@ -204,4 +206,3 @@ class _AddLeadScreenState extends State<AddLeadScreen> {
     );
   }
 }
-
