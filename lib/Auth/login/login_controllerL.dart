@@ -20,24 +20,70 @@ class LoginController extends _$LoginController {
 
   @override
   FutureOr<LoginResponse?> build() {
-    // Initialize controllers
     _emailController = TextEditingController();
     _passwordController = TextEditingController();
     return null;
   }
 
-  // Getter for controllers
   TextEditingController get emailController => _emailController;
   TextEditingController get passwordController => _passwordController;
 
   // Validators
-  String? validateEmail(String? v) =>
-      (v == null || v.isEmpty) ? "Enter email" : null;
 
-  String? validatePassword(String? v) =>
-      (v == null || v.isEmpty) ? "Enter password" : null;
+  String? validateEmail(String? v) {
+    if (v == null || v.isEmpty) {
+      return "Email is required";
+    }
 
-  // Toggle password visibility
+    final emailRegExp = RegExp(
+      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+    );
+
+    if (!emailRegExp.hasMatch(v.trim())) {
+      return "Please enter a valid email address";
+    }
+
+    // Check ke @ aur . properly hon
+    if (!v.contains('@') || !v.contains('.')) {
+      return "Invalid email format";
+    }
+
+    final parts = v.split('@');
+    if (parts.length != 2 || parts[1].isEmpty || !parts[1].contains('.')) {
+      return "Invalid email format";
+    }
+
+    return null;
+  }
+
+  String? validatePassword(String? v) {
+    if (v == null || v.isEmpty) {
+      return "Password is required";
+    }
+
+    if (v.length < 6) {
+      return "Password must be at least 6 characters";
+    }
+
+    if (!RegExp(r'[A-Z]').hasMatch(v)) {
+      return "Must contain uppercase letter";
+    }
+
+    if (!RegExp(r'[a-z]').hasMatch(v)) {
+      return "Must contain lowercase letter";
+    }
+
+    if (!RegExp(r'\d').hasMatch(v)) {
+      return "Must contain at least one number";
+    }
+
+    if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(v)) {
+      return "Must contain special character";
+    }
+
+    return null;
+  }
+
   void togglePasswordVisibility() {
     isPasswordVisible = !isPasswordVisible;
   }
@@ -82,7 +128,6 @@ class LoginController extends _$LoginController {
 
       if (!context.mounted) return;
 
-      /// If backend throws readable text → show that
       final errorMessage = e.toString().replaceAll("Exception: ", "");
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -94,49 +139,4 @@ class LoginController extends _$LoginController {
       );
     }
   }
-
-  // Future<void> login(BuildContext context) async {
-  //   if (!formKey.currentState!.validate()) return;
-
-  //   state = const AsyncLoading();
-
-  //   try {
-  //     final repo = ref.read(loginRepositoryProvider);
-
-  //     final request = LoginRequest(
-  //       email: _emailController.text.trim(),
-  //       password: _passwordController.text.trim(),
-  //     );
-
-  //     final res = await repo.login(request);
-
-  //     state = AsyncData(res);
-
-  //     if (!context.mounted) return;
-
-  //     ScaffoldMessenger.of(context).showSnackBar(
-  //       SnackBar(content: Text("Login Success: ${res.data.fullName}")),
-  //     );
-
-  //     // Navigator.pushReplacement(
-  //     //   context,
-  //     //   MaterialPageRoute(builder: (_) => const HomeScreen()),
-  //     // );
-  //     Navigator.pushAndRemoveUntil(
-  //       context,
-  //       MaterialPageRoute(
-  //         builder: (_) => const BottomNavBarScreen(initialIndex: 0),
-  //       ),
-  //       (route) => false,
-  //     );
-  //   } catch (e, st) {
-  //     state = AsyncError(e, st);
-
-  //     if (!context.mounted) return;
-
-  //     ScaffoldMessenger.of(
-  //       context,
-  //     ).showSnackBar(SnackBar(content: Text("Login Error: $e")));
-  //   }
-  // }
 }

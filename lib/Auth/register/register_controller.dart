@@ -28,19 +28,92 @@ class SignupController extends _$SignupController {
   }
 
   // Validators
-  String? validateName(String? v) =>
-      (v == null || v.isEmpty) ? "Enter name" : null;
+  String? validateName(String? v) {
+    if (v == null || v.isEmpty) {
+      return "Name is required";
+    }
 
-  String? validateEmail(String? v) =>
-      (v == null || !v.contains("@")) ? "Invalid email" : null;
+    final nameRegExp = RegExp(r'^[a-zA-Z\s]+$');
+    if (!nameRegExp.hasMatch(v)) {
+      return "Name should contain only alphabets and spaces";
+    }
 
-  String? validatePassword(String? v) =>
-      (v == null || v.length < 6) ? "Min 6 characters" : null;
+    if (v.trim().length < 2) {
+      return "Name must be at least 2 characters";
+    }
 
-  String? validateConfirmPassword(String? v) =>
-      v != passwordController.text ? "Password mismatch" : null;
+    if (RegExp(r'\d').hasMatch(v)) {
+      return "Name cannot contain numbers";
+    }
 
-  // Toggle visibility
+    return null;
+  }
+
+  String? validateEmail(String? v) {
+    if (v == null || v.isEmpty) {
+      return "Email is required";
+    }
+
+    final emailRegExp = RegExp(
+      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+    );
+
+    if (!emailRegExp.hasMatch(v.trim())) {
+      return "Please enter a valid email address";
+    }
+
+    if (!v.contains('@') || !v.contains('.')) {
+      return "Invalid email format";
+    }
+
+    final parts = v.split('@');
+    if (parts.length != 2 || parts[1].isEmpty || !parts[1].contains('.')) {
+      return "Invalid email format";
+    }
+
+    return null;
+  }
+
+  String? validatePassword(String? v) {
+    if (v == null || v.isEmpty) {
+      return "Password is required";
+    }
+
+    if (v.length < 6) {
+      return "Password must be at least 6 characters";
+    }
+
+    if (!RegExp(r'[A-Z]').hasMatch(v)) {
+      return "Password must contain at least one uppercase letter";
+    }
+
+    if (!RegExp(r'[a-z]').hasMatch(v)) {
+      return "Password must contain at least one lowercase letter";
+    }
+
+    if (!RegExp(r'\d').hasMatch(v)) {
+      return "Password must contain at least one number";
+    }
+
+    if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(v)) {
+      return "Password must contain at least one special character";
+    }
+
+    return null;
+  }
+
+  String? validateConfirmPassword(String? v) {
+    if (v == null || v.isEmpty) {
+      return "Please confirm your password";
+    }
+
+    if (v != passwordController.text) {
+      return "Passwords do not match";
+    }
+
+    return null;
+  }
+
   void togglePasswordVisibility() {
     isPasswordVisible = !isPasswordVisible;
     state = const AsyncData(null);
@@ -51,7 +124,6 @@ class SignupController extends _$SignupController {
     state = const AsyncData(null);
   }
 
-  // Signup
   Future<void> signup(BuildContext context) async {
     if (!formKey.currentState!.validate()) return;
 
@@ -61,6 +133,7 @@ class SignupController extends _$SignupController {
       final repo = ref.read(signupRepositoryProvider);
 
       final req = RegisterRequest(
+        fullName: nameController.text.trim(),
         email: emailController.text.trim(),
         password: passwordController.text.trim(),
       );
@@ -69,14 +142,13 @@ class SignupController extends _$SignupController {
 
       state = AsyncData(res);
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Signup Success ID: ${res.id}")));
-
-      // Navigator.pushReplacement(
-      //   context,
-      //   MaterialPageRoute(builder: (_) => const ()),
-      // );
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("Signup Success! ID: ${res.id}"),
+          backgroundColor: Colors.green,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
 
       Navigator.pushAndRemoveUntil(
         context,
@@ -88,9 +160,19 @@ class SignupController extends _$SignupController {
     } catch (e, st) {
       state = AsyncError(e, st);
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Error: $e")));
+      if (!context.mounted) return;
+
+      final errorMessage = e.toString().replaceAll("Exception: ", "");
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(errorMessage),
+          backgroundColor: Colors.red,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+
+      
     }
   }
 }
