@@ -1,26 +1,27 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'signup_provider.dart';
+part of 'forgot_pass_controller.dart';
 
 // **************************************************************************
 // RiverpodGenerator
 // **************************************************************************
 
-String _$signupControllerHash() => r'0f10dab69e59f4b337e95cdf193eb9527a375317';
+String _$forgetPasswordControllerHash() =>
+    r'8df1878d7745651efbabb958f5cef1093e768f9b';
 
-/// See also [SignupController].
-@ProviderFor(SignupController)
-final signupControllerProvider =
-    AutoDisposeNotifierProvider<SignupController, bool>.internal(
-      SignupController.new,
-      name: r'signupControllerProvider',
+/// See also [ForgetPasswordController].
+@ProviderFor(ForgetPasswordController)
+final forgetPasswordControllerProvider =
+    AutoDisposeNotifierProvider<ForgetPasswordController, bool>.internal(
+      ForgetPasswordController.new,
+      name: r'forgetPasswordControllerProvider',
       debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
           ? null
-          : _$signupControllerHash,
+          : _$forgetPasswordControllerHash,
       dependencies: null,
       allTransitiveDependencies: null,
     );
 
-typedef _$SignupController = AutoDisposeNotifier<bool>;
+typedef _$ForgetPasswordController = AutoDisposeNotifier<bool>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

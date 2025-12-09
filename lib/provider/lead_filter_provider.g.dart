@@ -7,7 +7,7 @@ part of 'lead_filter_provider.dart';
 // **************************************************************************
 
 String _$leadFilterControllerHash() =>
-    r'91a24d7c95a9d98956cdfe38854e200419dda1d7';
+    r'f3c347e3703569d5ab238d68452060ff53d65905';
 
 /// See also [LeadFilterController].
 @ProviderFor(LeadFilterController)

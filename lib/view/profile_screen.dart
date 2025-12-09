@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_app/Auth/login_screen.dart';
+import 'package:flutter_app/Auth/login/login_screen.dart';
 import 'package:flutter_app/utlis/app_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 

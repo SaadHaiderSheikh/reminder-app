@@ -1,8 +1,14 @@
 class ApiUrls {
-  static const String BaseUrl = "";
+  static const String BaseUrl = "https://leadshr.hostinger.bitscollision.net";
 
-  // Example endpoints (optional)
-  static const String login = "";
-  static const String register = "";
+  // login
+  static const String login = "/api/Auth/login";
+  // register
+  static const String register = "/api/Auth/register-user";
+  // verify email forgot pass
+  static const String verifyEmail = "/api/Auth/verify-email";
+  // change password
+  static const String changePassword = "/api/Auth/change-password";
+
   static const String reports = "";
 }

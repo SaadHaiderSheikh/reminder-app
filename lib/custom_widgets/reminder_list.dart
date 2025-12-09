@@ -318,87 +318,196 @@ class ReminderListWidget extends ConsumerWidget {
                       ),
                   ],
                 ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    GestureDetector(
-                      onTap: () {},
-                      behavior: HitTestBehavior.translucent,
-                      child: Image.asset(
-                        'assets/icons/whatsapp.png',
-                        width: 29,
-                        height: 27,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-                    gapW10,
-                    GestureDetector(
-                      onTap: () {},
-                      behavior: HitTestBehavior.translucent,
-                      child: Image.asset(
-                        'assets/icons/call.png',
-                        width: 29,
-                        height: 27,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-                    gapW10,
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => ReminderFormScreen(
-                              reminder: r,
-                              onSave: (updated) {
-                                final updatedReminder = Reminder(
-                                  id: r.id,
-                                  name: updated.name,
-                                  designation: updated.designation,
-                                  company: updated.company,
-                                  phone: updated.phone,
-                                  email: updated.email,
-                                  location: updated.location,
-                                  notes: updated.notes,
-                                  date: updated.date,
-                                  time: updated.time,
-                                  category: r.category,
-                                  industry: updated.industry,
-                                  leadType: updated.leadType,
-                                  business: updated.business,
-                                );
 
-                                ref
-                                    .read(reminderControllerProvider.notifier)
-                                    .updateReminder(updatedReminder);
-                              },
-                            ),
+                trailing: GestureDetector(
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(16),
+                        ),
+                      ),
+                      builder: (_) {
+                        return Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _bottomSheetButton(
+                                iconWidget: Image.asset(
+                                  'assets/icons/whatsapp.png',
+                                  width: 27,
+                                  height: 27,
+                                ),
+                                label: "WhatsApp",
+                                onTap: () {
+                                  Navigator.pop(context);
+                                },
+                              ),
+
+                              _bottomSheetButton(
+                                iconWidget: Image.asset(
+                                  'assets/icons/call.png',
+                                  width: 27,
+                                  height: 27,
+                                ),
+                                label: "Call",
+                                onTap: () {
+                                  Navigator.pop(context);
+                                },
+                              ),
+
+                              _bottomSheetButton(
+                                iconWidget: Image.asset(
+                                  'assets/icons/edit.png',
+                                  width: 22,
+                                  height: 22,
+                                ),
+                                label: "Edit",
+                                onTap: () {
+                                  Navigator.pop(context);
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => ReminderFormScreen(
+                                        reminder: r,
+                                        onSave: (updated) {
+                                          final updatedReminder = Reminder(
+                                            id: r.id,
+                                            name: updated.name,
+                                            designation: updated.designation,
+                                            company: updated.company,
+                                            phone: updated.phone,
+                                            email: updated.email,
+                                            location: updated.location,
+                                            notes: updated.notes,
+                                            date: updated.date,
+                                            time: updated.time,
+                                            category: r.category,
+                                            industry: updated.industry,
+                                            leadType: updated.leadType,
+                                            business: updated.business,
+                                          );
+
+                                          ref
+                                              .read(
+                                                reminderControllerProvider
+                                                    .notifier,
+                                              )
+                                              .updateReminder(updatedReminder);
+                                        },
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+
+                              _bottomSheetButton(
+                                iconWidget: Image.asset(
+                                  'assets/icons/delet.png',
+                                  width: 22,
+                                  height: 22,
+                                ),
+                                label: "Delete",
+                                onTap: () {
+                                  Navigator.pop(context);
+                                  ref
+                                      .read(reminderControllerProvider.notifier)
+                                      .deleteReminder(r);
+                                },
+                              ),
+                            ],
                           ),
                         );
                       },
-                      behavior: HitTestBehavior.translucent,
-                      child: Image.asset(
-                        'assets/icons/edit.png',
-                        width: 20,
-                        height: 20,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-                    gapW10,
-                    GestureDetector(
-                      onTap: () => ref
-                          .read(reminderControllerProvider.notifier)
-                          .deleteReminder(r),
-                      behavior: HitTestBehavior.translucent,
-                      child: Image.asset(
-                        'assets/icons/delet.png',
-                        width: 20,
-                        height: 20,
-                        fit: BoxFit.contain,
-                      ),
-                    ),
-                  ],
+                    );
+                  },
+                  child: const Icon(Icons.more_vert),
                 ),
+
+                // trailing: Row(
+                //   mainAxisSize: MainAxisSize.min,
+                //   children: [
+                //     GestureDetector(
+                //       onTap: () {},
+                //       behavior: HitTestBehavior.translucent,
+                //       child: Image.asset(
+                //         'assets/icons/whatsapp.png',
+                //         width: 29,
+                //         height: 27,
+                //         fit: BoxFit.contain,
+                //       ),
+                //     ),
+                //     gapW10,
+                //     GestureDetector(
+                //       onTap: () {},
+                //       behavior: HitTestBehavior.translucent,
+                //       child: Image.asset(
+                //         'assets/icons/call.png',
+                //         width: 29,
+                //         height: 27,
+                //         fit: BoxFit.contain,
+                //       ),
+                //     ),
+                //     gapW10,
+                //     GestureDetector(
+                //       onTap: () {
+                //         Navigator.push(
+                //           context,
+                //           MaterialPageRoute(
+                //             builder: (_) => ReminderFormScreen(
+                //               reminder: r,
+                //               onSave: (updated) {
+                //                 final updatedReminder = Reminder(
+                //                   id: r.id,
+                //                   name: updated.name,
+                //                   designation: updated.designation,
+                //                   company: updated.company,
+                //                   phone: updated.phone,
+                //                   email: updated.email,
+                //                   location: updated.location,
+                //                   notes: updated.notes,
+                //                   date: updated.date,
+                //                   time: updated.time,
+                //                   category: r.category,
+                //                   industry: updated.industry,
+                //                   leadType: updated.leadType,
+                //                   business: updated.business,
+                //                 );
+
+                //                 ref
+                //                     .read(reminderControllerProvider.notifier)
+                //                     .updateReminder(updatedReminder);
+                //               },
+                //             ),
+                //           ),
+                //         );
+                //       },
+                //       behavior: HitTestBehavior.translucent,
+                //       child: Image.asset(
+                //         'assets/icons/edit.png',
+                //         width: 20,
+                //         height: 20,
+                //         fit: BoxFit.contain,
+                //       ),
+                //     ),
+                //     gapW10,
+                //     GestureDetector(
+                //       onTap: () => ref
+                //           .read(reminderControllerProvider.notifier)
+                //           .deleteReminder(r),
+                //       behavior: HitTestBehavior.translucent,
+                //       child: Image.asset(
+                //         'assets/icons/delet.png',
+                //         width: 20,
+                //         height: 20,
+                //         fit: BoxFit.contain,
+                //       ),
+                //     ),
+
+                //   ],
+                // ),
                 onTap: () => showReminderDetailsDialog(context, r),
               ),
             );
@@ -407,6 +516,21 @@ class ReminderListWidget extends ConsumerWidget {
       },
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (error, stack) => Center(child: Text('Error: $error')),
+    );
+  }
+
+  Widget _bottomSheetButton({
+    required Widget iconWidget,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return ListTile(
+      leading: SizedBox(width: 30, height: 30, child: iconWidget),
+      title: Text(
+        label,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+      ),
+      onTap: onTap,
     );
   }
 }

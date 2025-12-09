@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter_app/Auth/login_screen.dart';
+import 'package:flutter_app/Auth/login/login_screen.dart';
 import 'package:flutter_app/bottom_navbar/bottom_nav_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
