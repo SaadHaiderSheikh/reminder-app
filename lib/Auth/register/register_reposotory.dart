@@ -74,3 +74,26 @@ class SignupRepository {
     return "Registration failed. Please try again.";
   }
 }
+
+///////
+
+class EmployeeRepository {
+  final Dio _dio = Dio(BaseOptions(baseUrl: ApiUrls.BaseUrl));
+
+  Future<bool> registerEmployee(EmployeeRegisterRequest request) async {
+    try {
+      print(" Employee Request: ${request.toJson()}");
+
+      final response = await _dio.post(
+        ApiUrls.registerEmployee,
+        data: request.toJson(),
+      );
+
+      print(" Employee Response: ${response.data}");
+
+      return response.data["success"] == true;
+    } catch (e) {
+      throw "Employee registration failed!";
+    }
+  }
+}

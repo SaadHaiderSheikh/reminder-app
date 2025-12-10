@@ -5,6 +5,10 @@ class ApiUrls {
   static const String login = "/api/Auth/login";
   // register
   static const String register = "/api/Auth/register-user";
+
+  // register employee
+  static const String registerEmployee = "/api/Employee/register-employee";
+
   // verify email forgot pass
   static const String verifyEmail = "/api/Auth/verify-email";
   // change password

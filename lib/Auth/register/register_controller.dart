@@ -133,23 +133,44 @@ class SignupController extends _$SignupController {
       final repo = ref.read(signupRepositoryProvider);
 
       final req = RegisterRequest(
-        fullName: nameController.text.trim(),
         email: emailController.text.trim(),
         password: passwordController.text.trim(),
       );
 
       final res = await repo.signup(req);
 
+      final userID = res.id;
+
+      final empRepo = EmployeeRepository();
+
+      final empReq = EmployeeRegisterRequest(
+        employeeID: 0,
+        userID: userID,
+        fullName: nameController.text.trim(),
+        email: emailController.text.trim(),
+        phoneNumber: "string",
+        roleID: 0,
+        statusID: 0,
+      );
+
+      final empSuccess = await empRepo.registerEmployee(empReq);
+
+      if (!empSuccess) {
+        throw "Employee registration failed!";
+      }
+
       state = AsyncData(res);
 
+      // SUCCESS MESSAGE
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("Signup Success! ID: ${res.id}"),
+          content: Text("Welcome ${empReq.fullName}!"),
           backgroundColor: Colors.green,
           behavior: SnackBarBehavior.floating,
         ),
       );
 
+      // Navigate
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(
@@ -159,20 +180,58 @@ class SignupController extends _$SignupController {
       );
     } catch (e, st) {
       state = AsyncError(e, st);
-
-      if (!context.mounted) return;
-
-      final errorMessage = e.toString().replaceAll("Exception: ", "");
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(errorMessage),
-          backgroundColor: Colors.red,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-
-      
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.toString())));
     }
   }
+
+  // Future<void> signup(BuildContext context) async {
+  //   if (!formKey.currentState!.validate()) return;
+
+  //   state = const AsyncLoading();
+
+  //   try {
+  //     final repo = ref.read(signupRepositoryProvider);
+
+  //     final req = RegisterRequest(
+  //       email: emailController.text.trim(),
+  //       password: passwordController.text.trim(),
+  //     );
+
+  //     final res = await repo.signup(req);
+
+  //     state = AsyncData(res);
+
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(
+  //         content: Text("Signup Success! ID: ${res.id}"),
+  //         backgroundColor: Colors.green,
+  //         behavior: SnackBarBehavior.floating,
+  //       ),
+  //     );
+
+  //     Navigator.pushAndRemoveUntil(
+  //       context,
+  //       MaterialPageRoute(
+  //         builder: (_) => const BottomNavBarScreen(initialIndex: 0),
+  //       ),
+  //       (route) => false,
+  //     );
+  //   } catch (e, st) {
+  //     state = AsyncError(e, st);
+
+  //     if (!context.mounted) return;
+
+  //     final errorMessage = e.toString().replaceAll("Exception: ", "");
+
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(
+  //         content: Text(errorMessage),
+  //         backgroundColor: Colors.red,
+  //         behavior: SnackBarBehavior.floating,
+  //       ),
+  //     );
+  //   }
+  // }
 }

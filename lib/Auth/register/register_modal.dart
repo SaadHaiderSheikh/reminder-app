@@ -1,19 +1,10 @@
 class RegisterRequest {
   final String email;
   final String password;
-  final String fullName;
 
-  RegisterRequest({
-    required this.email,
-    required this.password,
-    required this.fullName,
-  });
+  RegisterRequest({required this.email, required this.password});
 
-  Map<String, dynamic> toJson() => {
-    "email": email,
-    "password": password,
-    "fullName": fullName,
-  };
+  Map<String, dynamic> toJson() => {"email": email, "password": password};
 }
 
 class RegisterResponse {
@@ -36,5 +27,38 @@ class RegisterResponse {
       id: json["data"]["id"],
       error: json["error"],
     );
+  }
+}
+
+/////
+class EmployeeRegisterRequest {
+  final int employeeID;
+  final int userID;
+  final String fullName;
+  final String email;
+  final String phoneNumber;
+  final int roleID;
+  final int statusID;
+
+  EmployeeRegisterRequest({
+    required this.employeeID,
+    required this.userID,
+    required this.fullName,
+    required this.email,
+    required this.phoneNumber,
+    required this.roleID,
+    required this.statusID,
+  });
+
+  Map<String, dynamic> toJson() {
+    return {
+      "employeeID": employeeID,
+      "userID": userID,
+      "fullName": fullName,
+      "email": email,
+      "phoneNumber": phoneNumber,
+      "roleID": roleID,
+      "statusID": statusID,
+    };
   }
 }
