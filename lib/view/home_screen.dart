@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/provider/reminder_provider.dart';
-import 'package:flutter_app/provider/recent_activity_provider.dart';
+
 import 'package:flutter_app/custom_widgets/custom_summary_container.dart';
 import 'package:flutter_app/custom_widgets/custom_categories.dart';
-import 'package:flutter_app/custom_widgets/recent_activities.dart';
+import 'package:flutter_app/view/follow_up/recent_activities.dart';
 import 'package:flutter_app/utlis/app_spacing.dart';
 import 'package:flutter_app/utlis/app_ui.dart';
 import 'package:flutter_app/utlis/custom_appbar.dart';
@@ -16,17 +15,17 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final remindersAsync = ref.watch(reminderControllerProvider);
-    final activityController = ref.read(
-      recentActivityControllerProvider.notifier,
-    );
+    // final remindersAsync = ref.watch(reminderControllerProvider);
+    // final activityController = ref.read(
+    //   recentActivityControllerProvider.notifier,
+    // );
 
     // Load activities when reminders are available
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (remindersAsync.value != null) {
-        activityController.loadFromReminders(remindersAsync.value!);
-      }
-    });
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   if (remindersAsync.value != null) {
+    //     activityController.loadFromReminders(remindersAsync.value!);
+    //   }
+    // });
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -70,10 +69,7 @@ class HomeScreen extends ConsumerWidget {
                   // Recent Activities
                   Consumer(
                     builder: (context, ref, child) {
-                      final activities = ref.watch(
-                        recentActivityControllerProvider,
-                      );
-                      return RecentActivities(activities: activities);
+                      return RecentActivities();
                     },
                   ),
                 ],

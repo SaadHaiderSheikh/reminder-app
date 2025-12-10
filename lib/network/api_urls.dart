@@ -10,5 +10,9 @@ class ApiUrls {
   // change password
   static const String changePassword = "/api/Auth/change-password";
 
+  // Follow Up
+  static const String getFollowUp =
+      "/api/LeadReminder/get-all-reminders-with-filters-and-status";
+
   static const String reports = "";
 }

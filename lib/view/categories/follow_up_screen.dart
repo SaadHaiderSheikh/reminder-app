@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/custom_widgets/recent_activities.dart';
+import 'package:flutter_app/view/follow_up/recent_activities.dart';
 import 'package:flutter_app/utlis/app_ui.dart';
 import 'package:flutter_app/utlis/custom_appbar.dart';
 
-import '../../provider/recent_activity_provider.dart';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 
 class FollowUpScreen extends ConsumerStatefulWidget {
   const FollowUpScreen({super.key});
@@ -20,8 +17,6 @@ class _FollowUpScreenState extends ConsumerState<FollowUpScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final activities = ref.watch(recentActivityControllerProvider);
-
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
@@ -43,7 +38,7 @@ class _FollowUpScreenState extends ConsumerState<FollowUpScreen> {
         ),
         body: Padding(
           padding: const EdgeInsets.all(screenPadding),
-          child: RecentActivities(activities: activities),
+          child: RecentActivities(),
         ),
       ),
     );

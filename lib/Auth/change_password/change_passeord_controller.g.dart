@@ -7,7 +7,7 @@ part of 'change_passeord_controller.dart';
 // **************************************************************************
 
 String _$changePasswordControllerHash() =>
-    r'708ef9fdc21e42a72961e9256e1ad5e5566aab79';
+    r'75aa26b5aa840e4d529762ef405ba935deec25eb';
 
 /// See also [ChangePasswordController].
 @ProviderFor(ChangePasswordController)

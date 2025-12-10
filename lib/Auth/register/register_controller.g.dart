@@ -6,7 +6,7 @@ part of 'register_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$signupControllerHash() => r'8cebfd8f2970c1c84136fbcf76e5c57799dcaecb';
+String _$signupControllerHash() => r'49e65ccee831f65cf299da5cb91274dc9b0af721';
 
 /// See also [SignupController].
 @ProviderFor(SignupController)
