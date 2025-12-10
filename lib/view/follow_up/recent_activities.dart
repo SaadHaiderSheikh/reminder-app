@@ -102,16 +102,17 @@ class _ActivityCard extends StatelessWidget {
               ],
             ),
           ),
+          
 
           // Status
-          Text(
-            status,
-            style: GoogleFonts.montserrat(
-              fontWeight: FontWeight.w400,
-              fontSize: 12,
-              color: Colors.grey[600],
-            ),
-          ),
+          // Text(
+          //   status,
+          //   style: GoogleFonts.montserrat(
+          //     fontWeight: FontWeight.w400,
+          //     fontSize: 12,
+          //     color: Colors.grey[600],
+          //   ),
+          // ),
         ],
       ),
     );
