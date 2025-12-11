@@ -19,4 +19,12 @@ class ApiUrls {
       "/api/LeadReminder/get-all-reminders-with-filters-and-status";
 
   static const String reports = "";
+  // Add lead
+   static const String createLead = "/api/LeadReminder/create-lead";
+   // Get All Lead
+   static const String getAllLead = "/api/LeadReminder/get-lead-by-id";
+   // Update lead
+   static const String updateLead = "/api/LeadReminder/get-lead-by-id";
+   //Delet Lead
+   static const String deletLead = "/api/LeadReminder/delete-lead-by-id";
 }

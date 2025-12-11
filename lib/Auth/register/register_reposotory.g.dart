@@ -6,22 +6,51 @@ part of 'register_reposotory.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$signupRepositoryHash() => r'a14764f16e195288ae01431f663ab5119e48be0d';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [signupRepository].
 @ProviderFor(signupRepository)
-final signupRepositoryProvider = AutoDisposeProvider<SignupRepository>.internal(
-  signupRepository,
-  name: r'signupRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$signupRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+const signupRepositoryProvider = SignupRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef SignupRepositoryRef = AutoDisposeProviderRef<SignupRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class SignupRepositoryProvider
+    extends
+        $FunctionalProvider<
+          SignupRepository,
+          SignupRepository,
+          SignupRepository
+        >
+    with $Provider<SignupRepository> {
+  const SignupRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'signupRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$signupRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<SignupRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SignupRepository create(Ref ref) {
+    return signupRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SignupRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SignupRepository>(value),
+    );
+  }
+}
+
+String _$signupRepositoryHash() => r'a14764f16e195288ae01431f663ab5119e48be0d';
