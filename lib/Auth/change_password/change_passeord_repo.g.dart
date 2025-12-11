@@ -6,53 +6,25 @@ part of 'change_passeord_repo.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-// GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint, type=warning
-
-@ProviderFor(changePasswordRepository)
-const changePasswordRepositoryProvider = ChangePasswordRepositoryProvider._();
-
-final class ChangePasswordRepositoryProvider
-    extends
-        $FunctionalProvider<
-          ChangePasswordRepository,
-          ChangePasswordRepository,
-          ChangePasswordRepository
-        >
-    with $Provider<ChangePasswordRepository> {
-  const ChangePasswordRepositoryProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'changePasswordRepositoryProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$changePasswordRepositoryHash();
-
-  @$internal
-  @override
-  $ProviderElement<ChangePasswordRepository> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  ChangePasswordRepository create(Ref ref) {
-    return changePasswordRepository(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(ChangePasswordRepository value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<ChangePasswordRepository>(value),
-    );
-  }
-}
-
 String _$changePasswordRepositoryHash() =>
     r'3117169a5fcd9800549e937afa84fb293524de1e';
+
+/// See also [changePasswordRepository].
+@ProviderFor(changePasswordRepository)
+final changePasswordRepositoryProvider =
+    AutoDisposeProvider<ChangePasswordRepository>.internal(
+      changePasswordRepository,
+      name: r'changePasswordRepositoryProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$changePasswordRepositoryHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef ChangePasswordRepositoryRef =
+    AutoDisposeProviderRef<ChangePasswordRepository>;
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

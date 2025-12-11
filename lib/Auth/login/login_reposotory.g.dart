@@ -6,47 +6,22 @@ part of 'login_reposotory.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-// GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint, type=warning
-
-@ProviderFor(loginRepository)
-const loginRepositoryProvider = LoginRepositoryProvider._();
-
-final class LoginRepositoryProvider
-    extends
-        $FunctionalProvider<LoginRepository, LoginRepository, LoginRepository>
-    with $Provider<LoginRepository> {
-  const LoginRepositoryProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'loginRepositoryProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$loginRepositoryHash();
-
-  @$internal
-  @override
-  $ProviderElement<LoginRepository> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  LoginRepository create(Ref ref) {
-    return loginRepository(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(LoginRepository value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<LoginRepository>(value),
-    );
-  }
-}
-
 String _$loginRepositoryHash() => r'e1eb066d4a4215315f3bf6dfc13715cda23d95a1';
+
+/// See also [loginRepository].
+@ProviderFor(loginRepository)
+final loginRepositoryProvider = AutoDisposeProvider<LoginRepository>.internal(
+  loginRepository,
+  name: r'loginRepositoryProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$loginRepositoryHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef LoginRepositoryRef = AutoDisposeProviderRef<LoginRepository>;
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

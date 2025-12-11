@@ -6,58 +6,21 @@ part of 'lead_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-// GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint, type=warning
-
-@ProviderFor(LeadRepository)
-const leadRepositoryProvider = LeadRepositoryProvider._();
-
-final class LeadRepositoryProvider
-    extends $NotifierProvider<LeadRepository, void> {
-  const LeadRepositoryProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'leadRepositoryProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$leadRepositoryHash();
-
-  @$internal
-  @override
-  LeadRepository create() => LeadRepository();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(void value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<void>(value),
-    );
-  }
-}
-
 String _$leadRepositoryHash() => r'6dca783361297ffa47c800288ac8ba5a04128d25';
 
-abstract class _$LeadRepository extends $Notifier<void> {
-  void build();
-  @$mustCallSuper
-  @override
-  void runBuild() {
-    build();
-    final ref = this.ref as $Ref<void, void>;
-    final element =
-        ref.element
-            as $ClassProviderElement<
-              AnyNotifier<void, void>,
-              void,
-              Object?,
-              Object?
-            >;
-    element.handleValue(ref, null);
-  }
-}
+/// See also [LeadRepository].
+@ProviderFor(LeadRepository)
+final leadRepositoryProvider =
+    AutoDisposeNotifierProvider<LeadRepository, void>.internal(
+      LeadRepository.new,
+      name: r'leadRepositoryProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$leadRepositoryHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+typedef _$LeadRepository = AutoDisposeNotifier<void>;
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

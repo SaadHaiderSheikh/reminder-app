@@ -6,59 +6,22 @@ part of 'forgot_pass_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-// GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint, type=warning
-
-@ProviderFor(ForgetPasswordController)
-const forgetPasswordControllerProvider = ForgetPasswordControllerProvider._();
-
-final class ForgetPasswordControllerProvider
-    extends $NotifierProvider<ForgetPasswordController, bool> {
-  const ForgetPasswordControllerProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'forgetPasswordControllerProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$forgetPasswordControllerHash();
-
-  @$internal
-  @override
-  ForgetPasswordController create() => ForgetPasswordController();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(bool value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<bool>(value),
-    );
-  }
-}
-
 String _$forgetPasswordControllerHash() =>
     r'd401c6622b30bc001c683ddb97f1664701acffd2';
 
-abstract class _$ForgetPasswordController extends $Notifier<bool> {
-  bool build();
-  @$mustCallSuper
-  @override
-  void runBuild() {
-    final created = build();
-    final ref = this.ref as $Ref<bool, bool>;
-    final element =
-        ref.element
-            as $ClassProviderElement<
-              AnyNotifier<bool, bool>,
-              bool,
-              Object?,
-              Object?
-            >;
-    element.handleValue(ref, created);
-  }
-}
+/// See also [ForgetPasswordController].
+@ProviderFor(ForgetPasswordController)
+final forgetPasswordControllerProvider =
+    AutoDisposeNotifierProvider<ForgetPasswordController, bool>.internal(
+      ForgetPasswordController.new,
+      name: r'forgetPasswordControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$forgetPasswordControllerHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+typedef _$ForgetPasswordController = AutoDisposeNotifier<bool>;
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
