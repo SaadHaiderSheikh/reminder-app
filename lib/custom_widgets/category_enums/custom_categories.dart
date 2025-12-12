@@ -1,16 +1,22 @@
-import '../export.dart';
+import 'package:flutter_app/custom_widgets/category_enums/category_enum_controller.dart';
+
+import '../../export.dart';
 
 class CustomCategories extends ConsumerWidget {
   const CustomCategories({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final remindersAsync = ref.watch(reminderControllerProvider);
+    // Correct provider
+    final remindersAsync = ref.watch(categoryEnumControllerProvider);
 
     return remindersAsync.when(
       data: (reminders) {
-        int countByCategory(String category) =>
-            reminders.where((r) => r.category == category).length;
+        int countByEnum(int? enumValue) {
+          if (enumValue == null) return reminders.length; // all leads
+
+          return reminders.where((r) => r.leadEnumID == enumValue).length;
+        }
 
         const itemColor = Color(0xFFDBEDFD);
 
@@ -18,22 +24,26 @@ class CustomCategories extends ConsumerWidget {
           {
             'icon': 'assets/icons/lead1.png',
             'title': 'Lead',
-            'count': countByCategory('Lead'),
-          },
-          {
-            'icon': 'assets/icons/analysis1.png',
-            'title': 'Lead Status',
-            'count': reminders.length,
-          },
-          {
-            'icon': 'assets/icons/closed1.png',
-            'title': 'Closed',
-            'count': countByCategory('Closed'),
+            'enum': null,
+            'count': countByEnum(null),
           },
           {
             'icon': 'assets/icons/follow1.png',
             'title': 'Follow Up',
-            'count': countByCategory('Follow Up'),
+            'enum': 4,
+            'count': countByEnum(4),
+          },
+          {
+            'icon': 'assets/icons/closed1.png',
+            'title': 'Closed',
+            'enum': 5,
+            'count': countByEnum(5),
+          },
+          {
+            'icon': 'assets/icons/analysis1.png',
+            'title': 'Dead',
+            'enum': 6,
+            'count': countByEnum(6),
           },
         ];
 
@@ -53,6 +63,13 @@ class CustomCategories extends ConsumerWidget {
                 subtitle: "${item['count']} reminders",
                 backgroundColor: itemColor,
                 onTap: () {
+                  final enumValue = item['enum'] as int?;
+
+                  // FIXED: CORRECT CONTROLLER
+                  ref
+                      .read(categoryEnumControllerProvider.notifier)
+                      .loadReminders(enumValue);
+
                   switch (item['title']) {
                     case 'Lead':
                       Navigator.push(
@@ -60,11 +77,11 @@ class CustomCategories extends ConsumerWidget {
                         MaterialPageRoute(builder: (_) => const LeadScreen()),
                       );
                       break;
-                    case 'Lead Status':
+                    case 'Follow Up':
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const LeadStatusScreen(),
+                          builder: (_) => const FollowUpScreen(),
                         ),
                       );
                       break;
@@ -74,11 +91,11 @@ class CustomCategories extends ConsumerWidget {
                         MaterialPageRoute(builder: (_) => const ClosedScreen()),
                       );
                       break;
-                    case 'Follow Up':
+                    case 'Dead':
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const FollowUpScreen(),
+                          builder: (_) => const LeadStatusScreen(),
                         ),
                       );
                       break;
@@ -94,69 +111,6 @@ class CustomCategories extends ConsumerWidget {
     );
   }
 }
-
-// class _CategoryItem extends StatelessWidget {
-//   final String iconPath;
-//   final String title;
-//   final String subtitle;
-//   final Color backgroundColor;
-//   final VoidCallback onTap;
-
-//   const _CategoryItem({
-//     required this.iconPath,
-//     required this.title,
-//     required this.subtitle,
-//     required this.backgroundColor,
-//     required this.onTap,
-//   });
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return GestureDetector(
-//       onTap: onTap,
-//       child: Container(
-//         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-//         decoration: BoxDecoration(
-//           color: backgroundColor,
-//           borderRadius: BorderRadius.circular(12),
-//         ),
-//         child: Row(
-//           children: [
-//             Image.asset(
-//               iconPath,
-//               width: 32,
-//               height: 32,
-//             ),
-//             const SizedBox(width: 12),
-//             Expanded(
-//               child: Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 mainAxisAlignment: MainAxisAlignment.center,
-//                 children: [
-//                   Text(
-//                     title,
-//                     style: const TextStyle(
-//                       fontSize: 14,
-//                       fontWeight: FontWeight.w600,
-//                     ),
-//                   ),
-//                   const SizedBox(height: 2),
-//                   Text(
-//                     subtitle,
-//                     style: const TextStyle(
-//                       fontSize: 12,
-//                       color: Colors.grey,
-//                     ),
-//                   ),
-//                 ],
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
 
 class _CategoryItem extends StatelessWidget {
   final String iconPath;

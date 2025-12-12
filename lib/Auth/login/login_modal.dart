@@ -10,22 +10,24 @@ class LoginRequest {
 class LoginResponse {
   final bool success;
   final String? message;
-  final LoginData data;
+  final LoginData? data;  // Nullable banao
   final String? error;
 
   LoginResponse({
     required this.success,
     required this.message,
-    required this.data,
+    required this.data,    // Required se hatao
     required this.error,
   });
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) {
     return LoginResponse(
-      success: json["success"],
+      success: json["success"] ?? false,
       message: json["message"],
       error: json["error"],
-      data: LoginData.fromJson(json["data"]),
+      data: json["data"] != null 
+          ? LoginData.fromJson(json["data"]) 
+          : null,  // Null check
     );
   }
 }
@@ -45,10 +47,10 @@ class LoginData {
 
   factory LoginData.fromJson(Map<String, dynamic> json) {
     return LoginData(
-      userID: json["userID"],
-      employeeID: json["employeeID"],
-      roleID: json["roleID"],
-      fullName: json["fullName"] ?? "",
+      userID: json["userID"] ?? 0,
+      employeeID: json["employeeID"] ?? 0,
+      roleID: json["roleID"] ?? 0,
+      fullName: json["fullName"] ?? "User",  // Default value
     );
   }
 }

@@ -90,53 +90,134 @@ class LoginController extends _$LoginController {
 
   // Login method
   Future<void> login(BuildContext context) async {
-    if (!formKey.currentState!.validate()) return;
+  if (!formKey.currentState!.validate()) return;
 
-    state = const AsyncLoading();
+  state = const AsyncLoading();
 
-    try {
-      final repo = ref.read(loginRepositoryProvider);
+  try {
+    final repo = ref.read(loginRepositoryProvider);
 
-      final request = LoginRequest(
-        email: _emailController.text.trim(),
-        password: _passwordController.text.trim(),
-      );
+    final request = LoginRequest(
+      email: _emailController.text.trim(),
+      password: _passwordController.text.trim(),
+    );
 
-      final res = await repo.login(request);
+    final res = await repo.login(request);
 
-      state = AsyncData(res);
+    print("✅ Login Response in Controller:");
+    print("✅ Success: ${res.success}");
+    print("✅ Message: ${res.message}");
+    print("✅ Error: ${res.error}");
+    print("✅ Full Name: ${res.data!.fullName}");
 
-      if (!context.mounted) return;
-
+    // Pehle check karo ke kya success hai
+    if (!res.success) {
+      // Agar success false hai, to error message show karo
+      String errorMsg = res.error ?? res.message ?? "Login failed";
+      
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("Welcome ${res.data.fullName}!"),
-          backgroundColor: Colors.green,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(
-          builder: (_) => const BottomNavBarScreen(initialIndex: 0),
-        ),
-        (route) => false,
-      );
-    } catch (e, st) {
-      state = AsyncError(e, st);
-
-      if (!context.mounted) return;
-
-      final errorMessage = e.toString().replaceAll("Exception: ", "");
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(errorMessage),
+          content: Text(errorMsg),
           backgroundColor: Colors.red,
-          behavior: SnackBarBehavior.floating,
         ),
       );
+      state = AsyncData(res);
+      return;
     }
+
+    // Success case
+    state = AsyncData(res);
+
+    if (!context.mounted) return;
+
+    // Check karo ke fullName empty to nahi hai
+    final welcomeName = res.data!.fullName.isEmpty 
+        ? "User" 
+        : res.data!.fullName;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text("Welcome $welcomeName!"),
+        backgroundColor: Colors.green,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const BottomNavBarScreen(initialIndex: 0),
+      ),
+      (route) => false,
+    );
+  } catch (e, st) {
+    print("❌ Controller Catch Error: $e");
+    print("❌ Controller Stack Trace: $st");
+    
+    state = AsyncError(e, st);
+
+    if (!context.mounted) return;
+
+    // Original error message show karo
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(e.toString()),
+        backgroundColor: Colors.red,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
+}
+  // Future<void> login(BuildContext context) async {
+  //   if (!formKey.currentState!.validate()) return;
+
+  //   state = const AsyncLoading();
+
+  //   try {
+  //     final repo = ref.read(loginRepositoryProvider);
+
+  //     final request = LoginRequest(
+  //       email: _emailController.text.trim(),
+  //       password: _passwordController.text.trim(),
+  //     );
+
+  //     final res = await repo.login(request);
+
+  //     state = AsyncData(res);
+
+  //     if (!context.mounted) return;
+
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(
+  //         content: Text("Welcome ${res.data!.fullName}!"),
+  //         backgroundColor: Colors.green,
+  //         behavior: SnackBarBehavior.floating,
+  //       ),
+  //     );
+
+  //     Navigator.pushAndRemoveUntil(
+  //       context,
+  //       MaterialPageRoute(
+  //         builder: (_) => const BottomNavBarScreen(initialIndex: 0),
+  //       ),
+  //       (route) => false,
+  //     );
+  //   } catch (e, st) {
+  //     state = AsyncError(e, st);
+
+  //     if (!context.mounted) return;
+
+  //     final errorMessage = e.toString().replaceAll("Exception: ", "");
+
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(
+  //         content: Text(errorMessage),
+  //         backgroundColor: Colors.red,
+  //         behavior: SnackBarBehavior.floating,
+  //       ),
+  //     );
+  //   }
+  // }
+
+
 }

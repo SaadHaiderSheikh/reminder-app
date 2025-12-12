@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_app/custom_widgets/custom_summary_container.dart';
-import 'package:flutter_app/custom_widgets/custom_categories.dart';
+import 'package:flutter_app/custom_widgets/filters/custom_summary_container.dart';
+import 'package:flutter_app/custom_widgets/category_enums/custom_categories.dart';
 import 'package:flutter_app/view/follow_up/recent_activities.dart';
 import 'package:flutter_app/utlis/app_spacing.dart';
 import 'package:flutter_app/utlis/app_ui.dart';

@@ -28,7 +28,7 @@ class _LeadStatusScreenState extends ConsumerState<LeadStatusScreen> {
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(166),
           child: CustomAppBar(
-            title: "Lead Status",
+            title: "Dead",
             center: true,
             showBackButton: true,
             showFilterIcon: true,
