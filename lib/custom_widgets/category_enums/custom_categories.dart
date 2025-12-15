@@ -123,7 +123,7 @@ class CustomCategories extends ConsumerWidget {
     // ✅ Load userId first (one time)
     ref.watch(loadUserIdProvider);
     
-    // ✅ Get userId from provider
+    // Get userId from provider
     final int userId = ref.watch(userIdProvider);
     
     final remindersAsync = ref.watch(categoryEnumControllerProvider);
