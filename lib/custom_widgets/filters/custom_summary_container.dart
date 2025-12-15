@@ -7,12 +7,14 @@ class CustomSummaryContainer extends ConsumerStatefulWidget {
   final String title;
   final String summary;
   final List<ImageProvider>? avatars;
+  final int userId;
 
   const CustomSummaryContainer({
     Key? key,
     this.title = 'Summary',
     this.summary = 'Analytical Summary Track your Leads and interaction',
     this.avatars,
+    required this.userId,
   }) : super(key: key);
 
   @override
@@ -25,13 +27,13 @@ class _CustomSummaryContainerState
   @override
   void initState() {
     super.initState();
-    // Ensure data is loaded when widget initializes
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final state = ref.read(leadStatsControllerProvider);
       if (state.value == null) {
+        // ✅ Pass userId with empty request
         ref
             .read(leadStatsControllerProvider.notifier)
-            .loadStats(LeadStatsFilterRequest());
+            .loadStats(LeadStatsFilterRequest(userId: widget.userId));
       }
     });
   }
@@ -98,6 +100,7 @@ class _CustomSummaryContainerState
                                         ),
                                         fromDate: fromDate,
                                         toDate: toDate,
+                                        userId: widget.userId,
                                       ),
                                     );
                               },
@@ -162,7 +165,7 @@ class _CustomSummaryContainerState
                 children: [
                   _StatColumn(
                     label: 'Total Leads',
-                    value: safeStats!.totalLeads.toString(),
+                    value: safeStats.totalLeads.toString(),
                   ),
                   _StatColumn(
                     label: 'Follow Ups',
@@ -223,9 +226,10 @@ class _CustomSummaryContainerState
             const SizedBox(height: 8),
             ElevatedButton(
               onPressed: () {
+                // ✅ Pass userId on retry
                 ref
                     .read(leadStatsControllerProvider.notifier)
-                    .loadStats(LeadStatsFilterRequest());
+                    .loadStats(LeadStatsFilterRequest(userId: widget.userId));
               },
               child: Text('Retry'),
             ),

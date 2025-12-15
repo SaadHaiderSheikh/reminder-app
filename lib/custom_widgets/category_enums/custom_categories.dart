@@ -1,20 +1,137 @@
 import 'package:flutter_app/custom_widgets/category_enums/category_enum_controller.dart';
+import 'package:flutter_app/network/user_provider';
 
 import '../../export.dart';
+
+// class CustomCategories extends ConsumerWidget {
+//   const CustomCategories({super.key});
+
+//   @override
+//   Widget build(BuildContext context, WidgetRef ref) {
+//     // Correct provider
+//     final remindersAsync = ref.watch(categoryEnumControllerProvider);
+
+//     return remindersAsync.when(
+//       data: (reminders) {
+//         int countByEnum(int? enumValue) {
+//           if (enumValue == null) return reminders.length; // all leads
+
+//           return reminders.where((r) => r.leadEnumID == enumValue).length;
+//         }
+
+//         const itemColor = Color(0xFFDBEDFD);
+
+//         final categoryItems = [
+//           {
+//             'icon': 'assets/icons/lead1.png',
+//             'title': 'Lead',
+//             'enum': null,
+//             'count': countByEnum(null),
+//           },
+//           {
+//             'icon': 'assets/icons/follow1.png',
+//             'title': 'Follow Up',
+//             'enum': 4,
+//             'count': countByEnum(4),
+//           },
+//           {
+//             'icon': 'assets/icons/closed1.png',
+//             'title': 'Closed',
+//             'enum': 5,
+//             'count': countByEnum(5),
+//           },
+//           {
+//             'icon': 'assets/icons/analysis1.png',
+//             'title': 'Dead',
+//             'enum': 6,
+//             'count': countByEnum(6),
+//           },
+//         ];
+
+//         return Container(
+//           width: double.infinity,
+//           height: 140,
+//           child: GridView.count(
+//             crossAxisCount: 2,
+//             mainAxisSpacing: 12,
+//             crossAxisSpacing: 15,
+//             childAspectRatio: 165 / 59,
+//             physics: const NeverScrollableScrollPhysics(),
+//             children: categoryItems.map((item) {
+//               return _CategoryItem(
+//                 iconPath: item['icon'] as String,
+//                 title: item['title'] as String,
+//                 subtitle: "${item['count']} reminders",
+//                 backgroundColor: itemColor,
+//                 onTap: () {
+//                   final enumValue = item['enum'] as int?;
+
+//                   // FIXED: CORRECT CONTROLLER
+//                   ref
+//                       .read(categoryEnumControllerProvider.notifier)
+//                       .loadReminders(enumValue);
+
+//                   switch (item['title']) {
+//                     case 'Lead':
+//                       Navigator.push(
+//                         context,
+//                         MaterialPageRoute(builder: (_) => const LeadScreen()),
+//                       );
+//                       break;
+//                     case 'Follow Up':
+//                       Navigator.push(
+//                         context,
+//                         MaterialPageRoute(
+//                           builder: (_) => const FollowUpScreen(),
+//                         ),
+//                       );
+//                       break;
+//                     case 'Closed':
+//                       Navigator.push(
+//                         context,
+//                         MaterialPageRoute(builder: (_) => const ClosedScreen()),
+//                       );
+//                       break;
+//                     case 'Dead':
+//                       Navigator.push(
+//                         context,
+//                         MaterialPageRoute(
+//                           builder: (_) => const LeadStatusScreen(),
+//                         ),
+//                       );
+//                       break;
+//                   }
+//                 },
+//               );
+//             }).toList(),
+//           ),
+//         );
+//       },
+//       loading: () => const Center(child: CircularProgressIndicator()),
+//       error: (error, stack) => Center(child: Text('Error: $error')),
+//     );
+//   }
+// }
+
+
 
 class CustomCategories extends ConsumerWidget {
   const CustomCategories({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Correct provider
+    // ✅ Load userId first (one time)
+    ref.watch(loadUserIdProvider);
+    
+    // ✅ Get userId from provider
+    final int userId = ref.watch(userIdProvider);
+    
     final remindersAsync = ref.watch(categoryEnumControllerProvider);
 
     return remindersAsync.when(
       data: (reminders) {
         int countByEnum(int? enumValue) {
-          if (enumValue == null) return reminders.length; // all leads
-
+          if (enumValue == null) return reminders.length;
           return reminders.where((r) => r.leadEnumID == enumValue).length;
         }
 
@@ -65,37 +182,41 @@ class CustomCategories extends ConsumerWidget {
                 onTap: () {
                   final enumValue = item['enum'] as int?;
 
-                  // FIXED: CORRECT CONTROLLER
+                  // ✅ Dynamic userId
                   ref
                       .read(categoryEnumControllerProvider.notifier)
-                      .loadReminders(enumValue);
+                      .loadReminders(enumValue, userId, forceRefresh: true);
 
                   switch (item['title']) {
                     case 'Lead':
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (_) => const LeadScreen()),
+                        MaterialPageRoute(
+                          builder: (_) => LeadScreen(),
+                        ),
                       );
                       break;
                     case 'Follow Up':
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const FollowUpScreen(),
+                          builder: (_) => FollowUpScreen(),
                         ),
                       );
                       break;
                     case 'Closed':
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (_) => const ClosedScreen()),
+                        MaterialPageRoute(
+                          builder: (_) => ClosedScreen(userId: userId),
+                        ),
                       );
                       break;
                     case 'Dead':
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const LeadStatusScreen(),
+                          builder: (_) => LeadStatusScreen(userId: userId),
                         ),
                       );
                       break;
@@ -111,7 +232,6 @@ class CustomCategories extends ConsumerWidget {
     );
   }
 }
-
 class _CategoryItem extends StatelessWidget {
   final String iconPath;
   final String title;

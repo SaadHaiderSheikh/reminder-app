@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_app/custom_widgets/filters/custom_summary_container.dart';
 import 'package:flutter_app/custom_widgets/category_enums/custom_categories.dart';
+import 'package:flutter_app/network/user_provider';
 import 'package:flutter_app/view/follow_up/recent_activities.dart';
 import 'package:flutter_app/utlis/app_spacing.dart';
 import 'package:flutter_app/utlis/app_ui.dart';
@@ -15,6 +16,7 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final userId = ref.watch(userIdProvider);
     // final remindersAsync = ref.watch(reminderControllerProvider);
     // final activityController = ref.read(
     //   recentActivityControllerProvider.notifier,
@@ -39,7 +41,7 @@ class HomeScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const CustomSummaryContainer(),
+                  CustomSummaryContainer(userId: userId),
                   gapH16,
                   Text(
                     "Categories",

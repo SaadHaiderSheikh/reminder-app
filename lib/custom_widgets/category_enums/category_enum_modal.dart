@@ -25,6 +25,7 @@ class LeadReminderResponse {
 
 class LeadReminderModel {
   final int leadReminderId;
+  final int userid;
   final String individualName;
   final String designation;
   final String company;
@@ -39,6 +40,8 @@ class LeadReminderModel {
 
   LeadReminderModel({
     required this.leadReminderId,
+    required this.userid,
+
     required this.individualName,
     required this.designation,
     required this.company,
@@ -55,6 +58,7 @@ class LeadReminderModel {
   factory LeadReminderModel.fromJson(Map<String, dynamic> json) {
     return LeadReminderModel(
       leadReminderId: json['leadReminderId'],
+      userid: json['userId'],
       individualName: json['individualName'],
       designation: json['designation'],
       company: json['company'],
