@@ -1,9 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_app/custom_widgets/category_enums/category_enum_modal.dart';
+import 'package:flutter_app/network/user_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../network/api_urls.dart';
 
 part 'category_enum_repo.g.dart';
+
+
 
 @Riverpod(keepAlive: true)
 LeadReminderRepository leadReminderRepository(LeadReminderRepositoryRef ref) {
@@ -13,27 +16,35 @@ LeadReminderRepository leadReminderRepository(LeadReminderRepositoryRef ref) {
 class LeadReminderRepository {
   final Dio _dio = Dio(BaseOptions(baseUrl: ApiUrls.BaseUrl));
 
-  // Cache for API responses
-  final Map<int?, List<LeadReminderModel>> _cache = {};
+  // Cache for API responses - ab userId ke saath cache karenge
+  final Map<String, List<LeadReminderModel>> _cache = {};
 
   Future<List<LeadReminderModel>> getLeadReminders(
     int? leadEnum,
-    int userid,
+    int? userid, // Nullable bana do taki agar na mile to storage se le
   ) async {
     try {
       print("📤 Lead Enum Sent: $leadEnum");
+      print("📤 User ID parameter received: $userid");
 
+      // ✅ **Pehle final user ID nikal lo**
+      final finalUserId = userid ?? await LocalStorage.getUserId();
+      print("📤 Final User ID for API call: $finalUserId");
+
+      // ✅ **Cache key mein dono (enum + userId) include karo**
+      final cacheKey = '${leadEnum}_$finalUserId';
+      
       // Check cache first
-      if (_cache.containsKey(leadEnum) && _cache[leadEnum]!.isNotEmpty) {
-        print("📦 Returning cached data for enum $leadEnum");
-        return _cache[leadEnum]!;
+      if (_cache.containsKey(cacheKey) && _cache[cacheKey]!.isNotEmpty) {
+        print("📦 Returning cached data for enum $leadEnum, user $finalUserId");
+        return _cache[cacheKey]!;
       }
 
       final response = await _dio.get(
         ApiUrls.leadEnums,
         queryParameters: {
           if (leadEnum != null) "leadsEnum": leadEnum,
-          "userId": userid,
+          "userId": finalUserId, // ✅ Correct userId use karo
         },
       );
 
@@ -41,17 +52,24 @@ class LeadReminderRepository {
 
       final result = LeadReminderResponse.fromJson(response.data);
 
-      // Store in cache
-      _cache[leadEnum] = result.data;
+      // Store in cache with combined key
+      _cache[cacheKey] = result.data;
 
       return result.data;
     } catch (e) {
       print("❌ Lead Fetch Error: $e");
 
-      // Agar cache me data hai to woh return karo
-      if (_cache.containsKey(leadEnum)) {
-        print("🔄 Returning cached data on error");
-        return _cache[leadEnum]!;
+      // ✅ **Error case mein bhi user ID nikal lo**
+      try {
+        final finalUserId = userid ?? await LocalStorage.getUserId();
+        final cacheKey = '${leadEnum}_$finalUserId';
+        
+        if (_cache.containsKey(cacheKey)) {
+          print("🔄 Returning cached data on error");
+          return _cache[cacheKey]!;
+        }
+      } catch (_) {
+        // Ignore error in error case
       }
 
       throw "Unable to fetch lead reminders";
@@ -62,8 +80,16 @@ class LeadReminderRepository {
   void clearCache() {
     _cache.clear();
   }
+  
+  // Clear cache for specific user
+  void clearCacheForUser(int userId) {
+    final keysToRemove = _cache.keys.where((key) => key.endsWith('_$userId')).toList();
+    for (final key in keysToRemove) {
+      _cache.remove(key);
+    }
+    print("🗑️ Cleared cache for user $userId");
+  }
 }
-
 // @Riverpod(keepAlive: true)
 // LeadReminderRepository leadReminderRepository(LeadReminderRepositoryRef ref) {
 //   return LeadReminderRepository();

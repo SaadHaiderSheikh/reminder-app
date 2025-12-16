@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_app/custom_widgets/filters/filters_modal.dart';
+import 'package:flutter_app/network/user_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../network/api_urls.dart';
 
 part 'filters_repo.g.dart';
-
 
 @Riverpod(keepAlive: true)
 LeadStatsRepository leadStatsRepository(LeadStatsRepositoryRef ref) {
@@ -16,12 +16,27 @@ class LeadStatsRepository {
 
   Future<LeadStatsResponse> getLeadStats(LeadStatsFilterRequest request) async {
     try {
+      // ✅ **First, verify we have the correct user ID**
+      final storageUserId = await LocalStorage.getUserId();
+      print("📦 User ID from LocalStorage in repo: $storageUserId");
+
+      // ✅ **Create final request with correct user ID**
+      // If request has userId, use it, otherwise use from storage
+      final finalRequest = LeadStatsFilterRequest(
+        userId: request.userId ?? storageUserId,
+        industryName: request.industryName,
+        businessName: request.businessName,
+        leadStatus: request.leadStatus,
+        fromDate: request.fromDate,
+        toDate: request.toDate,
+      );
+
       print("📤 Lead Stats Request URL: ${ApiUrls.filter}");
-      print("📤 Lead Stats Request Params: ${request.toJson()}");
+      print("📤 Final Request Params: ${finalRequest.toJson()}");
 
       final response = await _dio.get(
         ApiUrls.filter,
-        queryParameters: request.toJson(),
+        queryParameters: finalRequest.toJson(),
       );
 
       print("📥 Lead Stats Response Status: ${response.statusCode}");

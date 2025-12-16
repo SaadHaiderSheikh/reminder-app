@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_app/custom_widgets/filters/custom_summary_container.dart';
 import 'package:flutter_app/custom_widgets/category_enums/custom_categories.dart';
-import 'package:flutter_app/network/user_provider';
+import 'package:flutter_app/network/user_provider.dart';
 import 'package:flutter_app/view/follow_up/recent_activities.dart';
 import 'package:flutter_app/utlis/app_spacing.dart';
 import 'package:flutter_app/utlis/app_ui.dart';
@@ -16,70 +16,61 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final userId = ref.watch(userIdProvider);
-    // final remindersAsync = ref.watch(reminderControllerProvider);
-    // final activityController = ref.read(
-    //   recentActivityControllerProvider.notifier,
-    // );
+    final userIdAsync = ref.watch(userIdProvider);
 
-    // Load activities when reminders are available
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   if (remindersAsync.value != null) {
-    //     activityController.loadFromReminders(remindersAsync.value!);
-    //   }
-    // });
-
-    return GestureDetector(
-      onTap: () => FocusScope.of(context).unfocus(),
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: const CustomAppBar(title: "Welcome Muhammad"),
-        body: Padding(
-          padding: const EdgeInsets.all(screenPadding),
-          child: SafeArea(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomSummaryContainer(userId: userId),
-                  gapH16,
-                  Text(
-                    "Categories",
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.montserrat(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 18,
-                      height: 27 / 18,
-                      color: Color(0XFF262C3D),
-                    ),
+    return userIdAsync.when(
+      data: (userId) {
+        // ✅ **Yahan userId is int**
+        return GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          child: Scaffold(
+            backgroundColor: Colors.white,
+            appBar: CustomAppBar(title: "Welcome Muhammad"),
+            body: Padding(
+              padding: const EdgeInsets.all(screenPadding),
+              child: SafeArea(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomSummaryContainer(userId: userId), // ✅ Works
+                      gapH16,
+                      Text(
+                        "Categories",
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.montserrat(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 18,
+                          height: 27 / 18,
+                          color: Color(0XFF262C3D),
+                        ),
+                      ),
+                      gapH16,
+                      CustomCategories(), // ✅ Pass userId
+                      gapH16,
+                      Text(
+                        'Recent Activities',
+                        textAlign: TextAlign.left,
+                        style: GoogleFonts.montserrat(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 20,
+                          height: 27 / 20,
+                          color: Colors.black,
+                        ),
+                      ),
+                      gapH16,
+                      RecentActivities(),
+                    ],
                   ),
-                  gapH16,
-                  const CustomCategories(),
-                  gapH16,
-                  Text(
-                    'Recent Activities',
-                    textAlign: TextAlign.left,
-                    style: GoogleFonts.montserrat(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 20,
-                      height: 27 / 20,
-                      color: Colors.black,
-                    ),
-                  ),
-                  gapH16,
-
-                  // Recent Activities
-                  Consumer(
-                    builder: (context, ref, child) {
-                      return RecentActivities();
-                    },
-                  ),
-                ],
+                ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
+      loading: () => Scaffold(body: Center(child: CircularProgressIndicator())),
+      error: (error, stack) =>
+          Scaffold(body: Center(child: Text('Error: $error'))),
     );
   }
 }

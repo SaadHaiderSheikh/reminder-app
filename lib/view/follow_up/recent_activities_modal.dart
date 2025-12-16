@@ -25,6 +25,8 @@ class RecentActivityResponse {
 
 class RecentActivityModel {
   final int leadReminderId;
+  final int userid;
+
   final String individualName;
   final String designation;
   final String company;
@@ -39,6 +41,8 @@ class RecentActivityModel {
 
   RecentActivityModel({
     required this.leadReminderId,
+    required this.userid,
+
     required this.individualName,
     required this.designation,
     required this.company,
@@ -54,7 +58,9 @@ class RecentActivityModel {
 
   factory RecentActivityModel.fromJson(Map<String, dynamic> json) {
     return RecentActivityModel(
-      leadReminderId: json["leadReminderId"],
+      leadReminderId: json["leadReminderId"] ?? 0,
+      userid: json["UserId"] ?? json["userid"] ?? json["userId"] ?? 0,
+
       individualName: json["individualName"] ?? "",
       designation: json["designation"] ?? "",
       company: json["company"] ?? "",
