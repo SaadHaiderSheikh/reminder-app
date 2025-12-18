@@ -32,7 +32,7 @@ class ApiUrls {
   // Get All Lead
   static const String getAllLead = "/api/LeadReminder/get-lead-by-id";
   // Update lead
-  static const String updateLead = "/api/LeadReminder/get-lead-by-id";
+  static const String updateLead = "/api/LeadReminder/update-lead-by-id";
   //Delet Lead
   static const String deletLead = "/api/LeadReminder/delete-lead-by-id";
 }

@@ -7,7 +7,7 @@ part of 'category_enum_controller.dart';
 // **************************************************************************
 
 String _$categoryEnumControllerHash() =>
-    r'2a19ca4b0345767ce23ae9251179da49904f3082';
+    r'a8a476586942c3fc94d89c40be118c2d08ccd9ab';
 
 /// See also [CategoryEnumController].
 @ProviderFor(CategoryEnumController)

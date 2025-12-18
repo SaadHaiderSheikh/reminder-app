@@ -96,9 +96,9 @@ class _ClosedScreenState extends ConsumerState<ClosedScreen> {
               return ReminderListWidget(
                 selectedCategoryFilter: '',
                 searchQuery: searchQuery,
-                enumRemindersOverride:
-                    filteredReminders, // ✅ Enum data pass karo
-                showStatus: true,
+               //// enumRemindersOverride:
+                  //  filteredReminders, // ✅ Enum data pass karo
+               // showStatus: true,
               );
             },
             loading: () => const Center(child: CircularProgressIndicator()),
