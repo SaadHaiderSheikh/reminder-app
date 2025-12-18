@@ -7,7 +7,7 @@ part of 'recent_activities_controller.dart';
 // **************************************************************************
 
 String _$recentActivityControllerHash() =>
-    r'da590aa9c7754498258fbda52890699270a2045d';
+    r'4a9fa3d730551fbaca634dab8cb7e6c8ff6e65d1';
 
 /// See also [RecentActivityController].
 @ProviderFor(RecentActivityController)

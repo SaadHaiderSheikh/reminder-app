@@ -7,7 +7,7 @@ part of 'filters_controller.dart';
 // **************************************************************************
 
 String _$leadStatsControllerHash() =>
-    r'fc0147cc52fd98ddd9cf4217f79503fe68e482a0';
+    r'dda7110cac84f8a79256c5eb8f3623e7d80e10cf';
 
 /// See also [LeadStatsController].
 @ProviderFor(LeadStatsController)
