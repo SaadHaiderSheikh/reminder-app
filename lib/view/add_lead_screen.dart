@@ -1,104 +1,150 @@
-// import 'package:flutter/material.dart';
-// import 'package:flutter_app/provider/reminder_provider.dart';
-// import 'package:flutter_app/widgets/reminder_form_screen.dart';
-// import 'package:flutter_app/widgets/utlis/app_spacing.dart';
-// import 'package:flutter_app/widgets/utlis/custom_appbar.dart';
-// import 'package:google_fonts/google_fonts.dart';
-// import 'package:provider/provider.dart';
-// import '../widgets/reminder_list.dart';
-//
-// class AddLeadScreen extends StatefulWidget {
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
+import '../view/add Lead/lead_controller.dart';
+import '../view/add Lead/model/create_lead.dart';
+import '../custom_widgets/reminder_form_screen.dart';
+import '../custom_widgets/reminder_list.dart';
+import '../network/user_provider.dart';
+import '../utlis/custom_appbar.dart';
+
+
+// class AddLeadScreen extends ConsumerStatefulWidget {
 //   const AddLeadScreen({super.key});
 //
 //   @override
-//   State<AddLeadScreen> createState() => _AddLeadScreenState();
+//   ConsumerState<AddLeadScreen> createState() => _AddLeadScreenState();
 // }
 //
-// class _AddLeadScreenState extends State<AddLeadScreen> {
+// class _AddLeadScreenState extends ConsumerState<AddLeadScreen> {
 //   String searchQuery = '';
-//   final timeFormat = "MMM dd, yyyy – hh:mm a";
+//   String selectedCategoryFilter = '';
+//
+//   @override
+//   void initState() {
+//     super.initState();
+//     // Fetch all leads when screen opens
+//     WidgetsBinding.instance.addPostFrameCallback((_) {
+//       ref.read(leadControllerProvider.notifier).fetchLeads();
+//     });
+//   }
 //
 //   @override
 //   Widget build(BuildContext context) {
-//     return GestureDetector(
-//       onTap: () => FocusScope.of(context).unfocus(),
-//       child: Scaffold(
-//         backgroundColor: Colors.white,
-//         appBar: CustomAppBar(
-//           title: "Leads Details",
-//          // showBackButton: true,
-//           showFilterIcon: true,
-//           onSearchChanged: (val) => setState(() => searchQuery = val),
+//     final leadState = ref.watch(leadControllerProvider);
+//     final loggedInUserIdAsync = ref.watch(userIdProvider);
 //
-//         ),
-//         body: Column(
-//           children: [
-//             // 🗂 Reminder List (show all categories, filtered by search)
-//             Expanded(
-//               child: Consumer<ReminderProvider>(
-//                 builder: (context, provider, _) {
-//                   // Show all reminders matching searchQuery
-//                   final filteredReminders = provider.reminders
-//                       .where((r) =>
-//                   r.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
-//                       r.company.toLowerCase().contains(searchQuery.toLowerCase()) ||
-//                       r.email.toLowerCase().contains(searchQuery.toLowerCase()) ||
-//                       r.notes.toLowerCase().contains(searchQuery.toLowerCase()))
-//                       .toList();
+//     List<CreadLead> filteredLeads = [];
 //
-//                   return ReminderListWidget(
-//                     selectedCategoryFilter: '', // empty string to show all
+//     // Deduplicate + filter leads
+//     leadState.when(
+//       data: (leads) {
+//         final uniqueMap = <int?, CreadLead>{};
+//         for (var lead in leads) {
+//           final id = lead.data?.leadReminderId;
+//           if (id != null) uniqueMap[id] = lead;
+//         }
+//         final uniqueLeads = uniqueMap.values.toList();
+//
+//         filteredLeads = uniqueLeads.where((lead) {
+//           final data = lead.data!;
+//           final matchesSearch = data.individualName!.toLowerCase().contains(searchQuery.toLowerCase()) ||
+//               (data.company?.toLowerCase().contains(searchQuery.toLowerCase()) ?? false) ||
+//               (data.email?.toLowerCase().contains(searchQuery.toLowerCase()) ?? false);
+//
+//           final matchesCategory = selectedCategoryFilter.isEmpty
+//               ? true
+//               : (data.industryType?.toLowerCase().contains(selectedCategoryFilter.toLowerCase()) ?? false);
+//
+//           return matchesSearch && matchesCategory;
+//         }).toList();
+//       },
+//       loading: () => filteredLeads = [],
+//       error: (e, st) => filteredLeads = [],
+//     );
+//
+//     return loggedInUserIdAsync.when(
+//       data: (loggedInUserId) {
+//         return Scaffold(
+//           backgroundColor: Colors.white,
+//           appBar: CustomAppBar(
+//             title: "Leads",
+//             showFilterIcon: true,
+//             center: true,
+//             onSearchChanged: (val) => setState(() => searchQuery = val),
+//           ),
+//           body: leadState.when(
+//             loading: () => const Center(child: CircularProgressIndicator()),
+//             data: (_) => Column(
+//               children: [
+//                 Expanded(
+//                   child: ReminderListWidget(
 //                     searchQuery: searchQuery,
-//                    // timeFormat: timeFormat,
-//                     remindersOverride: filteredReminders, // pass filtered list
-//                   );
-//                 },
-//               ),
-//             ),
-//
-//             // ➕ Add Button
-//             Padding(
-//               padding: const EdgeInsets.all(16.0),
-//               child: SizedBox(
-//                 width: double.infinity,
-//                 child: ElevatedButton(
-//                   onPressed: () => showReminderFormDialog(context, onSave: (_) {}),
-//                   style: ElevatedButton.styleFrom(
-//                     backgroundColor: Colors.blueAccent,
-//                     padding: const EdgeInsets.symmetric(vertical: 14),
-//                     shape: RoundedRectangleBorder(
-//                       borderRadius: BorderRadius.circular(10),
-//                     ),
+//                     selectedCategoryFilter: selectedCategoryFilter,
+//                     remindersOverride: filteredLeads,
 //                   ),
-//                   child: Text(
-//                     "Add Lead",
-//                     style: GoogleFonts.poppins(
-//                       color: Colors.white,
-//                       fontWeight: FontWeight.w600,
-//                       fontSize: 16,
+//                 ),
+//                 Padding(
+//                   padding: const EdgeInsets.all(16.0),
+//                   child: SizedBox(
+//                     width: double.infinity,
+//                     height: 50,
+//                     child: ElevatedButton(
+//                       onPressed: () {
+//                         Navigator.push(
+//                           context,
+//                           MaterialPageRoute(
+//                             builder: (_) => ReminderFormScreen(
+//                               existingLead: null,
+//                               onSave: (Data? formData) async {
+//                                 if (formData == null) return;
+//
+//                                 final controller = ref.read(leadControllerProvider.notifier);
+//
+//                                 // ADD NEW LEAD
+//                                 await controller.addLead(CreadLead(data: formData));
+//
+//                                 // FETCH AGAIN to remove duplicates & update list
+//                                 await controller.fetchLeads();
+//
+//                                 if (mounted) {
+//                                   ScaffoldMessenger.of(context).showSnackBar(
+//                                     const SnackBar(content: Text("Lead added successfully!")),
+//                                   );
+//                                 }
+//                               },
+//                             ),
+//                           ),
+//                         );
+//                       },
+//                       style: ElevatedButton.styleFrom(
+//                         backgroundColor: Colors.blueAccent,
+//                         padding: const EdgeInsets.symmetric(vertical: 14),
+//                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+//                       ),
+//                       child: const Text(
+//                         "Add Lead",
+//                         style: TextStyle(
+//                           color: Colors.white,
+//                           fontWeight: FontWeight.w600,
+//                           fontSize: 16,
+//                         ),
+//                       ),
 //                     ),
 //                   ),
 //                 ),
-//               ),
+//                 const SizedBox(height: 16),
+//               ],
 //             ),
-//             gapH16,
-//           ],
-//         ),
-//       ),
+//             error: (e, st) => Center(child: Text('Failed to load leads: $e')),
+//           ),
+//         );
+//       },
+//       loading: () => const Center(child: CircularProgressIndicator()),
+//       error: (e, st) => Center(child: Text("Failed to get user ID: $e")),
 //     );
 //   }
 // }
-
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter_app/provider/reminder_provider.dart';
-import 'package:flutter_app/custom_widgets/reminder_form_screen.dart';
-import '../custom_widgets/reminder_list.dart';
-import '../utlis/app_spacing.dart';
-import '../utlis/custom_appbar.dart';
-import '../model/reminder_model.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 class AddLeadScreen extends ConsumerStatefulWidget {
   const AddLeadScreen({super.key});
 
@@ -108,101 +154,113 @@ class AddLeadScreen extends ConsumerStatefulWidget {
 
 class _AddLeadScreenState extends ConsumerState<AddLeadScreen> {
   String searchQuery = '';
+  String selectedCategoryFilter = '';
 
   @override
   Widget build(BuildContext context) {
-    final remindersAsync = ref.watch(reminderControllerProvider);
+    final leadState = ref.watch(leadControllerProvider);
+    final loggedInUserIdAsync = ref.watch(userIdProvider);
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: CustomAppBar(
-        title: "Leads",
-        showFilterIcon: true,
-        center: true,
-        onSearchChanged: (val) => setState(() => searchQuery = val),
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            child: remindersAsync.when(
-              data: (reminders) {
-                final filtered = reminders
-                    .where((r) =>
-                        r.category == "Lead" &&
-                        (r.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
-                            r.company.toLowerCase().contains(searchQuery.toLowerCase())))
-                    .toList();
-
-                return ReminderListWidget(
-                  selectedCategoryFilter: "Lead",
-                  searchQuery: searchQuery,
-                  remindersOverride: filtered,
-                  showStatus: false,
-                );
-              },
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (error, stack) => Center(child: Text('Error: $error')),
-            ),
+    return loggedInUserIdAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (e, _) => Center(child: Text("Failed to get user ID: $e")),
+      data: (_) {
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: CustomAppBar(
+            title: "Leads",
+            showFilterIcon: true,
+            center: true,
+            onSearchChanged: (val) => setState(() => searchQuery = val),
           ),
+          body: leadState.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: Text('Failed to load leads: $e')),
+            data: (leads) {
+              final filteredLeads = leads.where((lead) {
+                final data = lead.data!;
+                final q = searchQuery.toLowerCase();
 
-          // Add Button
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => ReminderFormScreen(
-                        onSave: (newLead) {
-                          final id = DateTime.now().millisecondsSinceEpoch;
+                final matchesSearch =
+                    data.individualName?.toLowerCase().contains(q) == true ||
+                        data.company?.toLowerCase().contains(q) == true ||
+                        data.email?.toLowerCase().contains(q) == true;
 
-                          final reminder = Reminder(
-                            id: id,
-                            name: newLead.name,
-                            designation: newLead.designation,
-                            company: newLead.company,
-                            phone: newLead.phone,
-                            email: newLead.email,
-                            location: newLead.location,
-                            notes: newLead.notes,
-                            date: newLead.date,
-                            time: newLead.time,
-                            category: "Lead",
-                            industry: newLead.industry,
-                            leadType: newLead.leadType,
-                            business: newLead.business,
+                final matchesCategory = selectedCategoryFilter.isEmpty
+                    ? true
+                    : data.industryType
+                    ?.toLowerCase()
+                    .contains(selectedCategoryFilter.toLowerCase()) ==
+                    true;
+
+                return matchesSearch && matchesCategory;
+              }).toList();
+
+              return Column(
+                children: [
+                  Expanded(
+                    child: ReminderListWidget(
+                      searchQuery: searchQuery,
+                      selectedCategoryFilter: selectedCategoryFilter,
+                      remindersOverride: filteredLeads,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => ReminderFormScreen(
+                                existingLead: null,
+                                onSave: (Data? formData) async {
+                                  if (formData == null) return;
+
+                                  await ref
+                                      .read(leadControllerProvider.notifier)
+                                      .addLead(CreadLead(data: formData));
+
+                                  if (mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content:
+                                        Text("Lead added successfully!"),
+                                      ),
+                                    );
+                                  }
+                                },
+                              ),
+                            ),
                           );
-
-                          ref.read(reminderControllerProvider.notifier).addReminder(reminder);
                         },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blueAccent,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: const Text(
+                          "Add Lead",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16,
+                          ),
+                        ),
                       ),
                     ),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blueAccent,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
                   ),
-                ),
-                child: Text(
-                  "Add Leads",
-                  style: GoogleFonts.poppins(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
-                  ),
-                ),
-              ),
-            ),
+                  const SizedBox(height: 16),
+                ],
+              );
+            },
           ),
-          gapH16,
-        ],
-      ),
+        );
+      },
     );
   }
 }

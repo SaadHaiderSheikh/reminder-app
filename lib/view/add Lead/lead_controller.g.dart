@@ -6,22 +6,24 @@ part of 'lead_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$leadCrudControllerHash() =>
-    r'5263998dce87d41f89af16dd73f415462a4c2082';
+String _$leadControllerHash() => r'9fa4d15fb78e1802706f49708c3d432357bc794b';
 
-/// See also [LeadCrudController].
-@ProviderFor(LeadCrudController)
-final leadCrudControllerProvider =
-    AutoDisposeAsyncNotifierProvider<LeadCrudController, LeadData?>.internal(
-      LeadCrudController.new,
-      name: r'leadCrudControllerProvider',
+/// See also [LeadController].
+@ProviderFor(LeadController)
+final leadControllerProvider =
+    AutoDisposeNotifierProvider<
+      LeadController,
+      AsyncValue<List<CreadLead>>
+    >.internal(
+      LeadController.new,
+      name: r'leadControllerProvider',
       debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
           ? null
-          : _$leadCrudControllerHash,
+          : _$leadControllerHash,
       dependencies: null,
       allTransitiveDependencies: null,
     );
 
-typedef _$LeadCrudController = AutoDisposeAsyncNotifier<LeadData?>;
+typedef _$LeadController = AutoDisposeNotifier<AsyncValue<List<CreadLead>>>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

@@ -10,7 +10,7 @@ class RecentActivityResponse {
     required this.data,
     this.error,
   });
-
+//
   factory RecentActivityResponse.fromJson(Map<String, dynamic> json) {
     return RecentActivityResponse(
       success: json['success'] ?? false,

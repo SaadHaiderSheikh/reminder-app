@@ -1,4 +1,32 @@
+
 class CreadLead {
+  bool? success;
+  Null? message;
+  Data? data; // individualName is here
+  Null? error;
+
+  CreadLead({this.success, this.message, this.data, this.error});
+
+  CreadLead.fromJson(Map<String, dynamic> json) {
+    success = json['success'];
+    message = json['message'];
+    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    error = json['error'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['success'] = this.success;
+    data['message'] = this.message;
+    if (this.data != null) {
+      data['data'] = this.data!.toJson();
+    }
+    data['error'] = this.error;
+    return data;
+  }
+}
+
+class Data {
   int? leadReminderId;
   String? individualName;
   String? designation;
@@ -11,8 +39,10 @@ class CreadLead {
   String? notes;
   String? reminderDateTime;
   int? leadEnumID;
+  int? userId;
+  User? user;
 
-  CreadLead(
+  Data(
       {this.leadReminderId,
         this.individualName,
         this.designation,
@@ -24,9 +54,11 @@ class CreadLead {
         this.industryType,
         this.notes,
         this.reminderDateTime,
-        this.leadEnumID});
+        this.leadEnumID,
+        this.userId,
+        this.user});
 
-  CreadLead.fromJson(Map<String, dynamic> json) {
+  Data.fromJson(Map<String, dynamic> json) {
     leadReminderId = json['leadReminderId'];
     individualName = json['individualName'];
     designation = json['designation'];
@@ -39,6 +71,8 @@ class CreadLead {
     notes = json['notes'];
     reminderDateTime = json['reminderDateTime'];
     leadEnumID = json['leadEnumID'];
+    userId = json['userId'];
+    user = json['user'] != null ? new User.fromJson(json['user']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -55,6 +89,32 @@ class CreadLead {
     data['notes'] = this.notes;
     data['reminderDateTime'] = this.reminderDateTime;
     data['leadEnumID'] = this.leadEnumID;
+    data['userId'] = this.userId;
+    if (this.user != null) {
+      data['user'] = this.user!.toJson();
+    }
+    return data;
+  }
+}
+
+class User {
+  int? userID;
+  String? email;
+  String? passwordHash;
+
+  User({this.userID, this.email, this.passwordHash});
+
+  User.fromJson(Map<String, dynamic> json) {
+    userID = json['userID'];
+    email = json['email'];
+    passwordHash = json['passwordHash'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['userID'] = this.userID;
+    data['email'] = this.email;
+    data['passwordHash'] = this.passwordHash;
     return data;
   }
 }

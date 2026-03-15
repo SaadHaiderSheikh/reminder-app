@@ -190,8 +190,8 @@ class _LeadStatusScreenState extends ConsumerState<LeadStatusScreen> {
               return ReminderListWidget(
                 selectedCategoryFilter: '',
                 searchQuery: searchQuery,
-                enumRemindersOverride: filteredReminders,
-                showStatus: true,
+               // enumRemindersOverride: filteredReminders,
+                //showStatus: true,
               );
             },
             loading: () => const Center(child: CircularProgressIndicator()),
